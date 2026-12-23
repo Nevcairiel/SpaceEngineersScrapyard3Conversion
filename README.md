@@ -29,9 +29,12 @@ reference. Running it again overwrites what was changed by hand.
 
 It needs Python 3.11 or later, no packages, and the old mod in the
 engine folder's `Reference Addons`. What was decided by hand for a piece is in
-`tools/corrections.py`. The tests take the two folders from the environment:
+`tools/corrections.py`. The tests take the two folders from the environment, here for
+PowerShell:
 
-    SCRAPYARD_REPO=<the engine's folder> SCRAPYARD_GAME_DATA=<Content\Data> python -m unittest discover -s tools/tests -t tools
+    $env:SCRAPYARD_REPO = "<the engine's folder>"
+    $env:SCRAPYARD_GAME_DATA = "<the game's Content\Data folder>"
+    python -m unittest discover -s tools/tests -t tools
 
 ## Checking the mod
 
