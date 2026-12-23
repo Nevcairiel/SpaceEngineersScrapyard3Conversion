@@ -8,7 +8,7 @@
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
   <LootRules Id="BasicLoot">
-    <!-- Food, tools, money and components in lockers -->
+    <!-- Food, tools, money, components, first aid, gas bottles and a pistol in lockers -->
     <Rule Container="(NPC-SY)Locker-LootContainer" Count="0-8">
       <Block Type="CargoContainer" Subtype="LargeBlockLockers" />
     </Rule>

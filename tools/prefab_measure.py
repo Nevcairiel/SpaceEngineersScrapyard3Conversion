@@ -390,7 +390,8 @@ def old_bottom(prefab, y):
 
     The game puts the centre of the box around the prefab as it was saved at the spawn point plus the
     spawn group's Position (y is its height), then turns the prefab upright about the middle of its
-    marker block (MyPrefabManager). The spawn point was 0 to 1 m above the ground.
+    marker block (MyPrefabManager). The spawn point was on the ground: the old mod asked for 0 to 1 m
+    above it, but its Random.Next(0, 1) always gives 0.
     """
     whole = []
     for grid in prefab.grids:

@@ -10,11 +10,11 @@
     <Entry Prefab="(NPC-SY) Hangar #01" GroundOffset="-1.25" />
     <Entry Prefab="(NPC-SY) Hangar #02" GroundOffset="-1.12" />
     <Entry Prefab="(NPC-SY) Hangar #03" GroundOffset="-1.25" />
-    <!-- Its containers held a few items in the old mod. Here they start empty. -->
+    <!-- Its cargo containers held a few items in the old mod. Here they start empty. -->
     <Entry Prefab="(NPC-SY) Hangar #04" GroundOffset="-1.92" />
     <Entry Prefab="(NPC-SY) Hangar #05" GroundOffset="-1.57" />
     <Entry Prefab="(NPC-SY) Hangar #06" GroundOffset="-2.27" />
-    <!-- Its containers held a few items in the old mod. Here they start empty. -->
+    <!-- Its cargo containers held a few items in the old mod. Here they start empty. -->
     <Entry Prefab="(NPC-SY) Hangar #07" GroundOffset="-1.93" />
   </Pool>
 
@@ -33,7 +33,7 @@
     <Entry Prefab="(NPC-SY) Industrial Tower #06" />
     <Entry Prefab="(NPC-SY) Small Junkpile #01" />
     <Entry Prefab="(NPC-SY) Small Junkpile #02" />
-    <!-- The old mod left a second Remote Control in it. Here they all go. -->
+    <!-- It has more than one Remote Control. They all go. -->
     <Entry Prefab="(NPC-SY) Workshop #01" />
     <Entry Prefab="(NPC-SY) Workshop #02" />
     <Entry Prefab="(NPC-SY) Coal Mine Winder 01" GroundOffset="-1.58" />
@@ -45,7 +45,7 @@
   <Pool Id="Warehouses" Profile="Building">
     <!--
       Set 2 m deep in place of the old 2.41 m, or the small grids in it, 2.09 m over its bottom,
-      would end up in the ground. The old mod left a second Remote Control in it. Here they all go.
+      would end up in the ground. It has more than one Remote Control. They all go.
     -->
     <Entry Prefab="(NPC-SY) Warehouse #01" GroundOffset="-2" />
     <Entry Prefab="(NPC-SY) Warehouse #02" GroundOffset="-0.94" />

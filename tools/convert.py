@@ -102,7 +102,7 @@ def structure_files(old):
         "Sheds.xml": (
             "Sheds and outhouses, which stand beside something larger.",
             [], [
-                pool("Sheds", "ShedCore", "Beside most places a shed is meant to stand in 21 % of the cases only. That chance belongs to the slot."),
+                pool("Sheds", "ShedCore", "Beside other buildings a shed is meant to stand in 21 % of the cases only. That chance belongs to the slot."),
                 pool("Outhouses", "Outhouse", None),
             ]),
         "Trains.xml": (
@@ -136,7 +136,7 @@ def structure_files(old):
             ]),
         "Vehicles.xml": (
             "Wrecked vehicles. None is static: they are set down whole and settle on the ground. The old mod had long lists of vehicles that "
-            "repeated each other. Here each vehicle stands in one pool, and a larger pool holds a smaller one.",
+            "repeated each other. Here a larger pool holds a smaller one instead.",
             flatliners, [
                 Pool("ParkedVehicles", "Those the old mod put inside hangars, on highways and at service stations. The Skudas are rarer.", parked),
                 Pool("RoadVehicles", "What stands beside a road or a building: those above, and some more. A pool in a pool must weigh what "
@@ -219,9 +219,9 @@ def piece(old, name, one_depth):
         attributes.update({limit: _number(value) for limit, value in limits.items()})
         notes.append(reason)
     if sum(block.type == "RemoteControl" for grid in prefab.grids for block in grid.blocks) > 1:
-        notes.append("The old mod left a second Remote Control in it. Here they all go.")
+        notes.append("It has more than one Remote Control. They all go.")
     if name in old.filled:
-        notes.append("Its containers held a few items in the old mod. Here they start empty.")
+        notes.append("Its cargo containers held a few items in the old mod. Here they start empty.")
     return attributes, children, notes
 
 
@@ -403,8 +403,7 @@ def _manifest(old, files):
                       "The engine sets a static piece %s m under the lowest ground below it, so that no edge hangs in the air (the world's settings "
                       "can change that figure). A GroundOffset "
                       "sinks it by that much under the highest ground, if that is deeper. Those in the pools are what the old mod came to on level "
-                      "ground, worked out from its files. It added up to 1 m of height at random. All old depths given here and in the pools are "
-                      "without that, so they are the deepest it went.\n\n"
+                      "ground, worked out from its files.\n\n"
                       "These stood less deep and come a little lower now (the old depth in metres, below 0 over the ground): %s."
                       % (_number(-LEAST_DEPTH), _listed(higher)), 1)
     lines += ["  <StructureProfile Id=\"Building\" MaxSlope=\"8\" MaxHeightVariation=\"2\" />"]
@@ -415,7 +414,7 @@ def _manifest(old, files):
 
 # The old loot profiles: container type, how many blocks of a piece are filled, the blocks, and a comment.
 LOOT = [
-    ("Locker", "0-8", [("CargoContainer", "LargeBlockLockers")], "Food, tools, money and components in lockers"),
+    ("Locker", "0-8", [("CargoContainer", "LargeBlockLockers")], "Food, tools, money, components, first aid, gas bottles and a pistol in lockers"),
     ("Armory", "0-8", [("CargoContainer", "LargeBlockLockerRoomCorner"), ("CargoContainer", "LargeBlockWeaponRack")],
      "Weapons, ammunition and tools. The old mod misspelled the weapon rack, so it filled none. The small racks on some vehicles were in no "
      "rule and stay empty"),

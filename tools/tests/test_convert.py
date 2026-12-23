@@ -268,7 +268,7 @@ class ConvertTests(unittest.TestCase):
             if path.startswith("Scrapyard/Structures/"):
                 for note, name in re.findall(r"<!--((?:(?!-->).)*)-->\s*<(?:Entry|Structure) Prefab=\"\(NPC-SY\) ([^\"]*)", read(*path.split("/")).decode("utf-8"), re.S):
                     notes[name] = " ".join(note.split())
-        self.assertEqual({"Workshop #01", "Scav #01", "Shed Long #08", "Warehouse #01"}, {name for name in notes if "second Remote Control" in notes[name]})
+        self.assertEqual({"Workshop #01", "Scav #01", "Shed Long #08", "Warehouse #01"}, {name for name in notes if "more than one Remote Control" in notes[name]})
         self.assertEqual({"Danger's Own #01", "Danger's Own #02", "FlyBy Knight #01", "Antonio Vanderas #03", "Red Jalopy #02", "Red Jalopy #04",
                           "Rust and Ready #01", "Hangar #04", "Hangar #07"}, {name for name in notes if "start empty" in notes[name]})
         self.assertIn("in place of the old 2.41 m", notes["Warehouse #01"])
