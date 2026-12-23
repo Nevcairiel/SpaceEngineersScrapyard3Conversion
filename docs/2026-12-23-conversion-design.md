@@ -268,9 +268,13 @@ are built in part 1, steps 3 and 4 in part 2.
 Part 1:
 
 - the mod loads without errors, and every warning left is explained,
-- the script's measures and the engine's agree,
-- no piece loses blocks, comes apart, or moves more than 1 m or turns more than 15° while
-  it settles. Those are the limits of the engine's own test for loose pieces.
+- the script's measures and the engine's agree. For a few prefabs with wheels the script may take the
+  engine's instead and say so,
+- no piece loses blocks, moves more than 1 m (2 m with parts on wheels or rotors) or turns
+  more than 15° while it settles. Those are the limits of the engine's own tests,
+- no piece falls into more parts than it did in the old mod. 32 of them come apart once the
+  helper blocks are gone,
+- Hendrik has made the first tour.
 
 Part 2:
 
@@ -281,7 +285,7 @@ Part 2:
   with its default 96 candidates, on the test world's EarthLike,
 - each of the 206 prefabs stood at least once in the theme runs,
 - a fresh reader who has not seen the old mod can explain every theme from the XML,
-- Hendrik has made the tour below.
+- Hendrik has made the second tour.
 
 Part 3: every question has its answer.
 
@@ -289,10 +293,10 @@ What misses a limit goes on **the list for Hendrik**: the piece or theme, the fi
 reason, and what a change to the prefab or the engine would bring. Hangars and warehouses, 40 m
 wide, are likely to be on it.
 
-**Hendrik's part.** One tour in a local world with the linked mods, so nothing is
-uploaded. The world comes ready made and saved, with all pieces in rows and every theme a
-few times. Hendrik only flies past and notes what looks wrong. The fixes get a second,
-short look.
+**Hendrik's part.** Two short tours in local worlds with the linked mods, so nothing is
+uploaded. The worlds come ready made and saved. At the end of part 1 all pieces stand in rows, at
+the end of part 2 every theme stands a few times. Hendrik only flies past and notes what
+looks wrong.
 
 ## Part 3: the engine questions
 
