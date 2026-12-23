@@ -19,7 +19,7 @@ PIECE = re.compile(r"^[^:]*?, place \d+, slope [^:]*?, piece \d+ ([^:]+): .*, pa
 # Pieces that come into another number of parts than the script counts, with the number and why. The script goes by the
 # cells the blocks fill, the game by the faces they can be mounted on.
 _UNMOUNTED = "blocks in it touch by their cells but aren't mounted to each other"
-_PANEL = "a part of it is a lone panel mounted to nothing, which the game takes away"
+_PANEL = "a part of it is a lone panel that a marker block held, which the game takes away"
 KNOWN_PARTS = {
     "Danger's Own #02": (1, _PANEL),
     "Flatliner #01": (1, _PANEL),

@@ -29,20 +29,18 @@ WARNING Scrapyard: Scrapyard/Structures/Aircraft.xml: Pool 'Aircraft': no pool, 
 # What follows are faults of the prefabs, which are left as they are for now (docs/2026-12-23-conversion-design.md). The bounds are
 # a little over the largest figure of several checks, and wider where something loose rolls or slides, as that goes another way each time.
 
-# A panel mounted to nothing, which the game takes away.
-(NPC-SY) Danger's Own #02: blocks lost up to 1 | a panel in it is mounted to nothing, and the game takes it away
-(NPC-SY) FlyBy Knight #02: blocks lost up to 1 | a panel in it is mounted to nothing, and the game takes it away
-(NPC-SY) Flatliner #01: blocks lost up to 1 | a panel in it is mounted to nothing, and the game takes it away
-(NPC-SY) Flatliner #02: blocks lost up to 1 | a panel in it is mounted to nothing, and the game takes it away
-(NPC-SY) Flatliner #03: blocks lost up to 1 | a panel in it is mounted to nothing, and the game takes it away
-(NPC-SY) Flatliner #04: blocks lost up to 1 | a panel in it is mounted to nothing, and the game takes it away
-(NPC-SY) Flatliner #05: blocks lost up to 1 | a panel in it is mounted to nothing, and the game takes it away
-(NPC-SY) Flatliner #06: blocks lost up to 1 | a panel in it is mounted to nothing, and the game takes it away
-(NPC-SY) Flatliner #07: blocks lost up to 1 | a panel in it is mounted to nothing, and the game takes it away
+# A panel held by nothing but a block that marks a spawn. Processing takes that out, and the game then takes the panel away.
+(NPC-SY) Danger's Own #02: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) FlyBy Knight #02: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #01: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #02: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #03: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #04: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #05: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #06: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #07: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
 
 # Aircraft that stand on a point or an edge, and tip until they lie.
-(NPC-SY) Flatliner #06: turned up to 18 | it stands on an edge and tips over
-(NPC-SY) Flatliner #07: turned up to 17 | it stands on an edge and tips over
 (NPC-SY) FlyBy Knight #02: moved up to 2 | it stands on an edge and tips over
 (NPC-SY) WRK-6 Rusty Bird #01: turned up to 21 | it stands on an edge and tips over
 (NPC-SY) Rusty Beeriev Plane 01: turned up to 45 | it stands on a point and tips over
@@ -56,6 +54,8 @@ WARNING Scrapyard: Scrapyard/Structures/Aircraft.xml: Pool 'Aircraft': no pool, 
 # Vehicles without all of their wheels, which lean to where one is missing.
 (NPC-SY) Construction Scout 01: turned up to 19 | it has wheels at some corners only and leans
 (NPC-SY) Cool Bus #02: turned up to 23 | it has wheels at some corners only and leans
+(NPC-SY) Flatliner #06: turned up to 18 | it has wheels on the right side only and leans
+(NPC-SY) Flatliner #07: turned up to 17 | it has wheels on the right side only and leans
 (NPC-SY) Locust Recon Buggy #01: turned up to 19 | it has wheels at some corners only and leans
 (NPC-SY) Scav #01: turned up to 19 | it has wheels at some corners only and leans
 (NPC-SY) Skuda #03: turned up to 26 | it has wheels at some corners only and leans
@@ -88,50 +88,50 @@ WARNING Scrapyard: Scrapyard/Structures/Aircraft.xml: Pool 'Aircraft': no pool, 
 (NPC-SY) Warehouse #03c: blocks lost up to 6 | its two shelves are loose and were built 0.13 m into the floor, so some of it breaks
 
 # The same vehicles again where they are parked, as each place of a piece has a line of its own.
-(NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension touches nothing of the truck, so the wheel is loose
-(NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension touches nothing of the truck, so the wheel rolls away
-(NPC-SY) Hangar #01 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension touches nothing of the truck, so the wheel is loose
-(NPC-SY) Hangar #01 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension touches nothing of the truck, so the wheel rolls away
+(NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose
+(NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension was held by a marker block only, so the wheel rolls away
+(NPC-SY) Hangar #01 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose
+(NPC-SY) Hangar #01 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension was held by a marker block only, so the wheel rolls away
 (NPC-SY) Hangar #01 > (NPC-SY) Skuda #02: turned up to 20 | it was held together by marker blocks only and falls in two
 (NPC-SY) Hangar #01 > (NPC-SY) Skuda #03: turned up to 21 | it has wheels at some corners only and leans
 (NPC-SY) Hangar #01 > (NPC-SY) Tom Cruiser #03: turned up to 27 | it has wheels at some corners only and leans
-(NPC-SY) Hangar #02 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension touches nothing of the truck, so the wheel is loose
-(NPC-SY) Hangar #02 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension touches nothing of the truck, so the wheel rolls away
+(NPC-SY) Hangar #02 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose
+(NPC-SY) Hangar #02 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension was held by a marker block only, so the wheel rolls away
 (NPC-SY) Hangar #02 > (NPC-SY) Skuda #02: turned up to 20 | it was held together by marker blocks only and falls in two
 (NPC-SY) Hangar #02 > (NPC-SY) Skuda #03: turned up to 21 | it has wheels at some corners only and leans
 (NPC-SY) Hangar #02 > (NPC-SY) Tom Cruiser #03: turned up to 27 | it has wheels at some corners only and leans
-(NPC-SY) Hangar #03 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension touches nothing of the truck, so the wheel is loose
-(NPC-SY) Hangar #03 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension touches nothing of the truck, so the wheel rolls away
+(NPC-SY) Hangar #03 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose
+(NPC-SY) Hangar #03 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension was held by a marker block only, so the wheel rolls away
 (NPC-SY) Hangar #03 > (NPC-SY) Skuda #02: turned up to 20 | it was held together by marker blocks only and falls in two
 (NPC-SY) Hangar #03 > (NPC-SY) Skuda #03: turned up to 21 | it has wheels at some corners only and leans
 (NPC-SY) Hangar #03 > (NPC-SY) Tom Cruiser #03: turned up to 27 | it has wheels at some corners only and leans
-(NPC-SY) Hangar #04 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension touches nothing of the truck, so the wheel is loose
-(NPC-SY) Hangar #04 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension touches nothing of the truck, so the wheel rolls away
+(NPC-SY) Hangar #04 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose
+(NPC-SY) Hangar #04 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension was held by a marker block only, so the wheel rolls away
 (NPC-SY) Hangar #04 > (NPC-SY) Skuda #02: turned up to 20 | it was held together by marker blocks only and falls in two
 (NPC-SY) Hangar #04 > (NPC-SY) Skuda #03: turned up to 21 | it has wheels at some corners only and leans
 (NPC-SY) Hangar #04 > (NPC-SY) Tom Cruiser #03: turned up to 27 | it has wheels at some corners only and leans
-(NPC-SY) Hangar #05 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension touches nothing of the truck, so the wheel is loose
-(NPC-SY) Hangar #05 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension touches nothing of the truck, so the wheel rolls away
+(NPC-SY) Hangar #05 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose
+(NPC-SY) Hangar #05 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension was held by a marker block only, so the wheel rolls away
 (NPC-SY) Hangar #05 > (NPC-SY) Skuda #02: turned up to 20 | it was held together by marker blocks only and falls in two
 (NPC-SY) Hangar #05 > (NPC-SY) Skuda #03: turned up to 21 | it has wheels at some corners only and leans
 (NPC-SY) Hangar #05 > (NPC-SY) Tom Cruiser #03: turned up to 27 | it has wheels at some corners only and leans
-(NPC-SY) Hangar #06 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension touches nothing of the truck, so the wheel is loose
-(NPC-SY) Hangar #06 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension touches nothing of the truck, so the wheel rolls away
+(NPC-SY) Hangar #06 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose
+(NPC-SY) Hangar #06 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension was held by a marker block only, so the wheel rolls away
 (NPC-SY) Hangar #06 > (NPC-SY) Skuda #02: turned up to 20 | it was held together by marker blocks only and falls in two
 (NPC-SY) Hangar #06 > (NPC-SY) Skuda #03: turned up to 21 | it has wheels at some corners only and leans
 (NPC-SY) Hangar #06 > (NPC-SY) Tom Cruiser #03: turned up to 27 | it has wheels at some corners only and leans
-(NPC-SY) Hangar #07 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension touches nothing of the truck, so the wheel is loose
-(NPC-SY) Hangar #07 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension touches nothing of the truck, so the wheel rolls away
+(NPC-SY) Hangar #07 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose
+(NPC-SY) Hangar #07 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension was held by a marker block only, so the wheel rolls away
 (NPC-SY) Hangar #07 > (NPC-SY) Skuda #02: turned up to 20 | it was held together by marker blocks only and falls in two
 (NPC-SY) Hangar #07 > (NPC-SY) Skuda #03: turned up to 21 | it has wheels at some corners only and leans
 (NPC-SY) Hangar #07 > (NPC-SY) Tom Cruiser #03: turned up to 27 | it has wheels at some corners only and leans
-(NPC-SY) Highway #01 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension touches nothing of the truck, so the wheel is loose
-(NPC-SY) Highway #01 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension touches nothing of the truck, so the wheel rolls away
+(NPC-SY) Highway #01 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose
+(NPC-SY) Highway #01 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension was held by a marker block only, so the wheel rolls away
 (NPC-SY) Highway #01 > (NPC-SY) Skuda #02: turned up to 20 | it was held together by marker blocks only and falls in two
 (NPC-SY) Highway #01 > (NPC-SY) Skuda #03: turned up to 21 | it has wheels at some corners only and leans
 (NPC-SY) Highway #01 > (NPC-SY) Tom Cruiser #03: turned up to 27 | it has wheels at some corners only and leans
-(NPC-SY) Highway #02 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension touches nothing of the truck, so the wheel is loose
-(NPC-SY) Highway #02 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension touches nothing of the truck, so the wheel rolls away
+(NPC-SY) Highway #02 > (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose
+(NPC-SY) Highway #02 > (NPC-SY) KCLang Truck #02: others moved up to 30 | one wheel's suspension was held by a marker block only, so the wheel rolls away
 (NPC-SY) Highway #02 > (NPC-SY) Skuda #02: turned up to 20 | it was held together by marker blocks only and falls in two
 (NPC-SY) Highway #02 > (NPC-SY) Skuda #03: turned up to 21 | it has wheels at some corners only and leans
 (NPC-SY) Highway #02 > (NPC-SY) Tom Cruiser #03: turned up to 31 | it has wheels at some corners only and leans
