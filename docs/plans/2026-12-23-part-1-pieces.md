@@ -55,7 +55,7 @@ Addons\SYCoreOld` in SY.
   lay at `Position.Y + (M.y − S.y) + b` over the spawn point. That point was on the ground: the
   old mod asked for 0 to 1 m over it, but its `Random.Next(0, 1)` always gives 0. Read in
   `MyPrefabManager.CreateGridsFromPrefab` and `SpawnPrefabInternalSetProperties`. A trial over all prefabs gave the depths named in the design.
-- **32 pieces come apart** once the helper blocks are gone, 22 of them buildings and track, 10 of them
+- **30 pieces come apart** once the helper blocks are gone, 22 of them buildings and track, 8 of them
   loose. The old mod did the same. The check reports parts, and `compare_measures.py` holds them to the
   number the script counts. The design's limit now says so.
 - **If the script can't match the engine** on a few prefabs with wheels, it takes their frames from the

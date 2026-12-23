@@ -272,7 +272,7 @@ Part 1:
   engine's instead and say so,
 - no piece loses blocks, moves more than 1 m (2 m with parts on wheels or rotors) or turns
   more than 15° while it settles. Those are the limits of the engine's own tests,
-- no piece falls into more parts than it did in the old mod. 32 of them come apart once the
+- no piece falls into more parts than it did in the old mod. 30 of them come apart once the
   helper blocks are gone,
 - Hendrik has made the first tour.
 
