@@ -12,6 +12,7 @@ import collections
 import glob
 import math
 import os
+import struct
 import xml.etree.ElementTree as ET
 
 XSI_TYPE = "{http://www.w3.org/2001/XMLSchema-instance}type"
@@ -143,7 +144,7 @@ def read_blocks(game_data):
             critical = _critical(element.find("CriticalComponent"), components, strength)
             stages = [float(stage.get("BuildPercentUpperBound")) for stage in element.iterfind("BuildProgressModels/Model")]
             final = max(stages) * (critical or 1) if stages else 0
-            blocks[key] = BlockDef(cube_size == "Large", size, (element.findtext("EnableShipControl") or "true").strip().lower() == "true",
+            blocks[key] = BlockDef(cube_size == "Large", size, element.findtext("EnableShipControl") == "true",
                                    critical, final, any(name == "Computer" for name, _ in components))
     return blocks
 
@@ -203,12 +204,20 @@ def _block(element, grid, blocks):
     high = tuple(low[i] + size[i] * grid.cell for i in range(3))
     cells = tuple(range(first[i], first[i] + size[i]) for i in range(3))
 
-    built, whole = float(element.findtext("BuildPercent") or 1), float(element.findtext("IntegrityPercent") or 1)
-    working = (built > definition.final or built == 1) and whole > definition.critical
+    working = works(definition, float(element.findtext("BuildPercent") or 1), float(element.findtext("IntegrityPercent") or 1))
     main = "true" in (element.findtext("IsMainCockpit"), element.findtext("IsMainRemoteControl"))
     top = int(element.findtext("TopBlockId") or 0)
     return Block(kind, subtype, element.findtext("CustomName") or None, low, high, cells, forward, up, definition.size,
                  int(element.findtext("EntityId") or 0), top, main, working, definition.control, definition.computer)
+
+
+def works(definition, built, whole):
+    """Whether a block built and whole to these shares works. Compared in single precision, as the game does:
+    four pieces have a cockpit that is built to its limit exactly, and there it does not work."""
+    def single(value):
+        return struct.unpack("f", struct.pack("f", value))[0]
+
+    return (built == 1 or single(built) > single(definition.final)) and single(whole) > single(definition.critical)
 
 
 def _plain(type_name):

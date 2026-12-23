@@ -1,3 +1,4 @@
+import math
 import os
 import re
 import unittest
@@ -27,8 +28,8 @@ def recorded():
 class PrefabMeasureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        blocks = prefab_measure.read_blocks(folders.GAME_DATA)
-        cls.prefabs = {name: prefab_measure.load(path, blocks) for name, path in old_mod.prefab_files(OLD).items()}
+        cls.blocks = prefab_measure.read_blocks(folders.GAME_DATA)
+        cls.prefabs = {name: prefab_measure.load(path, cls.blocks) for name, path in old_mod.prefab_files(OLD).items()}
         cls.heights = {prefab: y for group in old_mod.read_groups(OLD).values() for prefab, y in group.prefabs}
 
     def prefab(self, short):
@@ -65,10 +66,81 @@ class PrefabMeasureTests(unittest.TestCase):
                     for a, b in zip(NUMBER.findall(want), NUMBER.findall(line)):
                         self.assertAlmostEqual(float(a), float(b), delta=.002, msg=want + " / " + line)
 
+    def test_the_block_a_piece_is_turned_by(self):
+        # Those the 17 recorded pieces have no case of. The engine names the same ones: see compare_measures.py.
+        remote = "RemoteControl/SmallBlockRemoteControl"
+        for name, block in {
+                # Their cockpit is built exactly as far as it must be exceeded to work.
+                "Red Jalopy #01": remote, "Rust and Ready #04": remote, "Construction Scout 02": remote, "Scav #01": remote,
+        }.items():
+            with self.subTest(name):
+                self.assertIn(", %s" % block, prefab_measure.measure(self.prefab(name)).source)
+
+    def test_how_far_a_block_must_be_built(self):
+        # Up to its computers the fighter cockpit has 5 steel plates of 100, 10 construction components of 30, a motor of 40,
+        # 5 displays of 5 and 15 computers of 1; then 5 more plates and 30 panes of 60. All but one computer is not enough yet.
+        cockpit = self.blocks["Cockpit", "SmallBlockCockpit"]
+        self.assertAlmostEqual((880 - 1) / 3180, cockpit.critical)
+        self.assertAlmostEqual((880 - 1) / 3180, cockpit.final)
+        # A block that does not say so steers nothing.
+        self.assertTrue(cockpit.control)
+        self.assertFalse(self.blocks["CryoChamber", "LargeBlockCryoChamber"].control)
+
+    def test_the_main_grid(self):
+        def grid(static, count):
+            made = prefab_measure.Grid(True, static, prefab_measure.UPRIGHT, (0, 0, 0))
+            made.blocks = [None] * count
+            return made
+
+        for grids, main in [(((False, 9), (True, 1)), 1), (((True, 1), (True, 2)), 1), (((False, 2), (False, 2)), 0), (((False, 1), (False, 2)), 1)]:
+            with self.subTest(grids):
+                self.assertEqual(main, prefab_measure.main_grid(prefab_measure.Prefab("", [grid(*made) for made in grids])))
+
+    def test_a_wheel_counts_as_a_round_thing(self):
+        # A wheel of 3 x 1 x 3 cells whose axle points along x, on a grid pitched by 45 degrees: the corners of its cells reach
+        # further down than the tyre does, and the ground is at the tyre.
+        half = math.sqrt(.5)
+        grid = prefab_measure.Grid(False, False, ((1, 0, 0), (0, half, half), (0, -half, half)), (0, 0, 0))
+        grid.blocks.append(prefab_measure.Block("Wheel", "", None, (-.25, -.75, -.75), (.25, .75, .75), (), (0, 0, -1), (1, 0, 0), (3, 1, 3), 0, 0,
+                                                False, True, False, False))
+        measure = prefab_measure.measure(prefab_measure.Prefab("", [grid]), up=(0, half, -half), forward=(0, -half, -half))
+        self.assertAlmostEqual(.75 - .75 * math.sqrt(2), measure.low[1])
+        self.assertAlmostEqual(.75 + .75 * math.sqrt(2), measure.high[1])
+
+    def test_when_a_block_works(self):
+        # 10 steel plates of 100, of which the first 5 are critical.
+        blocks = {"built": (.41, .41, True), "just not built": (.4, 1, False), "built, but damaged": (1, .4, False), "whole": (1, 1, True)}
+        definition = prefab_measure.BlockDef(True, (1, 1, 1), True, .4, .4, False)
+        for name, (built, whole, works) in blocks.items():
+            with self.subTest(name):
+                self.assertEqual(works, prefab_measure.works(definition, built, whole))
+
+    def test_which_control_counts(self):
+        def prefab(*blocks):
+            grid = prefab_measure.Grid(True, True, prefab_measure.UPRIGHT, (0, 0, 0))
+            for kind, main, working, control in blocks:
+                grid.blocks.append(prefab_measure.Block(kind, "", None, (0, 0, 0), (1, 1, 1), (), (0, 0, -1), (0, 1, 0), (1, 1, 1), 0, 0,
+                                                        main, working, control, False))
+            return prefab_measure.Prefab("", [grid])
+
+        seat, cockpit, main, broken = ("Cockpit", False, True, False), ("Cockpit", False, True, True), ("Cockpit", True, True, True), ("Cockpit", True, False, True)
+        main_seat, remote, main_remote = ("Cockpit", True, True, False), ("RemoteControl", False, True, True), ("RemoteControl", True, True, True)
+        flight = ("FlightMovementBlock", False, True, True)
+        for blocks, chosen in [((seat, cockpit, main), 2), ((seat, cockpit, main_seat), 2), ((remote, seat), 0), ((seat, flight), 0), ((remote, cockpit), 1),
+                               ((remote, broken), 0), ((remote, main_remote), 1), ((remote, main_seat, cockpit), 0), ((cockpit, cockpit), 0),
+                               ((flight, remote), 1), ((broken, flight), 1), ((broken,), None)]:
+            with self.subTest([block[:4] for block in blocks]):
+                piece = prefab(*blocks)
+                found = prefab_measure.old_control(piece)
+                self.assertIs(None if chosen is None else piece.grids[0].blocks[chosen], found and found[1])
+
     def test_up_and_forward_are_a_yaw_written_out(self):
         fence = self.prefab("Fence #01")
         self.assertEqual(prefab_measure.measure(fence, yaw=90).text("a"),
                          prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, 0, 0)).text("a"))
+        # Up stays as written where the two are not square.
+        self.assertEqual(prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, 0, 0)).text("a"),
+                         prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, .5, 0)).text("a"))
 
     def test_parts(self):
         self.assertEqual(32, sum(prefab_measure.parts(prefab) > 1 for prefab in self.prefabs.values()))
