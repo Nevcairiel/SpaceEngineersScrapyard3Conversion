@@ -212,8 +212,9 @@ def _block(element, grid, blocks):
 
 
 def works(definition, built, whole):
-    """Whether a block built and whole to these shares works. Compared in single precision, as the game does:
-    four pieces have a cockpit that is built to its limit exactly, and there it does not work."""
+    """Whether a block built and whole to these shares works. Compared in single precision, like the game:
+    four pieces have a cockpit that is built to its limit exactly, and there it does not work. The game rounds
+    a little more on the way, which changes no block of the old prefabs."""
     def single(value):
         return struct.unpack("f", struct.pack("f", value))[0]
 

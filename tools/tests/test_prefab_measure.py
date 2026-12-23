@@ -107,9 +107,20 @@ class PrefabMeasureTests(unittest.TestCase):
         self.assertAlmostEqual(.75 - .75 * math.sqrt(2), measure.low[1])
         self.assertAlmostEqual(.75 + .75 * math.sqrt(2), measure.high[1])
 
+    def test_the_width_of_a_wheel_counts(self):
+        # The same wheel, level, with a long beam to its left that starts at its middle: the piece ends at the wheel's right side.
+        grid = prefab_measure.Grid(False, False, prefab_measure.UPRIGHT, (0, 0, 0))
+        for kind, low, high, size in [("Wheel", (-.25, -.75, -.75), (.25, .75, .75), (3, 1, 3)), ("CubeBlock", (-5, 0, 0), (0, .5, .5), (10, 1, 1))]:
+            grid.blocks.append(prefab_measure.Block(kind, "", None, low, high, (), (0, 0, -1), (1, 0, 0), size, 0, 0, False, True, False, False))
+        measure = prefab_measure.measure(prefab_measure.Prefab("", [grid]), yaw=0)
+        self.assertAlmostEqual(-2.625, measure.low[0])
+        self.assertAlmostEqual(2.625, measure.high[0])
+
     def test_when_a_block_works(self):
         # 10 steel plates of 100, of which the first 5 are critical.
         blocks = {"built": (.41, .41, True), "just not built": (.4, 1, False), "built, but damaged": (1, .4, False), "whole": (1, 1, True)}
+        # A block whose last stage only ends when it is all built.
+        self.assertTrue(prefab_measure.works(prefab_measure.BlockDef(True, (1, 1, 1), True, 0, 1, False), 1, 1))
         definition = prefab_measure.BlockDef(True, (1, 1, 1), True, .4, .4, False)
         for name, (built, whole, works) in blocks.items():
             with self.subTest(name):
@@ -125,10 +136,10 @@ class PrefabMeasureTests(unittest.TestCase):
 
         seat, cockpit, main, broken = ("Cockpit", False, True, False), ("Cockpit", False, True, True), ("Cockpit", True, True, True), ("Cockpit", True, False, True)
         main_seat, remote, main_remote = ("Cockpit", True, True, False), ("RemoteControl", False, True, True), ("RemoteControl", True, True, True)
-        flight = ("FlightMovementBlock", False, True, True)
+        flight, broken_remote = ("FlightMovementBlock", False, True, True), ("RemoteControl", False, False, True)
         for blocks, chosen in [((seat, cockpit, main), 2), ((seat, cockpit, main_seat), 2), ((remote, seat), 0), ((seat, flight), 0), ((remote, cockpit), 1),
                                ((remote, broken), 0), ((remote, main_remote), 1), ((remote, main_seat, cockpit), 0), ((cockpit, cockpit), 0),
-                               ((flight, remote), 1), ((broken, flight), 1), ((broken,), None)]:
+                               ((flight, remote), 1), ((broken, flight), 1), ((remote, remote), 0), ((broken_remote, remote), 0), ((broken_remote,), 0), ((broken,), None)]:
             with self.subTest([block[:4] for block in blocks]):
                 piece = prefab(*blocks)
                 found = prefab_measure.old_control(piece)
