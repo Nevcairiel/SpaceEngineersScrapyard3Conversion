@@ -32,9 +32,8 @@ Addons\SYCoreOld` in SY.
 - Never two Torch servers at once. Only `SY-Torch-DevServer` is used.
 - Conventional Commits, no attribution lines, code and documents apart, no push.
 - SY commits use the scope `tools`. SY's full suite passes after tasks 1, 2 and 3.
-- A fresh Opus reviewer checks the result of every task before the next one starts. Then Hendrik gets a
-  short report with the commits and test results. At the end of part 1 Fable reviews the whole of it once
-  (Hendrik, 23 December 2026).
+- Reviews follow *Reviews* in SY's `CLAUDE.md`, each before the next task starts. Then Hendrik gets a short
+  report with the commits and test results. Part 1 as a whole is reviewed at its end.
 
 ## Review focus
 
@@ -453,8 +452,7 @@ the lane and clear of the box, which ends at 11.25.
   for reference and the XML is the source from now on. The same goes into the head of `convert.py`.
 - [ ] **Step 9:** Bring SY's roadmap and handoff up to date.
 - [ ] **Step 10:** Commit content and documents apart. `check/` is git-ignored. The reviewer gets a copy
-  of its files. A fresh Opus reviewer gets the diffs of both repositories, the output of the checks and
-  the logs. Then report to Hendrik.
+  of its files, the diffs of both repositories, the output of the checks and the logs. Then report to Hendrik.
 
 ## Done when
 
