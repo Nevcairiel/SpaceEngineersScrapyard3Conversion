@@ -1,5 +1,6 @@
 import unittest
 
+import convert
 import old_mod
 import prefab_measure
 import spots
@@ -17,7 +18,7 @@ class SpotsTests(unittest.TestCase):
         parked = {name for name in old_mod.read_spawners(OLD)["HangarInternalVehicle"] if name not in old_mod.DUMMIES}
         cls.prefabs = {name: prefab_measure.load(path, blocks) for name, path in cls.files.items()
                        if name in parked or name[len(NPC):].startswith(("Hangar", "Highway", "Service Station"))}
-        cls.vehicles = {name[len(NPC):]: prefab_measure.measure(cls.prefabs[name]) for name in parked}
+        cls.vehicles = {name[len(NPC):]: prefab_measure.measure(cls.prefabs[name], **convert.turned(name[len(NPC):])) for name in parked}
 
     def find(self, short, floor, clear, width=5, length=10):
         return spots.find(self.prefabs[NPC + short], floor, clear, width, length)

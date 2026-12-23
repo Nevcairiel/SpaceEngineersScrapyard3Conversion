@@ -143,10 +143,12 @@
     <Entry Prefab="(NPC-SY) Service Station #02" GroundOffset="-1.7">
       <!--
         Free: 2.5 by 15 m, 2.5 m high. Freight and planters stand in the lane, which leaves one
-        column of 2.5 m. The largest free floor is inside the shop. Only this vehicle is small
-        enough.
+        column of 2.5 m. The largest free floor is inside the shop. Only these vehicles are small
+        enough, so the slot lists them itself.
       -->
-      <Slot Ref="(NPC-SY) Rust and Ready #03">
+      <Slot>
+        <Entry Ref="(NPC-SY) Rust and Ready #02" />
+        <Entry Ref="(NPC-SY) Rust and Ready #03" />
         <Pinned><Offset x="-5" y="2.5" z="0" /></Pinned>
       </Slot>
       <!--

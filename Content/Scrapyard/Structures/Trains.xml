@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Trains on their track. Each set of track is a pool: pieces with parts of a train on them, and the
-  last one of each set is plain track. The sets don't join each other, as their rails lie at
-  different places.
+  last one of each set is plain track. The rails run along the forward of every piece, so a line of
+  track goes straight ahead. The sets don't join each other, as their rails lie at different places.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    Track on ballast, set 1. The rails run along the piece's forward. They all stand 3.68 m deep, so
-    that a line of them has no steps on level ground.
+    Track on ballast, set 1. They all stand 3.68 m deep, so that a line of them has no steps on
+    level ground.
   -->
   <Pool Id="RailBallast1" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Ballast 1A" GroundOffset="-3.68" />
@@ -18,33 +18,57 @@
   </Pool>
 
   <!--
-    Track on ballast, set 2. The rails run across the piece's forward. The rails are 4.54 m over the
-    bottom, so the ground under it may differ by more than the 2 m of the profile. They all stand
-    3.82 m deep, so that a line of them has no steps on level ground.
+    Track on ballast, set 2. A quarter turn brings the rails along the forward. The rails are 4.54 m
+    over the bottom, so the ground under it may differ by more than the 2 m of the profile. They all
+    stand 3.82 m deep, so that a line of them has no steps on level ground.
   -->
   <Pool Id="RailBallast2" Profile="Building">
-    <Entry Prefab="(NPC-SY) Rail Ballast 2A" GroundOffset="-3.82" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Ballast 2B" GroundOffset="-3.82" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Ballast 2C" GroundOffset="-3.82" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Ballast 2D" GroundOffset="-3.82" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 2A" GroundOffset="-3.82" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Ballast 2B" GroundOffset="-3.82" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Ballast 2C" GroundOffset="-3.82" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Ballast 2D" GroundOffset="-3.82" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
   </Pool>
 
   <!--
-    Track on ballast, set 3. The rails run across the piece's forward. The rails are 4.59 m over the
-    bottom, so the ground under it may differ by more than the 2 m of the profile. They all stand
-    3.73 m deep, so that a line of them has no steps on level ground. The old mod had Rail Ballast
-    3A at 3.43 m, Rail Ballast 3C at 3.43 m and Rail Ballast 3D at 3.43 m.
+    Track on ballast, set 3. A quarter turn brings the rails along the forward. The rails are 4.59 m
+    over the bottom, so the ground under it may differ by more than the 2 m of the profile. They all
+    stand 3.73 m deep, so that a line of them has no steps on level ground. The old mod had Rail
+    Ballast 3A at 3.43 m, Rail Ballast 3C at 3.43 m and Rail Ballast 3D at 3.43 m.
   -->
   <Pool Id="RailBallast3" Profile="Building">
-    <Entry Prefab="(NPC-SY) Rail Ballast 3A" GroundOffset="-3.73" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Ballast 3B" GroundOffset="-3.73" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Ballast 3C" GroundOffset="-3.73" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Ballast 3D" GroundOffset="-3.73" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 3A" GroundOffset="-3.73" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Ballast 3B" GroundOffset="-3.73" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Ballast 3C" GroundOffset="-3.73" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Ballast 3D" GroundOffset="-3.73" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
   </Pool>
 
   <!--
-    Track on ballast, set 4. The rails run along the piece's forward. They all stand 10.38 m deep,
-    so that a line of them has no steps on level ground.
+    Track on ballast, set 4. They all stand 10.38 m deep, so that a line of them has no steps on
+    level ground.
   -->
   <Pool Id="RailBallast4" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Ballast 4A" GroundOffset="-10.38" />
@@ -53,20 +77,20 @@
   </Pool>
 
   <!--
-    Track on a bridge, set 1. The rails run across the piece's forward. The lowest part of a train
-    is 9.64 m over the bottom, so the ground under it may differ by more than the 2 m of the
+    Track on a bridge, set 1. A quarter turn brings the rails along the forward. The lowest part of
+    a train is 9.64 m over the bottom, so the ground under it may differ by more than the 2 m of the
     profile. They all stand 8.94 m deep, so that a line of them has no steps on level ground.
   -->
   <Pool Id="RailBridge1" Profile="Building">
-    <Entry Prefab="(NPC-SY) Rail Bridge 1A" GroundOffset="-8.94" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Bridge 1B" GroundOffset="-8.94" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Bridge 1C" GroundOffset="-8.94" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 1A" Yaw="-90" GroundOffset="-8.94" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 1B" Yaw="-90" GroundOffset="-8.94" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 1C" Yaw="-90" GroundOffset="-8.94" MaxHeightVariation="4" />
   </Pool>
 
   <!--
-    Track on a bridge, set 2. The rails run along the piece's forward. The lowest part of a train is
-    22.11 m over the bottom, so the ground under it may differ by more than the 2 m of the profile.
-    They all stand 8.9 m deep, so that a line of them has no steps on level ground.
+    Track on a bridge, set 2. The lowest part of a train is 22.11 m over the bottom, so the ground
+    under it may differ by more than the 2 m of the profile. They all stand 8.9 m deep, so that a
+    line of them has no steps on level ground.
   -->
   <Pool Id="RailBridge2" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Bridge 2A" GroundOffset="-8.9" MaxHeightVariation="4" />
@@ -75,9 +99,8 @@
   </Pool>
 
   <!--
-    Track on a bridge, set 3. The rails run along the piece's forward. They all stand 9.29 m deep,
-    so that a line of them has no steps on level ground. The old mod had Rail Bridge 3B at 8.72 m
-    and Rail Bridge 3C at 8.29 m.
+    Track on a bridge, set 3. They all stand 9.29 m deep, so that a line of them has no steps on
+    level ground. The old mod had Rail Bridge 3B at 8.72 m and Rail Bridge 3C at 8.29 m.
   -->
   <Pool Id="RailBridge3" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Bridge 3A" GroundOffset="-9.29" />
@@ -86,14 +109,27 @@
   </Pool>
 
   <!--
-    A station with benches at the track. The rails are 4.63 m over the bottom, so the ground under
-    it may differ by more than the 2 m of the profile.
+    A station with benches at the track. A quarter turn brings the rails along the forward. The
+    rails are 4.63 m over the bottom, so the ground under it may differ by more than the 2 m of the
+    profile.
   -->
   <Pool Id="RailBenches" Profile="Building">
-    <Entry Prefab="(NPC-SY) Rail Station Benches 01" GroundOffset="-3.08" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Station Benches 02" GroundOffset="-3.12" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Station Benches 03" GroundOffset="-3.12" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Station Benches 04" GroundOffset="-3.12" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Station Benches 01" GroundOffset="-3.08" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Station Benches 02" GroundOffset="-3.12" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Station Benches 03" GroundOffset="-3.12" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Station Benches 04" GroundOffset="-3.12" MaxHeightVariation="4">
+      <Up x="0" y="0" z="-1" />
+      <Forward x="0" y="1" z="0" />
+    </Entry>
   </Pool>
 
   <!--

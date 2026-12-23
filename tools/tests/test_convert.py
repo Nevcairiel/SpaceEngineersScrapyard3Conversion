@@ -8,6 +8,7 @@ import unittest.mock
 import xml.etree.ElementTree as ET
 
 import convert
+import corrections
 import old_mod
 import prefab_measure
 import spots
@@ -16,6 +17,7 @@ from tests import folders
 OLD = old_mod.old_folder(folders.SY)
 CONTENT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "Content")
 NPC = "(NPC-SY) "
+TRACK = tuple("RailBallast%d" % n for n in (1, 2, 3, 4)) + tuple("RailBridge%d" % n for n in (1, 2, 3))
 
 
 def read(*path):
@@ -45,6 +47,12 @@ class ConvertTests(unittest.TestCase):
 
     def offset(self, short):
         return self.pieces[NPC + short].get("GroundOffset")
+
+    def measured(self, name):
+        """The piece as its element in the XML turns it."""
+        piece = self.pieces[name]
+        vectors = {tag.lower(): tuple(float(piece.find(tag).get(axis)) for axis in "xyz") for tag in ("Up", "Forward") if piece.find(tag) is not None}
+        return prefab_measure.measure(self.prefabs[name], yaw=float(piece.get("Yaw")) if piece.get("Yaw") else None, **vectors)
 
     def shares(self, pool, part=1.0, shares=None):
         """prefab -> how often the pool gives it, through the pools in it. None is nothing."""
@@ -217,27 +225,31 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual([], [name for name in higher if name not in comments])
 
     def test_track_of_a_set_joins(self):
-        # Seen from above, the pieces of a set take the same room along the track.
-        along = {"RailBallast1": 2, "RailBallast2": 0, "RailBallast3": 0, "RailBallast4": 2, "RailBridge1": 0, "RailBridge2": 2, "RailBridge3": 2}
-        for pool, axis in along.items():
+        # Seen from above, the pieces of a set take the same room along the track, which is along their forward.
+        for pool in TRACK:
             entries = list(self.pools[pool].iter("Entry"))
             self.assertEqual(1, len({entry.get("GroundOffset") for entry in entries}), pool)
-            measures = [prefab_measure.measure(self.prefabs[entry.get("Prefab")]) for entry in entries]
+            measures = [self.measured(entry.get("Prefab")) for entry in entries]
             for measure in measures:
-                self.assertAlmostEqual(measures[0].low[axis], measure.low[axis], delta=.1, msg=pool)
-                self.assertAlmostEqual(measures[0].high[axis], measure.high[axis], delta=.1, msg=pool)
+                self.assertAlmostEqual(measures[0].low[2], measure.low[2], delta=.1, msg=pool)
+                self.assertAlmostEqual(measures[0].high[2], measure.high[2], delta=.1, msg=pool)
+
+    def test_rails_run_along_the_forward(self):
+        for pool in TRACK + ("RailBenches",):
+            for entry in self.pools[pool].iter("Entry"):
+                self.assertGreater(self.measured(entry.get("Prefab")).size[2], 1.3 * self.measured(entry.get("Prefab")).size[0], entry.get("Prefab"))
 
     def test_track_of_a_set_lies_the_same_way(self):
         def track(name):
             """The blocks of the static grid, where their middles are in the piece's frame."""
-            measure = prefab_measure.measure(self.prefabs[name])
+            measure = self.measured(name)
             grid, placed = next((grid, placed) for grid, placed in zip(self.prefabs[name].grids, measure.grids) if grid.static)
             middles = [prefab_measure.times(prefab_measure.add(block.low, block.high), .5) for block in grid.kept()]
             return [(prefab_measure.add(prefab_measure.turn(middle, placed.rotation), placed.position), block.subtype)
                     for middle, block in zip(middles, grid.kept())]
 
         apart = {}
-        for pool in "RailBallast1", "RailBallast2", "RailBallast3", "RailBallast4", "RailBridge1", "RailBridge2", "RailBridge3":
+        for pool in TRACK:
             names = [entry.get("Prefab") for entry in self.pools[pool].iter("Entry")]
             plain = track(names[-1])
             for name in names[:-1]:
@@ -249,17 +261,51 @@ class ConvertTests(unittest.TestCase):
                 if shift != (0, 0, 0):
                     apart[name] = shift
         # Their trains hang over one side, so their middle is not that of the track.
-        self.assertEqual({NPC + "Rail Bridge 1A": (0, 0, .3), NPC + "Rail Bridge 1B": (0, 0, -.19)}, apart)
+        self.assertEqual({NPC + "Rail Bridge 1A": (.3, 0, 0), NPC + "Rail Bridge 1B": (-.19, 0, 0)}, apart)
 
     def test_facing(self):
         turned = {name[len(NPC):] for name, piece in self.pieces.items() if piece.get("Yaw") or piece.find("Up") is not None}
-        self.assertEqual({"Fence #01", "Fence #02", "Fence #03", "Scav #01"}, turned)
+        self.assertEqual(set(corrections.FACING), turned)
         for name in "Fence #01", "Fence #02", "Fence #03":
             self.assertEqual("90", self.pieces[NPC + name].get("Yaw"))
         # Written out, it stands as the engine would stand it anyway.
         want = prefab_measure.measure(self.prefabs[NPC + "Scav #01"]).text("a").splitlines()[2:]
         got = prefab_measure.measure(self.prefabs[NPC + "Scav #01"], yaw=float(self.pieces[NPC + "Scav #01"].get("Yaw")))
         self.assertEqual(want, got.text("a").splitlines()[2:])
+
+    def test_vehicles_face_the_way_they_drive(self):
+        """Forward is where the seats look, on their own up."""
+        for name, prefab in self.prefabs.items():
+            measure = self.measured(name)
+            if measure.has_static or "FlyBy Knight #01" in name:
+                continue
+            for grid, placed in zip(prefab.grids, measure.grids):
+                for block in grid.kept():
+                    if block.type == "Cockpit" and not block.subtype.startswith("Passenger"):
+                        looks, up = (prefab_measure.turn(way, placed.rotation) for way in (block.forward, block.up))
+                        self.assertGreater(-looks[2], .8, name)
+                        self.assertGreater(up[1], .8, name)
+
+    def test_aircraft_fly_forward(self):
+        """The FlyBy Knight's cockpit looks back over its tail, so guns and thrusters say where the nose is."""
+        found = 0
+        for name, prefab in self.prefabs.items():
+            measure = self.measured(name)
+            for grid, placed in zip(prefab.grids, measure.grids):
+                for block in grid.kept():
+                    ahead = -prefab_measure.turn(block.forward, placed.rotation)[2]
+                    if "FlyBy Knight" in name and block.type in ("Thrust", "SmallGatlingGun"):
+                        self.assertGreater(ahead if block.type != "Thrust" else -ahead, .9, name)
+                        found += 1
+        self.assertEqual(5, found)
+
+    def test_twins_face_the_same_way(self):
+        """Two states of one wreck share most blocks, so these have to lie the same way in both."""
+        for one, other in (("Flatliner #01", "Flatliner #02"), ("Skuda #01", "Skuda #02"), ("Rust and Ready #01", "Rust and Ready #02"),
+                           ("Rust and Ready #01", "Rust and Ready #03"), ("WRK-64 Rusty Crane #01", "WRK-64 Rusty Crane #02")):
+            a, b = (self.measured(NPC + name).grids[prefab_measure.main_grid(self.prefabs[NPC + name])].rotation for name in (one, other))
+            for i in range(3):
+                self.assertGreater(prefab_measure.dot(a[i], b[i]), .99, other)
 
     def test_a_yaw_that_would_lay_a_piece_down_is_refused(self):
         with self.assertRaisesRegex(ValueError, "Yaw"):
@@ -329,7 +375,7 @@ class ConvertTests(unittest.TestCase):
         want = {"Hangar #0%d" % number: ["ParkedVehicles"] for number in range(1, 8)}
         want.update({"Highway #0%d" % number: ["DeckVehicles", "DeckVehicles"] for number in (1, 2)})
         want["Service Station #01"] = [["Rust and Ready #01", "Rust and Ready #02", "Rust and Ready #03", "Rust and Ready #04", "Tom Cruiser #01"], "Dumpsters"]
-        want["Service Station #02"] = [NPC + "Rust and Ready #03", "Dumpsters"]
+        want["Service Station #02"] = [["Rust and Ready #02", "Rust and Ready #03"], "Dumpsters"]
         self.assertEqual(want, slots)
         for piece in self.defined:
             for slot in piece.findall("Slot"):
@@ -345,7 +391,7 @@ class ConvertTests(unittest.TestCase):
     def test_a_vehicle_has_its_place_free(self):
         # Held against the blocks themselves, not against the spot the script found.
         def box(name, at):
-            measure = prefab_measure.measure(self.prefabs[name])
+            measure = self.measured(name)
             return prefab_measure.add(measure.low, at), prefab_measure.add(measure.high, at)
 
         def overlap(a, b):
@@ -366,7 +412,7 @@ class ConvertTests(unittest.TestCase):
                     checked += 1
                 for first, second in zip(vehicles, vehicles[1:]):
                     self.assertFalse(any(overlap(a, b) for a in first for b in second), name)
-        self.assertEqual(7 * 20 + 2 * 2 * 18 + 5 + 1, checked)
+        self.assertEqual(7 * 20 + 2 * 2 * 18 + 5 + 2, checked)
 
     def test_where_they_are(self):
         for short, places in {"Hangar #01": [(-1.25, 2.5, 1.25)], "Hangar #02": [(7.5, 2.5, 0)], "Highway #01": [(-2.5, 10, 2), (2.5, 10, 11.25)], "Highway #02": [(0, 10, -8.75), (-2.5, 10, 6.25)],

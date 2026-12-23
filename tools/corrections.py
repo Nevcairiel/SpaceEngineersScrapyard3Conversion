@@ -19,6 +19,32 @@ FACING = {
                      "and of the cockpit."),
 }
 
+# Vehicles whose Remote Control doesn't look where they drive. The old mod turned them by it all the same. Forward is their nose here,
+# so that a theme can say how a vehicle stands to what is beside it.
+_UP, _LEFT, _AHEAD, _BACK = (0, 1, 0), (-1, 0, 0), (0, 0, -1), (0, 0, 1)
+_BACKWARDS = "The old mod had it facing backwards."
+_SIDEWAYS = "The old mod had it facing sideways."
+FACING.update({name: (0, _BACKWARDS) for name in (
+    "Antonio Vanderas #01", "Antonio Vanderas #02", "Antonio Vanderas #03", "Combine Harvester 02", "M8 Collie Pickup #01",
+    "M8 Collie Pickup #03", "Rush Jeep #01", "Skuda #01", "Skuda #02", "Skuda #03", "Tom Cruiser #01", "Tom Cruiser #02")})
+FACING.update({
+    # The cockpit looks back over the tail. Its gun and thrusters say where the nose is.
+    "FlyBy Knight #01": (0, _SIDEWAYS),
+    "WRK-64 Rusty Crane #02": (0, _SIDEWAYS),
+    # These were built lying on another side, so a yaw is not enough.
+    "Rust and Ready #01": ((_LEFT, _BACK), _SIDEWAYS),
+    "Rust and Ready #02": ((_LEFT, _BACK), _SIDEWAYS),
+    "Rust and Ready #03": ((_LEFT, _BACK), _BACKWARDS),
+    "Tractor and Cultivator": ((_AHEAD, _LEFT), _SIDEWAYS),
+    "Flatliner #02": ((_LEFT, _AHEAD), "The old mod had it lying on its side, unlike the other six."),
+})
+
+# Track whose rails ran across its forward. All others have them along it.
+_RAILS = "A quarter turn brings the rails along the forward."
+FACING.update({"Rail Ballast %d%s" % (n, x): ((_AHEAD, _UP), _RAILS) for n in (2, 3) for x in "ABCD"})
+FACING.update({"Rail Station Benches 0%d" % n: ((_AHEAD, _UP), _RAILS) for n in (1, 2, 3, 4)})
+FACING.update({"Rail Bridge 1%s" % x: (-90, _RAILS) for x in "ABC"})
+
 # What else a reader should know of a piece.
 NOTES = {
     "Silo #03": "It stood this deep in the old mod too, which may have been a mistake there.",

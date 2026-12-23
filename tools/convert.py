@@ -93,11 +93,10 @@ def structure_files(old):
     def pool(name, spawner, comment, **more):
         return Pool(name, comment, old.names(spawner), **more)
 
-    def rail(name, number, along):
-        return Pool(name, "%s %s. The rails run %s." % ("Track on ballast, set" if "Ballast" in number else "Track on a bridge, set", number[-1], along),
+    def rail(name, number):
+        return Pool(name, "%s %s." % ("Track on ballast, set" if "Ballast" in number else "Track on a bridge, set", number[-1]),
                     [prefab for prefab, _ in group("Train Rail " + number).prefabs], one_depth=True)
 
-    ahead, across = "along the piece's forward", "across the piece's forward"
     parked, deck = old.parked, old.deck
     close = old.names("CloseVehicleSecondary")
     civil = old.names("VehicleCivCore")
@@ -141,11 +140,11 @@ def structure_files(old):
             ]),
         "Trains.xml": (
             "Trains on their track. Each set of track is a pool: pieces with parts of a train on them, and the last one of each set "
-            "is plain track. The sets don't join each other, as their rails lie at different places.",
+            "is plain track. The rails run along the forward of every piece, so a line of track goes straight ahead. The sets don't join "
+            "each other, as their rails lie at different places.",
             [], [
-                rail("RailBallast1", "Ballast 1", ahead), rail("RailBallast2", "Ballast 2", across),
-                rail("RailBallast3", "Ballast 3", across), rail("RailBallast4", "Ballast 4", ahead),
-                rail("RailBridge1", "Bridge 1", across), rail("RailBridge2", "Bridge 2", ahead), rail("RailBridge3", "Bridge 3", ahead),
+                rail("RailBallast1", "Ballast 1"), rail("RailBallast2", "Ballast 2"), rail("RailBallast3", "Ballast 3"), rail("RailBallast4", "Ballast 4"),
+                rail("RailBridge1", "Bridge 1"), rail("RailBridge2", "Bridge 2"), rail("RailBridge3", "Bridge 3"),
                 Pool("RailBenches", "A station with benches at the track.", [prefab for prefab, _ in group("Train Rail Benches").prefabs]),
                 Pool("Trains", "Any of them, as the anchor of a place. An entry can name another pool: the set is picked first, then a "
                                "piece of it. The old list names the benches four times and each set once, so they come in 4 of 11 cases.",
