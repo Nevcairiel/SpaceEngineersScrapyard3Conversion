@@ -32,9 +32,9 @@ Addons\SYCoreOld` in SY.
 - Never two Torch servers at once. Only `SY-Torch-DevServer` is used.
 - Conventional Commits, no attribution lines, code and documents apart, no push.
 - SY commits use the scope `tools`. SY's full suite passes after tasks 1, 2 and 3.
-- A fresh Opus reviewer checks the result of every task before the next one starts, and Fable once the
-  findings are worked in (Hendrik, 23 December 2026). Then Hendrik gets a short report with the commits
-  and test results.
+- A fresh Opus reviewer checks the result of every task before the next one starts. Then Hendrik gets a
+  short report with the commits and test results. At the end of part 1 Fable reviews the whole of it once
+  (Hendrik, 23 December 2026).
 
 ## Review focus
 
@@ -64,6 +64,8 @@ Addons\SYCoreOld` in SY.
   not to become a task of its own.
 - **Lines, second structures and narrowed footprints** belong to part 2, where the joins are tried. Part
   1 only gives the pieces of one line their common height. Pylons get none, as wide gaps part them.
+  - Found in task 5, for part 2: the trains on Rail Bridge 1A and 1B hang over one side, so the middle of
+    the piece is 0.30 m and 0.19 m beside that of the track. They need a `Pivot` there.
 - **Facing.** `Yaw` stands a piece on its main grid's own up. In 54 prefabs, among them ballast 1 to 3,
   the highways and the pipes, the marker's up is another one, and a `Yaw` would lay them on their side.
   Those get `Up` and `Forward` where they need a correction. The script refuses a `Yaw` there.
