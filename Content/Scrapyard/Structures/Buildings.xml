@@ -5,7 +5,7 @@
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
-  <!-- All equally common, as in the old mod. -->
+  <!-- Wide halls with room for a vehicle. -->
   <Pool Id="Hangars" Profile="Building">
     <Entry Prefab="(NPC-SY) Hangar #01" GroundOffset="-1.25" />
     <Entry Prefab="(NPC-SY) Hangar #02" GroundOffset="-1.12" />
@@ -18,7 +18,7 @@
     <Entry Prefab="(NPC-SY) Hangar #07" GroundOffset="-1.93" />
   </Pool>
 
-  <!-- Halls, towers, tanks and workshops of a works, all equally common. -->
+  <!-- Halls, towers, tanks and workshops of a works. -->
   <Pool Id="Industrial" Profile="Building">
     <Entry Prefab="(NPC-SY) Basic Production Hall #01" GroundOffset="-2" />
     <Entry Prefab="(NPC-SY) Basic Production Hall #02" GroundOffset="-2.8" />
@@ -41,7 +41,7 @@
     <Entry Prefab="(NPC-SY) Garage 01" GroundOffset="-1.13" />
   </Pool>
 
-  <!-- All equally common. -->
+  <!-- As wide as the hangars. -->
   <Pool Id="Warehouses" Profile="Building">
     <!--
       Set 2 m deep in place of the old 2.41 m, or the small grids in it, 2.09 m over its bottom,
@@ -57,8 +57,7 @@
   </Pool>
 
   <!--
-    All equally common. In the old list half of the picks were empty: that chance belongs to the
-    slot that uses the pool.
+    Half of the old list stood for no office. That chance belongs to the slot that uses the pool.
   -->
   <Pool Id="Offices" Profile="Building">
     <Entry Prefab="(NPC-SY) Office #01" GroundOffset="-1.62" />
@@ -68,7 +67,6 @@
     <Entry Prefab="(NPC-SY) Office #05" GroundOffset="-0.56" />
   </Pool>
 
-  <!-- Both equally common. -->
   <Pool Id="ServiceStations" Profile="Building">
     <Entry Prefab="(NPC-SY) Service Station #01" GroundOffset="-1.8" />
     <Entry Prefab="(NPC-SY) Service Station #02" GroundOffset="-1.7" />

@@ -15,7 +15,9 @@
   <Structure Prefab="(NPC-SY) Flatliner #06" Profile="Loose" />
   <Structure Prefab="(NPC-SY) Flatliner #07" Profile="Loose" />
 
-  <!-- Those the old mod put inside hangars, on highways and at service stations. -->
+  <!--
+    Those the old mod put inside hangars, on highways and at service stations. The Skudas are rarer.
+  -->
   <Pool Id="ParkedVehicles" Profile="Loose">
     <Entry Prefab="(NPC-SY) Red Jalopy #01" />
     <!-- Its containers held a few items in the old mod. Here they start empty. -->
@@ -43,8 +45,10 @@
   </Pool>
 
   <!--
-    What stands beside a road or a building. ParkedVehicles weighs what its vehicles weigh together,
-    on the scale of this pool, so each vehicle comes as often as in the old flat list.
+    What stands beside a road or a building: those above, and some more. A pool in a pool must weigh
+    what its entries weigh together, or they come less often than those that stand here. The weights
+    in ParkedVehicles add up to 18.5, and a weight of 1 there is as much as 2 here. That makes 37,
+    to be worked out again when that pool changes.
   -->
   <Pool Id="RoadVehicles" Profile="Loose">
     <Entry Ref="ParkedVehicles" Weight="37" />
@@ -59,7 +63,11 @@
     <Entry Ref="(NPC-SY) Flatliner #07" />
   </Pool>
 
-  <!-- All civilian vehicles, in the same way. -->
+  <!--
+    All civilian vehicles, in the same way: those above, and bikes, buses and other odd ones. The
+    weights in RoadVehicles add up to 46, and a weight of 1 there is as much as 1 here. That makes
+    46, to be worked out again when that pool changes.
+  -->
   <Pool Id="CivilianVehicles" Profile="Loose">
     <Entry Ref="RoadVehicles" Weight="46" />
     <Entry Prefab="(NPC-SY) Construction Scout 01" />
@@ -76,8 +84,8 @@
   </Pool>
 
   <!--
-    The Flatliners are in here too, half as often as the others. A structure in two pools is written
-    once, above, and the pools refer to it.
+    The Flatliners are in here too. A structure in two pools is written once, above, and the pools
+    refer to it.
   -->
   <Pool Id="MilitaryVehicles" Profile="Loose">
     <Entry Prefab="(NPC-SY) Beetle #01" />

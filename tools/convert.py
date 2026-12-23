@@ -19,7 +19,7 @@ CONTENT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 NPC = "(NPC-SY) "
 WIDTH = 100
 
-# The profile a static piece takes its depth from unless it stands deeper.
+# The engine sets every static piece this deep at least, so a GroundOffset counts only below it.
 LEAST_DEPTH = -.5
 
 
@@ -80,33 +80,30 @@ def structure_files(old):
         "Buildings.xml": (
             "The large buildings. Each kind is a pool, and the themes use most of them as the anchor of a place.",
             [], [
-                pool("Hangars", "Hangar", "All equally common, as in the old mod."),
-                pool("Industrial", "Industrial", "Halls, towers, tanks and workshops of a works, all equally common."),
-                pool("Warehouses", "Warehouse", "All equally common."),
-                pool("Offices", "Office", "All equally common. In the old list half of the picks were empty: that chance belongs to the slot "
-                                          "that uses the pool."),
-                pool("ServiceStations", "Service Station", "Both equally common."),
+                pool("Hangars", "Hangar", "Wide halls with room for a vehicle."),
+                pool("Industrial", "Industrial", "Halls, towers, tanks and workshops of a works."),
+                pool("Warehouses", "Warehouse", "As wide as the hangars."),
+                pool("Offices", "Office", "Half of the old list stood for no office. That chance belongs to the slot that uses the pool."),
+                pool("ServiceStations", "Service Station", None),
                 pool("Watchtowers", "WatchTower", "Watchtowers, and three lonely houses the old mod counted among them."),
             ]),
         "Farm.xml": (
             "What stands on a farm: silos, water towers and wind towers as anchors, and the things around them.",
             [], [
-                pool("Silos", "Silo", "Silo #01 comes twice as often as each of the others."),
-                pool("WaterTowers", "WaterTower", "The second one comes half as often as the first."),
-                pool("WindTowers", "WindTower", "Two of the four come half as often as the others."),
+                pool("Silos", "Silo", None),
+                pool("WaterTowers", "WaterTower", None),
+                pool("WindTowers", "WindTower", None),
                 pool("FarmThings", "Farm",
                      "Machines and gear of a farm. NothingWeight is the weight of no piece at all: of 22 parts here 10 are nothing, "
-                     "so 55 % of the picks give something, as in the old list. The other pools leave that chance to the slots, as "
-                     "several themes share them with different ones. The pool holds static and loose pieces, so each entry names "
-                     "its own profile.", nothing=True),
-                pool("Fences", "Fence", "Panels for a line, all equally common.", one_depth=True),
+                     "so 55 % of the picks give something. The other pools leave that chance to the slots, as several themes share them "
+                     "with different ones. This pool holds static and loose pieces, so each entry names its own profile.", nothing=True),
+                pool("Fences", "Fence", "Panels for a line.", one_depth=True),
             ]),
         "Sheds.xml": (
             "Sheds and outhouses, which stand beside something larger.",
             [], [
-                pool("Sheds", "ShedCore", "All equally common. Where the old mod asked for a second shed, most picks were empty: that chance "
-                                          "belongs to the slot."),
-                pool("Outhouses", "Outhouse", "All equally common."),
+                pool("Sheds", "ShedCore", "Beside most places a shed is meant to stand in 21 % of the cases only. That chance belongs to the slot."),
+                pool("Outhouses", "Outhouse", None),
             ]),
         "Trains.xml": (
             "Trains on their track. Each set of track is a pool: pieces with parts of a train on them, and the last one of each set "
@@ -117,42 +114,42 @@ def structure_files(old):
                 rail("RailBridge1", "Bridge 1", across), rail("RailBridge2", "Bridge 2", ahead), rail("RailBridge3", "Bridge 3", ahead),
                 Pool("RailBenches", "A station with benches at the track.", [prefab for prefab, _ in group("Train Rail Benches").prefabs]),
                 Pool("Trains", "Any of them, as the anchor of a place. An entry can name another pool: the set is picked first, then a "
-                               "piece of it. The old list named the benches four times, so they weigh 4 and come in 4 of 11 cases.",
+                               "piece of it. The old list names the benches four times and each set once, so they come in 4 of 11 cases.",
                      [], nested=sets),
             ]),
         "Roads.xml": (
             "What runs along a road or across the country: highway, pipeline and power line.",
             [], [
                 pool("Highways", "Highway", "Broken bits of a raised road. Their ends don't match, so they stand alone."),
-                pool("Pipes", "Pipeline", "Pieces of a pipeline that runs across their forward, all equally common. The left end of Pipe #01 lies on "
-                                          "the ground, so it can only be the first piece of a line to its right.", one_depth=True),
+                pool("Pipes", "Pipeline", "Pieces of a pipeline that runs across their forward. The left end of Pipe #01 lies on the ground, "
+                                          "so it can only be the first piece of a line to its right.", one_depth=True),
                 pool("PipesB", "PipelineB", "Bits of pipe that lie apart from the pipeline."),
-                pool("Pylons", "Powerline", "One pylon in five is a fallen one."),
-                pool("Billboards", "Billboard", "All equally common."),
+                pool("Pylons", "Powerline", "High Tension #02 has fallen over, which is rare."),
+                pool("Billboards", "Billboard", None),
             ]),
         "Machines.xml": (
             "Machines of a building site, and dumpsters.",
             [], [
-                pool("TowerCranes", "TowerCrane", "The two cranes the old list named most weigh 4."),
-                pool("Excavators", "Excavator", "All equally common."),
-                pool("Dumpsters", "Dumpster", "All equally common."),
+                pool("TowerCranes", "TowerCrane", None),
+                pool("Excavators", "Excavator", None),
+                pool("Dumpsters", "Dumpster", None),
             ]),
         "Vehicles.xml": (
             "Wrecked vehicles. None is static: they are set down whole and settle on the ground. The old mod had long lists of vehicles that "
             "repeated each other. Here each vehicle stands in one pool, and a larger pool holds a smaller one.",
             flatliners, [
-                Pool("ParkedVehicles", "Those the old mod put inside hangars, on highways and at service stations.", parked),
-                Pool("RoadVehicles", "What stands beside a road or a building. ParkedVehicles weighs what its vehicles weigh together, on the "
-                                     "scale of this pool, so each vehicle comes as often as in the old flat list.",
+                Pool("ParkedVehicles", "Those the old mod put inside hangars, on highways and at service stations. The Skudas are rarer.", parked),
+                Pool("RoadVehicles", "What stands beside a road or a building: those above, and some more. A pool in a pool must weigh what "
+                                     "its entries weigh together, or they come less often than those that stand here.",
                      [name for name in close if name not in parked], nested={"ParkedVehicles": parked}),
-                Pool("CivilianVehicles", "All civilian vehicles, in the same way.", [name for name in civil if name not in close],
-                     nested={"RoadVehicles": [name for name in civil if name in close]}),
-                pool("MilitaryVehicles", "VehicleMilCore", "The Flatliners are in here too, half as often as the others. A structure in two pools "
-                                                           "is written once, above, and the pools refer to it."),
+                Pool("CivilianVehicles", "All civilian vehicles, in the same way: those above, and bikes, buses and other odd ones.",
+                     [name for name in civil if name not in close], nested={"RoadVehicles": [name for name in civil if name in close]}),
+                pool("MilitaryVehicles", "VehicleMilCore", "The Flatliners are in here too. A structure in two pools is written once, above, "
+                                                           "and the pools refer to it."),
             ]),
         "Aircraft.xml": (
             "Crashed aircraft. The old mod dropped them from some metres up. The engine sets them down whole.",
-            [], [pool("Aircraft", "VehiclePlaneCore", "All equally common.")]),
+            [], [pool("Aircraft", "VehiclePlaneCore", None)]),
     }
 
 
@@ -180,7 +177,7 @@ def turned(short):
 
 
 def depth(old, name, one_depth):
-    """The GroundOffset of a static piece, or None for that of its profile, and why it is not the old one.
+    """The GroundOffset of a static piece, or None where it needs none, and why it is not the old one.
 
     one_depth has the names of all the pieces that share a depth, if this is one of them.
     """
@@ -215,6 +212,8 @@ def piece(old, name, one_depth):
             attributes["GroundOffset"] = _number(offset)
         if reason:
             notes.append(reason)
+    if short in corrections.NOTES:
+        notes.append(corrections.NOTES[short])
     if short in corrections.LIMITS:
         limits, reason = corrections.LIMITS[short]
         attributes.update({limit: _number(value) for limit, value in limits.items()})
@@ -242,13 +241,17 @@ def _vector(tag, vector):
 
 
 def _comment(text, indent):
+    """The lines of a comment. An empty line parts two paragraphs."""
     if "--" in text:
         raise ValueError("a comment can't hold two hyphens: " + text)
     pad = "  " * indent
-    if len(pad) + len(text) + 9 <= WIDTH:
+    if len(pad) + len(text) + 9 <= WIDTH and "\n" not in text:
         return [pad + "<!-- " + text + " -->"]
-    return [pad + "<!--"] + textwrap.wrap(text, WIDTH, initial_indent=pad + "  ", subsequent_indent=pad + "  ",
-                                          break_long_words=False, break_on_hyphens=False) + [pad + "-->"]
+    lines = []
+    for paragraph in text.split("\n\n"):
+        lines += [""] + textwrap.wrap(paragraph, WIDTH, initial_indent=pad + "  ", subsequent_indent=pad + "  ",
+                                      break_long_words=False, break_on_hyphens=False)
+    return [pad + "<!--"] + lines[1:] + [pad + "-->"]
 
 
 def _element(tag, attributes, children, indent):
@@ -311,7 +314,7 @@ def _entries(old, pool):
 
 def _pool(old, pool):
     entries, own = _entries(old, pool)
-    comment, attributes = pool.comment, {"Id": pool.name}
+    comment, attributes = pool.comment or "", {"Id": pool.name}
 
     profiles = {profile(old, name) for name in own if name not in old.structures}
     if len(profiles) == 1:
@@ -329,6 +332,12 @@ def _pool(old, pool):
             comment += " " + note
             for _, _, notes in entries:
                 notes.remove(note)
+    for ref in pool.nested if pool.names else ():
+        # On its own scale that pool adds up to something else than it weighs here.
+        inside = sum(float(entry[0].get("Weight", 1)) for entry in _entries(old, old.pools[ref])[0])
+        weight = next(float(entry[0]["Weight"]) for entry in entries if entry[0].get("Ref") == ref)
+        comment += " The weights in %s add up to %s, and a weight of 1 there is as much as %s here. That makes %s, to be worked out again " \
+                   "when that pool changes." % (ref, _number(inside), _number(weight / inside), _number(weight))
     if pool.one_depth:
         deepest = round(min(old.bottoms[name] for name in own), 2)
         others = [name for name in own if round(old.bottoms[name], 2) != deepest]
@@ -336,7 +345,7 @@ def _pool(old, pool):
         if others:
             comment += " The old mod had %s." % _listed(["%s at %s m" % (name[len(NPC):], _number(-old.bottoms[name])) for name in others])
 
-    lines = [""] + _comment(comment, 1) + ["  <Pool" + "".join(" %s=%s" % (key, quoteattr(value)) for key, value in attributes.items()) + ">"]
+    lines = [""] + (_comment(comment.strip(), 1) if comment else []) + ["  <Pool" + "".join(" %s=%s" % (key, quoteattr(value)) for key, value in attributes.items()) + ">"]
     for attributes, children, notes in entries:
         if notes:
             lines += _comment(" ".join(notes), 2)
@@ -371,13 +380,16 @@ def _manifest(old, files):
               if bottom > LEAST_DEPTH and name not in shared]
     lines = _comment("The Scrapyard mod, converted from its version for Modular Encounters Systems to the Scrapyard engine. The prefabs are "
                      "the old ones, unchanged. The game loads what is in Data, the engine this file and those it lists. The mod shares its "
-                     "prefab ids with the engine's own example mod, so load only one of the two.", 0)
+                     "prefab ids with the engine's own example mod, so load only one of the two.\n\n"
+                     "The weights in the pools are the odds the old lists of spawn groups meant: the frequency of a group, times how often a "
+                     "list names it, on a scale where the most common value in a pool is 1. The old spawner only asked whether a list names a "
+                     "group at all, so some pieces came more often than meant, and some less.", 0)
     lines += [_root("ScrapyardManifest", " SchemaVersion=\"1\" Id=\"Scrapyard\""), "                   xsi:noNamespaceSchemaLocation=\"Scrapyard.xsd\">"]
     lines += _comment("The pieces, one file for each kind of them", 1)
     lines += ["  <File>Scrapyard/Structures/%s</File>" % name for name in files]
     lines += ["  <File>Scrapyard/Loot.xml</File>", ""]
     lines += _comment("Set once for the whole mod: whose the wrecks are (Data/Factions.sbc), what is in them, and what is taken out of the "
-                      "prefabs. A theme or a piece can choose otherwise.", 1)
+                      "prefabs. A theme can have another Owner and other Loot, a structure other Loot and other Processing.", 1)
     lines += ["  <Defaults Owner=\"SCRAP\" Loot=\"BasicLoot\" Processing=\"StripLegacyHelpers\" />", ""]
     lines += _comment("The prefabs were built for the old spawner, which needed a Remote Control in each of them. The engine works out which way a "
                       "piece faces before it takes them out.", 1)
@@ -386,11 +398,16 @@ def _manifest(old, files):
               "    <RemoveBlocks Type=\"%s\" />" % prefab_measure.HELPER_TYPE]
     lines += _comment("Loot adds to what a container holds, so cargo containers start empty.", 2)
     lines += ["    <ClearInventories Type=\"CargoContainer\" />", "  </ProcessingRules>", ""]
-    lines += _comment("What the pieces have in common. Building is for all that is static: it needs fairly level ground and stands at least "
-                      "%s m deep, so that no edge hangs in the air. A piece the old mod set deeper has a GroundOffset of its own, worked out from the "
-                      "old files. These stood less deep and come a little lower now (the old depth in metres, below 0 over the ground): %s."
+    lines += _comment("What the pieces have in common. Building is for all that is static: it needs a slope of 8 degrees at most, and ground that "
+                      "differs by 2 m at most under the piece.\n\n"
+                      "The engine sets a static piece %s m under the lowest ground below it, so that no edge hangs in the air (the world's settings "
+                      "can change that figure). A GroundOffset "
+                      "sinks it by that much under the highest ground, if that is deeper. Those in the pools are what the old mod came to on level "
+                      "ground, worked out from its files. It added up to 1 m of height at random. All old depths given here and in the pools are "
+                      "without that, so they are the deepest it went.\n\n"
+                      "These stood less deep and come a little lower now (the old depth in metres, below 0 over the ground): %s."
                       % (_number(-LEAST_DEPTH), _listed(higher)), 1)
-    lines += ["  <StructureProfile Id=\"Building\" MaxSlope=\"8\" MaxHeightVariation=\"2\" GroundOffset=\"%s\" />" % _number(LEAST_DEPTH)]
+    lines += ["  <StructureProfile Id=\"Building\" MaxSlope=\"8\" MaxHeightVariation=\"2\" />"]
     lines += _comment("Loose is for vehicles and other things that settle by themselves", 1)
     lines += ["  <StructureProfile Id=\"Loose\" MaxSlope=\"12\" />", "</ScrapyardManifest>"]
     return _xml([], lines)
@@ -400,11 +417,14 @@ def _manifest(old, files):
 LOOT = [
     ("Locker", "0-8", [("CargoContainer", "LargeBlockLockers")], "Food, tools, money and components in lockers"),
     ("Armory", "0-8", [("CargoContainer", "LargeBlockLockerRoomCorner"), ("CargoContainer", "LargeBlockWeaponRack")],
-     "Weapons and ammunition. The old mod misspelled the weapon rack, so it filled none"),
+     "Weapons, ammunition and tools. The old mod misspelled the weapon rack, so it filled none. The small racks on some vehicles were in no "
+     "rule and stay empty"),
     ("CargoContainer", "0-6", [("CargoContainer", "LargeBlockLargeIndustrialContainer"), ("CargoContainer", "LargeBlockSmallContainer"),
                                ("CargoContainer", "SmallBlockSmallContainer"), ("CargoContainer", "SmallBlockMediumContainer"),
-                               ("CargoContainer", "SmallBlockLargeContainer")],
-     "Components in cargo containers. The old mod also named the Freight blocks here, which are decoration and hold nothing"),
+                               ("CargoContainer", "SmallBlockLargeContainer"), ("CubeBlock", "Freight1"), ("CubeBlock", "Freight2"),
+                               ("CubeBlock", "Freight3")],
+     "Components, food and ammunition. The Freight blocks look like decoration but hold something. For ClearInventories in the manifest they "
+     "are no cargo containers, so what a prefab has in them stays"),
     ("O2H2", "1-8", [("OxygenGenerator", None)],
      "Ice in at least one oxygen generator, if there is any. Without a Subtype every generator counts, also ones the old mod did not name. "
      "No prefab here has one of those"),
@@ -435,6 +455,7 @@ def build(sy, game_data):
     old = Old(sy, game_data)
     files = structure_files(old)
     old.structures = {name for _, structures, _ in files.values() for name in structures}
+    old.pools = {pool.name: pool for _, _, pools in files.values() for pool in pools}
     planetary = os.path.join(old.folder, "Prefabs", "Planetary")
     example = os.path.join(sy, "mods", "ScrapyardExample")
     written = {"Data/Prefabs/" + os.path.relpath(path, planetary).replace("\\", "/"): _bytes(path) for path in old.files.values()}

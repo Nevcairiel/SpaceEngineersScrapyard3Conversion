@@ -9,10 +9,10 @@
   </Pool>
 
   <!--
-    Pieces of a pipeline that runs across their forward, all equally common. The left end of Pipe
-    #01 lies on the ground, so it can only be the first piece of a line to its right. They all stand
-    1.22 m deep, so that a line of them has no steps on level ground. The old mod had Pipe #01 at
-    0.42 m and Pipe #02 at 0.72 m.
+    Pieces of a pipeline that runs across their forward. The left end of Pipe #01 lies on the
+    ground, so it can only be the first piece of a line to its right. They all stand 1.22 m deep, so
+    that a line of them has no steps on level ground. The old mod had Pipe #01 at 0.42 m and Pipe
+    #02 at 0.72 m.
   -->
   <Pool Id="Pipes" Profile="Building">
     <Entry Prefab="(NPC-SY) Pipe #01" GroundOffset="-1.22" />
@@ -26,13 +26,12 @@
     <Entry Prefab="(NPC-SY) Pipe B #02" GroundOffset="-1.69" />
   </Pool>
 
-  <!-- One pylon in five is a fallen one. -->
+  <!-- High Tension #02 has fallen over, which is rare. -->
   <Pool Id="Pylons" Profile="Building">
     <Entry Prefab="(NPC-SY) High Tension #01" GroundOffset="-0.86" />
     <Entry Prefab="(NPC-SY) High Tension #02" Weight="0.25" />
   </Pool>
 
-  <!-- All equally common. -->
   <Pool Id="Billboards" Profile="Building">
     <Entry Prefab="(NPC-SY) Billboard #01" GroundOffset="-0.62" />
     <Entry Prefab="(NPC-SY) Billboard #02" GroundOffset="-0.81" />

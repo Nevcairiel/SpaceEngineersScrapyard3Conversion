@@ -110,6 +110,18 @@ class ConvertTests(unittest.TestCase):
                     # The game refuses a comment inside a text element, as in <File>a<!-- b --></File>.
                     self.assertIsNone(re.search(rb"<(\w+)[^<>]*>[^<>]*[^<>\s][^<>]*<!--", re.sub(rb"<!--.*?-->", b"<!---->", data, flags=re.S)))
 
+    def test_what_holds_for_the_whole_mod(self):
+        self.assertEqual({"SchemaVersion": "1", "Id": "Scrapyard"},
+                         {name: value for name, value in self.manifest.attrib.items() if not name.startswith("{")})
+        defaults = self.manifest.find("Defaults")
+        self.assertEqual({"Owner": "SCRAP", "Loot": "BasicLoot", "Processing": "StripLegacyHelpers"}, defaults.attrib)
+        self.assertEqual([], list(defaults))
+        self.assertEqual("SCRAP", ET.fromstring(read("Data", "Factions.sbc")).find(".//Faction").get("Tag"))
+        self.assertEqual([("RemoveBlocks", {"Name": "DeleteThisBlock"}), ("RemoveBlocks", {"Type": "RemoteControl"}), ("ClearInventories", {"Type": "CargoContainer"})],
+                         [(rule.tag, rule.attrib) for rule in self.manifest.find("ProcessingRules")])
+        self.assertEqual([{"Id": "Building", "MaxSlope": "8", "MaxHeightVariation": "2"}, {"Id": "Loose", "MaxSlope": "12"}],
+                         [found.attrib for found in self.manifest.iter("StructureProfile")])
+
     def test_every_file_is_listed(self):
         listed = {file.text for file in self.manifest.iter("File")}
         found = {path for path in self.written
@@ -280,16 +292,23 @@ class ConvertTests(unittest.TestCase):
         there = collections.Counter((block.type, block.subtype) for prefab in self.prefabs.values() for grid in prefab.grids for block in grid.kept())
         self.assertEqual({"Locker": "0-8", "Armory": "0-8", "CargoContainer": "0-6", "O2H2": "1-8", "Cockpit": "0-8"},
                          {re.fullmatch(r"\(NPC-SY\)(\w+)-LootContainer", rule.get("Container")).group(1): rule.get("Count") for rule in self.rules})
+        rules = {rule.get("Container")[len("(NPC-SY)"):-len("-LootContainer")]: {(block.get("Type"), block.get("Subtype")) for block in rule.iter("Block")}
+                 for rule in self.rules}
+        self.assertEqual({("CargoContainer", "LargeBlockLockers")}, rules["Locker"])
+        self.assertEqual({("CargoContainer", "LargeBlockLockerRoomCorner"), ("CargoContainer", "LargeBlockWeaponRack")}, rules["Armory"])
+        self.assertEqual({("OxygenGenerator", None)}, rules["O2H2"])
+        self.assertEqual({"CargoContainer", "CubeBlock"}, {kind for kind, _ in rules["CargoContainer"]})
+        self.assertEqual({"Cockpit"}, {kind for kind, _ in rules["Cockpit"]})
         filled = set()
         for block in [block for rule in self.rules for block in rule.iter("Block")]:
             of_kind = {key for key in there if key[0] == block.get("Type") and block.get("Subtype") in (None, key[1])}
             self.assertTrue(of_kind, "no prefab has a block %s" % block.attrib)
             self.assertFalse(filled & of_kind, "two rules fill %s" % block.attrib)
             filled |= of_kind
-        # All the old profiles named that a prefab has, but for the freight, which has no inventory. One subtype was wrong.
+        # All the old profiles named that a prefab has. One subtype was wrong.
         with open(os.path.join(OLD, "Loot Profile.sbc"), encoding="utf-8") as file:
             old = set(re.findall(r"\[ContainerBlockTypes:MyObjectBuilder_(\w+)/(\w+)\]", file.read().replace("LockerWeaponRack", "WeaponRack")))
-        self.assertEqual({key for key in old if there[key] and not key[1].startswith("Freight")}, filled)
+        self.assertEqual({key for key in old if there[key]}, filled)
 
     def test_container_types(self):
         with open(os.path.join(OLD, "ContainerTypes.sbc"), "rb") as file:

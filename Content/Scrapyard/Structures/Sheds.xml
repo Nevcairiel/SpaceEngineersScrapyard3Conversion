@@ -3,8 +3,8 @@
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    All equally common. Where the old mod asked for a second shed, most picks were empty: that
-    chance belongs to the slot.
+    Beside most places a shed is meant to stand in 21 % of the cases only. That chance belongs to
+    the slot.
   -->
   <Pool Id="Sheds" Profile="Building">
     <Entry Prefab="(NPC-SY) Shed Long #01" GroundOffset="-2.28" />
@@ -27,7 +27,6 @@
     <Entry Prefab="(NPC-SY) Shed Small #04" GroundOffset="-2.19" />
   </Pool>
 
-  <!-- All equally common. -->
   <Pool Id="Outhouses" Profile="Building">
     <Entry Prefab="(NPC-SY) Outhouse #01" GroundOffset="-2.6" />
     <Entry Prefab="(NPC-SY) Outhouse #02" GroundOffset="-2.1" />

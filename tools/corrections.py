@@ -19,6 +19,11 @@ FACING = {
                      "and of the cockpit."),
 }
 
+# What else a reader should know of a piece.
+NOTES = {
+    "Silo #03": "It stood this deep in the old mod too, which may have been a mistake there.",
+}
+
 # MaxSlope and MaxHeightVariation, where a piece needs others than its profile has.
 LIMITS = {
 }

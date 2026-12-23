@@ -2,7 +2,6 @@
 <!-- Machines of a building site, and dumpsters. -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
-  <!-- The two cranes the old list named most weigh 4. -->
   <Pool Id="TowerCranes" Profile="Building">
     <Entry Prefab="(NPC-SY) Tower Crane #01" Weight="4" GroundOffset="-3.05" />
     <Entry Prefab="(NPC-SY) Tower Crane #02" Weight="4" GroundOffset="-1.09" />
@@ -14,14 +13,12 @@
     <Entry Prefab="(NPC-SY) Tower Crane #08" />
   </Pool>
 
-  <!-- All equally common. -->
   <Pool Id="Excavators" Profile="Loose">
     <Entry Prefab="(NPC-SY) Excavator #01" />
     <Entry Prefab="(NPC-SY) Excavator #02" />
     <Entry Prefab="(NPC-SY) Excavator #03" />
   </Pool>
 
-  <!-- All equally common. -->
   <Pool Id="Dumpsters" Profile="Loose">
     <Entry Prefab="(NPC-SY) Dumpster #01" />
     <Entry Prefab="(NPC-SY) Dumpster #02" />

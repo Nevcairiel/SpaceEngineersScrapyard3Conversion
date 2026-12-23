@@ -4,6 +4,11 @@
   engine. The prefabs are the old ones, unchanged. The game loads what is in Data, the engine this
   file and those it lists. The mod shares its prefab ids with the engine's own example mod, so load
   only one of the two.
+
+  The weights in the pools are the odds the old lists of spawn groups meant: the frequency of a
+  group, times how often a list names it, on a scale where the most common value in a pool is 1. The
+  old spawner only asked whether a list names a group at all, so some pieces came more often than
+  meant, and some less.
 -->
 <ScrapyardManifest SchemaVersion="1" Id="Scrapyard" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
@@ -20,7 +25,8 @@
 
   <!--
     Set once for the whole mod: whose the wrecks are (Data/Factions.sbc), what is in them, and what
-    is taken out of the prefabs. A theme or a piece can choose otherwise.
+    is taken out of the prefabs. A theme can have another Owner and other Loot, a structure other
+    Loot and other Processing.
   -->
   <Defaults Owner="SCRAP" Loot="BasicLoot" Processing="StripLegacyHelpers" />
 
@@ -36,16 +42,23 @@
   </ProcessingRules>
 
   <!--
-    What the pieces have in common. Building is for all that is static: it needs fairly level ground
-    and stands at least 0.5 m deep, so that no edge hangs in the air. A piece the old mod set deeper
-    has a GroundOffset of its own, worked out from the old files. These stood less deep and come a
-    little lower now (the old depth in metres, below 0 over the ground): Farm Crush (0.46), Water
-    Tower #02 (0.06), Industrial Tower #01 (-0.71), Industrial Tower #05 (0.41), Industrial Tower
-    #06 (-0.02), Small Junkpile #01 (0.23), Small Junkpile #02 (0.37), Workshop #01 (0.43), Workshop
-    #02 (0.44), High Tension #02 (-0.09), Tower Crane #03 (0.34), Tower Crane #05 (0.33), Tower
-    Crane #08 (0.09), Wind Turbine #01 (0.43) and Windmill #01 (0.09).
+    What the pieces have in common. Building is for all that is static: it needs a slope of 8
+    degrees at most, and ground that differs by 2 m at most under the piece.
+
+    The engine sets a static piece 0.5 m under the lowest ground below it, so that no edge hangs in
+    the air (the world's settings can change that figure). A GroundOffset sinks it by that much
+    under the highest ground, if that is deeper. Those in the pools are what the old mod came to on
+    level ground, worked out from its files. It added up to 1 m of height at random. All old depths
+    given here and in the pools are without that, so they are the deepest it went.
+
+    These stood less deep and come a little lower now (the old depth in metres, below 0 over the
+    ground): Farm Crush (0.46), Water Tower #02 (0.06), Industrial Tower #01 (-0.71), Industrial
+    Tower #05 (0.41), Industrial Tower #06 (-0.02), Small Junkpile #01 (0.23), Small Junkpile #02
+    (0.37), Workshop #01 (0.43), Workshop #02 (0.44), High Tension #02 (-0.09), Tower Crane #03
+    (0.34), Tower Crane #05 (0.33), Tower Crane #08 (0.09), Wind Turbine #01 (0.43) and Windmill #01
+    (0.09).
   -->
-  <StructureProfile Id="Building" MaxSlope="8" MaxHeightVariation="2" GroundOffset="-0.5" />
+  <StructureProfile Id="Building" MaxSlope="8" MaxHeightVariation="2" />
   <!-- Loose is for vehicles and other things that settle by themselves -->
   <StructureProfile Id="Loose" MaxSlope="12" />
 </ScrapyardManifest>

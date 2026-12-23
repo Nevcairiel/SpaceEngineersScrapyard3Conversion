@@ -12,14 +12,18 @@
     <Rule Container="(NPC-SY)Locker-LootContainer" Count="0-8">
       <Block Type="CargoContainer" Subtype="LargeBlockLockers" />
     </Rule>
-    <!-- Weapons and ammunition. The old mod misspelled the weapon rack, so it filled none -->
+    <!--
+      Weapons, ammunition and tools. The old mod misspelled the weapon rack, so it filled none. The
+      small racks on some vehicles were in no rule and stay empty
+    -->
     <Rule Container="(NPC-SY)Armory-LootContainer" Count="0-8">
       <Block Type="CargoContainer" Subtype="LargeBlockLockerRoomCorner" />
       <Block Type="CargoContainer" Subtype="LargeBlockWeaponRack" />
     </Rule>
     <!--
-      Components in cargo containers. The old mod also named the Freight blocks here, which are
-      decoration and hold nothing
+      Components, food and ammunition. The Freight blocks look like decoration but hold something.
+      For ClearInventories in the manifest they are no cargo containers, so what a prefab has in
+      them stays
     -->
     <Rule Container="(NPC-SY)CargoContainer-LootContainer" Count="0-6">
       <Block Type="CargoContainer" Subtype="LargeBlockLargeIndustrialContainer" />
@@ -27,6 +31,9 @@
       <Block Type="CargoContainer" Subtype="SmallBlockSmallContainer" />
       <Block Type="CargoContainer" Subtype="SmallBlockMediumContainer" />
       <Block Type="CargoContainer" Subtype="SmallBlockLargeContainer" />
+      <Block Type="CubeBlock" Subtype="Freight1" />
+      <Block Type="CubeBlock" Subtype="Freight2" />
+      <Block Type="CubeBlock" Subtype="Freight3" />
     </Rule>
     <!--
       Ice in at least one oxygen generator, if there is any. Without a Subtype every generator
