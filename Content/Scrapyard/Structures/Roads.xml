@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What runs along a road or across the country: highway, pipeline and power line. -->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
+  <!-- Broken bits of a raised road. Their ends don't match, so they stand alone. -->
+  <Pool Id="Highways" Profile="Building">
+    <Entry Prefab="(NPC-SY) Highway #01" GroundOffset="-2.85" />
+    <Entry Prefab="(NPC-SY) Highway #02" GroundOffset="-1.31" />
+  </Pool>
+
+  <!--
+    Pieces of a pipeline that runs across their forward, all equally common. The left end of Pipe
+    #01 lies on the ground, so it can only be the first piece of a line to its right. They all stand
+    1.22 m deep, so that a line of them has no steps on level ground. The old mod had Pipe #01 at
+    0.42 m and Pipe #02 at 0.72 m.
+  -->
+  <Pool Id="Pipes" Profile="Building">
+    <Entry Prefab="(NPC-SY) Pipe #01" GroundOffset="-1.22" />
+    <Entry Prefab="(NPC-SY) Pipe #02" GroundOffset="-1.22" />
+    <Entry Prefab="(NPC-SY) Pipe #03" GroundOffset="-1.22" />
+  </Pool>
+
+  <!-- Bits of pipe that lie apart from the pipeline. -->
+  <Pool Id="PipesB" Profile="Building">
+    <Entry Prefab="(NPC-SY) Pipe B #01" GroundOffset="-1.39" />
+    <Entry Prefab="(NPC-SY) Pipe B #02" GroundOffset="-1.69" />
+  </Pool>
+
+  <!-- One pylon in five is a fallen one. -->
+  <Pool Id="Pylons" Profile="Building">
+    <Entry Prefab="(NPC-SY) High Tension #01" GroundOffset="-0.86" />
+    <Entry Prefab="(NPC-SY) High Tension #02" Weight="0.25" />
+  </Pool>
+
+  <!-- All equally common. -->
+  <Pool Id="Billboards" Profile="Building">
+    <Entry Prefab="(NPC-SY) Billboard #01" GroundOffset="-0.62" />
+    <Entry Prefab="(NPC-SY) Billboard #02" GroundOffset="-0.81" />
+    <Entry Prefab="(NPC-SY) Billboard #03" GroundOffset="-0.62" />
+    <Entry Prefab="(NPC-SY) Billboard #04" GroundOffset="-0.62" />
+    <Entry Prefab="(NPC-SY) Billboard #05" GroundOffset="-0.62" />
+  </Pool>
+</ScrapyardContent>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Wrecked vehicles. None is static: they are set down whole and settle on the ground. The old mod
+  had long lists of vehicles that repeated each other. Here each vehicle stands in one pool, and a
+  larger pool holds a smaller one.
+-->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
+  <!-- In two pools below, so they stand here and the pools refer to them. -->
+  <Structure Prefab="(NPC-SY) Flatliner #01" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Flatliner #02" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Flatliner #03" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Flatliner #04" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Flatliner #05" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Flatliner #06" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Flatliner #07" Profile="Loose" />
+
+  <!-- Those the old mod put inside hangars, on highways and at service stations. -->
+  <Pool Id="ParkedVehicles" Profile="Loose">
+    <Entry Prefab="(NPC-SY) Red Jalopy #01" />
+    <!-- Its containers held a few items in the old mod. Here they start empty. -->
+    <Entry Prefab="(NPC-SY) Red Jalopy #02" />
+    <Entry Prefab="(NPC-SY) Red Jalopy #03" />
+    <!-- Its containers held a few items in the old mod. Here they start empty. -->
+    <Entry Prefab="(NPC-SY) Red Jalopy #04" />
+    <!-- Its containers held a few items in the old mod. Here they start empty. -->
+    <Entry Prefab="(NPC-SY) Rust and Ready #01" />
+    <Entry Prefab="(NPC-SY) Rust and Ready #02" />
+    <Entry Prefab="(NPC-SY) Rust and Ready #03" />
+    <Entry Prefab="(NPC-SY) Rust and Ready #04" />
+    <Entry Prefab="(NPC-SY) Antonio Vanderas #01" />
+    <Entry Prefab="(NPC-SY) Antonio Vanderas #02" />
+    <Entry Prefab="(NPC-SY) KCLang Truck #01" />
+    <Entry Prefab="(NPC-SY) KCLang Truck #02" />
+    <Entry Prefab="(NPC-SY) KCLang Truck #03" />
+    <Entry Prefab="(NPC-SY) Rush Jeep #01" />
+    <Entry Prefab="(NPC-SY) Skuda #01" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Skuda #02" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Skuda #03" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Tom Cruiser #01" />
+    <Entry Prefab="(NPC-SY) Tom Cruiser #02" />
+    <Entry Prefab="(NPC-SY) Tom Cruiser #03" />
+  </Pool>
+
+  <!--
+    What stands beside a road or a building. ParkedVehicles weighs what its vehicles weigh together,
+    on the scale of this pool, so each vehicle comes as often as in the old flat list.
+  -->
+  <Pool Id="RoadVehicles" Profile="Loose">
+    <Entry Ref="ParkedVehicles" Weight="37" />
+    <!-- Its containers held a few items in the old mod. Here they start empty. -->
+    <Entry Prefab="(NPC-SY) Antonio Vanderas #03" Weight="2" />
+    <Entry Ref="(NPC-SY) Flatliner #01" />
+    <Entry Ref="(NPC-SY) Flatliner #02" />
+    <Entry Ref="(NPC-SY) Flatliner #03" />
+    <Entry Ref="(NPC-SY) Flatliner #04" />
+    <Entry Ref="(NPC-SY) Flatliner #05" />
+    <Entry Ref="(NPC-SY) Flatliner #06" />
+    <Entry Ref="(NPC-SY) Flatliner #07" />
+  </Pool>
+
+  <!-- All civilian vehicles, in the same way. -->
+  <Pool Id="CivilianVehicles" Profile="Loose">
+    <Entry Ref="RoadVehicles" Weight="46" />
+    <Entry Prefab="(NPC-SY) Construction Scout 01" />
+    <Entry Prefab="(NPC-SY) Construction Scout 02" />
+    <Entry Prefab="(NPC-SY) Quad Bike 01" />
+    <Entry Prefab="(NPC-SY) Quad Bike 02" />
+    <Entry Prefab="(NPC-SY) Scrap Bike" />
+    <Entry Prefab="(NPC-SY) Till All Are One #01" />
+    <Entry Prefab="(NPC-SY) Till All Are One #02" />
+    <Entry Prefab="(NPC-SY) Till All Are One #03" />
+    <Entry Prefab="(NPC-SY) Cool Bus #01" />
+    <Entry Prefab="(NPC-SY) Cool Bus #02" />
+    <Entry Prefab="(NPC-SY) Cool Bus #03" />
+  </Pool>
+
+  <!--
+    The Flatliners are in here too, half as often as the others. A structure in two pools is written
+    once, above, and the pools refer to it.
+  -->
+  <Pool Id="MilitaryVehicles" Profile="Loose">
+    <Entry Prefab="(NPC-SY) Beetle #01" />
+    <Entry Prefab="(NPC-SY) Locust Recon Buggy #01" />
+    <Entry Prefab="(NPC-SY) Locust Recon Buggy #02" />
+    <Entry Prefab="(NPC-SY) M8 Collie Pickup #01" />
+    <Entry Prefab="(NPC-SY) M8 Collie Pickup #02" />
+    <Entry Prefab="(NPC-SY) M8 Collie Pickup #03" />
+    <!--
+      Its two Remote Controls look opposite ways, and nothing says which one counts. This is the way
+      of the first, and of the cockpit. The old mod left a second Remote Control in it. Here they
+      all go.
+    -->
+    <Entry Prefab="(NPC-SY) Scav #01" Yaw="0" />
+    <Entry Ref="(NPC-SY) Flatliner #01" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #02" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #03" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #04" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #05" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #06" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #07" Weight="0.5" />
+  </Pool>
+</ScrapyardContent>

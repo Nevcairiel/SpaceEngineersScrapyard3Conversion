@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sheds and outhouses, which stand beside something larger. -->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
+  <!--
+    All equally common. Where the old mod asked for a second shed, most picks were empty: that
+    chance belongs to the slot.
+  -->
+  <Pool Id="Sheds" Profile="Building">
+    <Entry Prefab="(NPC-SY) Shed Long #01" GroundOffset="-2.28" />
+    <Entry Prefab="(NPC-SY) Shed Long #02" GroundOffset="-2.28" />
+    <Entry Prefab="(NPC-SY) Shed Long #03" GroundOffset="-2.28" />
+    <Entry Prefab="(NPC-SY) Shed Long #04" GroundOffset="-2.28" />
+    <Entry Prefab="(NPC-SY) Shed Long #05" GroundOffset="-2.28" />
+    <Entry Prefab="(NPC-SY) Shed Long #06" GroundOffset="-1.93" />
+    <Entry Prefab="(NPC-SY) Shed Long #07" GroundOffset="-1.93" />
+    <!-- The old mod left a second Remote Control in it. Here they all go. -->
+    <Entry Prefab="(NPC-SY) Shed Long #08" GroundOffset="-2.43" />
+    <Entry Prefab="(NPC-SY) Shed Long #09" GroundOffset="-2.14" />
+    <Entry Prefab="(NPC-SY) Shed Wide #01" GroundOffset="-2.34" />
+    <Entry Prefab="(NPC-SY) Shed Wide #02" GroundOffset="-2.34" />
+    <Entry Prefab="(NPC-SY) Shed Wide #03" GroundOffset="-2.34" />
+    <Entry Prefab="(NPC-SY) Shed Wide #04" GroundOffset="-1.94" />
+    <Entry Prefab="(NPC-SY) Shed Small #01" GroundOffset="-2.19" />
+    <Entry Prefab="(NPC-SY) Shed Small #02" GroundOffset="-2.19" />
+    <Entry Prefab="(NPC-SY) Shed Small #03" GroundOffset="-2.19" />
+    <Entry Prefab="(NPC-SY) Shed Small #04" GroundOffset="-2.19" />
+  </Pool>
+
+  <!-- All equally common. -->
+  <Pool Id="Outhouses" Profile="Building">
+    <Entry Prefab="(NPC-SY) Outhouse #01" GroundOffset="-2.6" />
+    <Entry Prefab="(NPC-SY) Outhouse #02" GroundOffset="-2.1" />
+    <Entry Prefab="(NPC-SY) Outhouse #03" GroundOffset="-1.77" />
+  </Pool>
+</ScrapyardContent>

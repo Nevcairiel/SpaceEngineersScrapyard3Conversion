@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What is in the wrecks. A rule fills some of the blocks it names in a piece, as many as its Count
+  rolls, each with what the container type gives (Data/ContainerTypes.sbc). These are the rules of
+  the old mod with its container types. Blocks it named that stand in none of the prefabs are left
+  out.
+-->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
+  <LootRules Id="BasicLoot">
+    <!-- Food, tools, money and components in lockers -->
+    <Rule Container="(NPC-SY)Locker-LootContainer" Count="0-8">
+      <Block Type="CargoContainer" Subtype="LargeBlockLockers" />
+    </Rule>
+    <!-- Weapons and ammunition. The old mod misspelled the weapon rack, so it filled none -->
+    <Rule Container="(NPC-SY)Armory-LootContainer" Count="0-8">
+      <Block Type="CargoContainer" Subtype="LargeBlockLockerRoomCorner" />
+      <Block Type="CargoContainer" Subtype="LargeBlockWeaponRack" />
+    </Rule>
+    <!--
+      Components in cargo containers. The old mod also named the Freight blocks here, which are
+      decoration and hold nothing
+    -->
+    <Rule Container="(NPC-SY)CargoContainer-LootContainer" Count="0-6">
+      <Block Type="CargoContainer" Subtype="LargeBlockLargeIndustrialContainer" />
+      <Block Type="CargoContainer" Subtype="LargeBlockSmallContainer" />
+      <Block Type="CargoContainer" Subtype="SmallBlockSmallContainer" />
+      <Block Type="CargoContainer" Subtype="SmallBlockMediumContainer" />
+      <Block Type="CargoContainer" Subtype="SmallBlockLargeContainer" />
+    </Rule>
+    <!--
+      Ice in at least one oxygen generator, if there is any. Without a Subtype every generator
+      counts, also ones the old mod did not name. No prefab here has one of those
+    -->
+    <Rule Container="(NPC-SY)O2H2-LootContainer" Count="1-8">
+      <Block Type="OxygenGenerator" />
+    </Rule>
+    <!-- Food, first aid and money that a driver left behind -->
+    <Rule Container="(NPC-SY)Cockpit-LootContainer" Count="0-8">
+      <Block Type="Cockpit" Subtype="SmallBlockCockpit" />
+      <Block Type="Cockpit" Subtype="DBSmallBlockFighterCockpit" />
+      <Block Type="Cockpit" Subtype="RoverCockpit" />
+      <Block Type="Cockpit" Subtype="OpenCockpitSmall" />
+    </Rule>
+  </LootRules>
+</ScrapyardContent>

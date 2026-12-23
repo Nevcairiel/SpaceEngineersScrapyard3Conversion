@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Trains on their track. Each set of track is a pool: pieces with parts of a train on them, and the
+  last one of each set is plain track. The sets don't join each other, as their rails lie at
+  different places.
+-->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
+  <!--
+    Track on ballast, set 1. The rails run along the piece's forward. They all stand 3.68 m deep, so
+    that a line of them has no steps on level ground.
+  -->
+  <Pool Id="RailBallast1" Profile="Building">
+    <Entry Prefab="(NPC-SY) Rail Ballast 1A" GroundOffset="-3.68" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 1B" GroundOffset="-3.68" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 1C" GroundOffset="-3.68" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 1D" GroundOffset="-3.68" />
+  </Pool>
+
+  <!--
+    Track on ballast, set 2. The rails run across the piece's forward. They all stand 3.82 m deep,
+    so that a line of them has no steps on level ground.
+  -->
+  <Pool Id="RailBallast2" Profile="Building">
+    <Entry Prefab="(NPC-SY) Rail Ballast 2A" GroundOffset="-3.82" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 2B" GroundOffset="-3.82" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 2C" GroundOffset="-3.82" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 2D" GroundOffset="-3.82" />
+  </Pool>
+
+  <!--
+    Track on ballast, set 3. The rails run across the piece's forward. They all stand 3.73 m deep,
+    so that a line of them has no steps on level ground. The old mod had Rail Ballast 3A at 3.43 m,
+    Rail Ballast 3C at 3.43 m and Rail Ballast 3D at 3.43 m.
+  -->
+  <Pool Id="RailBallast3" Profile="Building">
+    <Entry Prefab="(NPC-SY) Rail Ballast 3A" GroundOffset="-3.73" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 3B" GroundOffset="-3.73" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 3C" GroundOffset="-3.73" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 3D" GroundOffset="-3.73" />
+  </Pool>
+
+  <!--
+    Track on ballast, set 4. The rails run along the piece's forward. They all stand 10.38 m deep,
+    so that a line of them has no steps on level ground.
+  -->
+  <Pool Id="RailBallast4" Profile="Building">
+    <Entry Prefab="(NPC-SY) Rail Ballast 4A" GroundOffset="-10.38" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 4B" GroundOffset="-10.38" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 4C" GroundOffset="-10.38" />
+  </Pool>
+
+  <!--
+    Track on a bridge, set 1. The rails run across the piece's forward. They all stand 8.94 m deep,
+    so that a line of them has no steps on level ground.
+  -->
+  <Pool Id="RailBridge1" Profile="Building">
+    <Entry Prefab="(NPC-SY) Rail Bridge 1A" GroundOffset="-8.94" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 1B" GroundOffset="-8.94" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 1C" GroundOffset="-8.94" />
+  </Pool>
+
+  <!--
+    Track on a bridge, set 2. The rails run along the piece's forward. They all stand 8.9 m deep, so
+    that a line of them has no steps on level ground.
+  -->
+  <Pool Id="RailBridge2" Profile="Building">
+    <Entry Prefab="(NPC-SY) Rail Bridge 2A" GroundOffset="-8.9" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 2B" GroundOffset="-8.9" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 2C" GroundOffset="-8.9" />
+  </Pool>
+
+  <!--
+    Track on a bridge, set 3. The rails run along the piece's forward. They all stand 9.29 m deep,
+    so that a line of them has no steps on level ground. The old mod had Rail Bridge 3B at 8.72 m
+    and Rail Bridge 3C at 8.29 m.
+  -->
+  <Pool Id="RailBridge3" Profile="Building">
+    <Entry Prefab="(NPC-SY) Rail Bridge 3A" GroundOffset="-9.29" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 3B" GroundOffset="-9.29" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 3C" GroundOffset="-9.29" />
+  </Pool>
+
+  <!-- A station with benches at the track. -->
+  <Pool Id="RailBenches" Profile="Building">
+    <Entry Prefab="(NPC-SY) Rail Station Benches 01" GroundOffset="-3.08" />
+    <Entry Prefab="(NPC-SY) Rail Station Benches 02" GroundOffset="-3.12" />
+    <Entry Prefab="(NPC-SY) Rail Station Benches 03" GroundOffset="-3.12" />
+    <Entry Prefab="(NPC-SY) Rail Station Benches 04" GroundOffset="-3.12" />
+  </Pool>
+
+  <!--
+    Any of them, as the anchor of a place. An entry can name another pool: the set is picked first,
+    then a piece of it. The old list named the benches four times, so they weigh 4 and come in 4 of
+    11 cases.
+  -->
+  <Pool Id="Trains">
+    <Entry Ref="RailBallast1" />
+    <Entry Ref="RailBallast2" />
+    <Entry Ref="RailBallast3" />
+    <Entry Ref="RailBallast4" />
+    <Entry Ref="RailBridge1" />
+    <Entry Ref="RailBridge2" />
+    <Entry Ref="RailBridge3" />
+    <Entry Ref="RailBenches" Weight="4" />
+  </Pool>
+</ScrapyardContent>

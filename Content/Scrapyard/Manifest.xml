@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Scrapyard mod, converted from its version for Modular Encounters Systems to the Scrapyard
+  engine. The prefabs are the old ones, unchanged. The game loads what is in Data, the engine this
+  file and those it lists. The mod shares its prefab ids with the engine's own example mod, so load
+  only one of the two.
+-->
+<ScrapyardManifest SchemaVersion="1" Id="Scrapyard" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
+  <!-- The pieces, one file for each kind of them -->
+  <File>Scrapyard/Structures/Buildings.xml</File>
+  <File>Scrapyard/Structures/Farm.xml</File>
+  <File>Scrapyard/Structures/Sheds.xml</File>
+  <File>Scrapyard/Structures/Trains.xml</File>
+  <File>Scrapyard/Structures/Roads.xml</File>
+  <File>Scrapyard/Structures/Machines.xml</File>
+  <File>Scrapyard/Structures/Vehicles.xml</File>
+  <File>Scrapyard/Structures/Aircraft.xml</File>
+  <File>Scrapyard/Loot.xml</File>
+
+  <!--
+    Set once for the whole mod: whose the wrecks are (Data/Factions.sbc), what is in them, and what
+    is taken out of the prefabs. A theme or a piece can choose otherwise.
+  -->
+  <Defaults Owner="SCRAP" Loot="BasicLoot" Processing="StripLegacyHelpers" />
+
+  <!--
+    The prefabs were built for the old spawner, which needed a Remote Control in each of them. The
+    engine works out which way a piece faces before it takes them out.
+  -->
+  <ProcessingRules Id="StripLegacyHelpers">
+    <RemoveBlocks Name="DeleteThisBlock" />
+    <RemoveBlocks Type="RemoteControl" />
+    <!-- Loot adds to what a container holds, so cargo containers start empty. -->
+    <ClearInventories Type="CargoContainer" />
+  </ProcessingRules>
+
+  <!--
+    What the pieces have in common. Building is for all that is static: it needs fairly level ground
+    and stands at least 0.5 m deep, so that no edge hangs in the air. A piece the old mod set deeper
+    has a GroundOffset of its own, worked out from the old files. These stood less deep and come a
+    little lower now (the old depth in metres, below 0 over the ground): Farm Crush (0.46), Water
+    Tower #02 (0.06), Industrial Tower #01 (-0.71), Industrial Tower #05 (0.41), Industrial Tower
+    #06 (-0.02), Small Junkpile #01 (0.23), Small Junkpile #02 (0.37), Workshop #01 (0.43), Workshop
+    #02 (0.44), High Tension #02 (-0.09), Tower Crane #03 (0.34), Tower Crane #05 (0.33), Tower
+    Crane #08 (0.09), Wind Turbine #01 (0.43) and Windmill #01 (0.09).
+  -->
+  <StructureProfile Id="Building" MaxSlope="8" MaxHeightVariation="2" GroundOffset="-0.5" />
+  <!-- Loose is for vehicles and other things that settle by themselves -->
+  <StructureProfile Id="Loose" MaxSlope="12" />
+</ScrapyardManifest>

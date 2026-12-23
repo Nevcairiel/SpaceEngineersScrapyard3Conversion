@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The large buildings. Each kind is a pool, and the themes use most of them as the anchor of a
+  place.
+-->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
+  <!-- All equally common, as in the old mod. -->
+  <Pool Id="Hangars" Profile="Building">
+    <Entry Prefab="(NPC-SY) Hangar #01" GroundOffset="-1.25" />
+    <Entry Prefab="(NPC-SY) Hangar #02" GroundOffset="-1.12" />
+    <Entry Prefab="(NPC-SY) Hangar #03" GroundOffset="-1.25" />
+    <!-- Its containers held a few items in the old mod. Here they start empty. -->
+    <Entry Prefab="(NPC-SY) Hangar #04" GroundOffset="-1.92" />
+    <Entry Prefab="(NPC-SY) Hangar #05" GroundOffset="-1.57" />
+    <Entry Prefab="(NPC-SY) Hangar #06" GroundOffset="-2.27" />
+    <!-- Its containers held a few items in the old mod. Here they start empty. -->
+    <Entry Prefab="(NPC-SY) Hangar #07" GroundOffset="-1.93" />
+  </Pool>
+
+  <!-- Halls, towers, tanks and workshops of a works, all equally common. -->
+  <Pool Id="Industrial" Profile="Building">
+    <Entry Prefab="(NPC-SY) Basic Production Hall #01" GroundOffset="-2" />
+    <Entry Prefab="(NPC-SY) Basic Production Hall #02" GroundOffset="-2.8" />
+    <Entry Prefab="(NPC-SY) Industrial Office #01" GroundOffset="-1.85" />
+    <Entry Prefab="(NPC-SY) Industrial Tank #01" GroundOffset="-3.24" />
+    <Entry Prefab="(NPC-SY) Industrial Tank #02" GroundOffset="-2.69" />
+    <Entry Prefab="(NPC-SY) Industrial Tower #01" />
+    <Entry Prefab="(NPC-SY) Industrial Tower #02" GroundOffset="-1.69" />
+    <Entry Prefab="(NPC-SY) Industrial Tower #03" GroundOffset="-1.02" />
+    <Entry Prefab="(NPC-SY) Industrial Tower #04" GroundOffset="-2.51" />
+    <Entry Prefab="(NPC-SY) Industrial Tower #05" />
+    <Entry Prefab="(NPC-SY) Industrial Tower #06" />
+    <Entry Prefab="(NPC-SY) Small Junkpile #01" />
+    <Entry Prefab="(NPC-SY) Small Junkpile #02" />
+    <!-- The old mod left a second Remote Control in it. Here they all go. -->
+    <Entry Prefab="(NPC-SY) Workshop #01" />
+    <Entry Prefab="(NPC-SY) Workshop #02" />
+    <Entry Prefab="(NPC-SY) Coal Mine Winder 01" GroundOffset="-1.58" />
+    <Entry Prefab="(NPC-SY) Coal Mine Winder 02" GroundOffset="-1.3" />
+    <Entry Prefab="(NPC-SY) Garage 01" GroundOffset="-1.13" />
+  </Pool>
+
+  <!-- All equally common. -->
+  <Pool Id="Warehouses" Profile="Building">
+    <!--
+      Set 2 m deep in place of the old 2.41 m, or the small grids in it, 2.09 m over its bottom,
+      would end up in the ground. The old mod left a second Remote Control in it. Here they all go.
+    -->
+    <Entry Prefab="(NPC-SY) Warehouse #01" GroundOffset="-2" />
+    <Entry Prefab="(NPC-SY) Warehouse #02" GroundOffset="-0.94" />
+    <Entry Prefab="(NPC-SY) Warehouse #02b" GroundOffset="-0.64" />
+    <Entry Prefab="(NPC-SY) Warehouse #03a" GroundOffset="-1.74" />
+    <Entry Prefab="(NPC-SY) Warehouse #03b" GroundOffset="-1.64" />
+    <Entry Prefab="(NPC-SY) Warehouse #03c" GroundOffset="-0.94" />
+    <Entry Prefab="(NPC-SY) Warehouse #04" GroundOffset="-0.94" />
+  </Pool>
+
+  <!--
+    All equally common. In the old list half of the picks were empty: that chance belongs to the
+    slot that uses the pool.
+  -->
+  <Pool Id="Offices" Profile="Building">
+    <Entry Prefab="(NPC-SY) Office #01" GroundOffset="-1.62" />
+    <Entry Prefab="(NPC-SY) Office #02" GroundOffset="-1.44" />
+    <Entry Prefab="(NPC-SY) Office #03" GroundOffset="-1.51" />
+    <Entry Prefab="(NPC-SY) Office #04" GroundOffset="-0.91" />
+    <Entry Prefab="(NPC-SY) Office #05" GroundOffset="-0.56" />
+  </Pool>
+
+  <!-- Both equally common. -->
+  <Pool Id="ServiceStations" Profile="Building">
+    <Entry Prefab="(NPC-SY) Service Station #01" GroundOffset="-1.8" />
+    <Entry Prefab="(NPC-SY) Service Station #02" GroundOffset="-1.7" />
+  </Pool>
+
+  <!-- Watchtowers, and three lonely houses the old mod counted among them. -->
+  <Pool Id="Watchtowers" Profile="Building">
+    <Entry Prefab="(NPC-SY) Watchtower #01" GroundOffset="-1.27" />
+    <Entry Prefab="(NPC-SY) Watchtower #02" GroundOffset="-1.27" />
+    <Entry Prefab="(NPC-SY) Watchtower #03" GroundOffset="-1.2" />
+    <Entry Prefab="(NPC-SY) Watchtower #04" GroundOffset="-2.52" />
+    <Entry Prefab="(NPC-SY) Watchtower #05" GroundOffset="-1.49" />
+    <Entry Prefab="(NPC-SY) Cabin-A" GroundOffset="-2.19" />
+    <Entry Prefab="(NPC-SY) Old Church" GroundOffset="-1.63" />
+    <Entry Prefab="(NPC-SY) Sunny Daves" GroundOffset="-0.92" />
+  </Pool>
+</ScrapyardContent>
