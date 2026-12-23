@@ -285,6 +285,28 @@ class ConvertTests(unittest.TestCase):
                              convert.piece(old, name, None))
         self.assertEqual("-1.25", convert.piece(old, name, None)[0]["GroundOffset"])
 
+    def test_rougher_ground(self):
+        # The ground comes up to half a metre over MaxHeightVariation, and must stay below what stands or lies on the piece.
+        rough = {name: float(piece.get("MaxHeightVariation")) for name, piece in self.pieces.items() if piece.get("MaxHeightVariation")}
+        self.assertEqual(30, len(rough))
+        self.assertEqual({4}, set(rough.values()))
+        for name, variation in rough.items():
+            with self.subTest(name):
+                measure = prefab_measure.measure(self.prefabs[name])
+                self.assertIsNone(self.pieces[name].get("MaxSlope"))
+                self.assertGreater(min([grid.low[1] for grid in measure.grids if grid.blocks and not grid.static] or [99]), variation + .5)
+                doors = [box[0][1] for box, block in zip(spots.boxes(self.prefabs[name], measure), spots.blocks(self.prefabs[name])) if "Door" in block.type]
+                self.assertGreater(min(doors or [99]), variation + .5 - .01)
+        self.assertEqual("4", self.pieces[NPC + "Highway #01"].get("MaxHeightVariation"))
+        self.assertIsNone(self.pieces[NPC + "Hangar #01"].get("MaxHeightVariation"))
+
+    def test_the_floor_sets_how_rough_the_ground_may_be(self):
+        old, name = convert.Old.__new__(convert.Old), NPC + "Warehouse #02"
+        old.prefabs, old.bottoms, old.filled = self.prefabs, {name: -1.25}, set()
+        for height, want in (3.75, "3.25"), (4.5, "4"), (10, "4"):
+            with unittest.mock.patch.object(convert.corrections, "FLOOR", {"Warehouse #02": (height, "The door is")}):
+                self.assertEqual(want, convert.piece(old, name, None)[0]["MaxHeightVariation"])
+
     def test_two_hyphens_in_a_comment(self):
         with self.assertRaises(ValueError):
             convert._comment("a -- b", 0)

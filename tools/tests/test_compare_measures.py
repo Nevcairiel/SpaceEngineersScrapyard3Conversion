@@ -1,4 +1,5 @@
 import unittest
+import unittest.mock
 
 import compare_measures
 import convert
@@ -46,6 +47,15 @@ class CompareMeasuresTests(unittest.TestCase):
         self.assertEqual([FENCE + ": came into 2 parts, the script counts 1"], compare_measures.parts(self.old, "\n".join(fine + [line % (HANGAR, 1, FENCE, 2)])))
         self.assertEqual([FENCE + ": never spawned"], compare_measures.parts(self.old, "\n".join(fine[:2])))
         self.assertEqual([], compare_measures.parts(self.old, "\n".join(fine + [SHED + ": no place, slope 9° OVER: no place"])))
+
+    def test_known_parts(self):
+        line = "%s, place 1, slope 0.1°, piece 0 %s: moved 0.00 m, turned 0.0°, blocks 9 then 9, parts %d"
+        came = lambda count: compare_measures.parts(self.old, "\n".join([line % (HANGAR, HANGAR, 1), line % (FENCE, FENCE, 1), line % (SHED, SHED, count)]))
+        with unittest.mock.patch.dict(compare_measures.KNOWN_PARTS, {SHED[len(convert.NPC):]: (5, "a reason")}):
+            self.assertEqual([], came(5))
+            # Only the number that was looked into is known. The script's own is told as well, as the reason is then gone.
+            self.assertEqual([SHED + ": came into 6 parts, 5 are known"], came(6))
+            self.assertEqual([SHED + ": came into 3 parts, 5 are known"], came(3))
 
 
 class OtherBlockTests(unittest.TestCase):

@@ -23,6 +23,9 @@ WIDTH = 100
 # The engine sets every static piece this deep at least, so a GroundOffset counts only below it.
 LEAST_DEPTH = -.5
 
+# The ground under a piece may not differ by more than this, in metres, however high its floor is.
+MOST_VARIATION = 4
+
 
 # The buildings with vehicles: how high the floor lies over the bottom, how high the room over it has to be, and how
 # wide and long a place there at least.
@@ -246,6 +249,10 @@ def piece(old, name, one_depth):
             notes.append(reason)
     if short in corrections.NOTES:
         notes.append(corrections.NOTES[short])
+    if short in corrections.FLOOR:
+        height, what = corrections.FLOOR[short]
+        attributes["MaxHeightVariation"] = _number(min(height - .5, MOST_VARIATION))
+        notes.append("%s %s m over the bottom, so the ground under it may differ by more than the 2 m of the profile." % (what, _number(height)))
     if short in corrections.LIMITS:
         limits, reason = corrections.LIMITS[short]
         attributes.update({limit: _number(value) for limit, value in limits.items()})

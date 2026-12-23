@@ -3,7 +3,7 @@
     python tools/compare_measures.py <Measures.txt> [<Pieces.txt>] --sy ... --game-data ...
 
 Both files come from SY's tools/Check-Content.ps1. Ends with 1 if anything differs. Pieces that come apart
-in fewer parts than the script counts are told as well, as then one of the two is wrong.
+in another number of parts than the script counts are told as well, except for those in KNOWN_PARTS.
 """
 import re
 import sys
@@ -15,6 +15,24 @@ import prefab_measure
 NUMBER = re.compile(r"-?\d+\.\d+")
 CLOSE = .0021  # 2 mm, and a little for figures that were rounded twice
 PIECE = re.compile(r"^[^:]*?, place \d+, slope [^:]*?, piece \d+ ([^:]+): .*, parts (\d+)")
+
+# Pieces that come into another number of parts than the script counts, with the number and why. The script goes by the
+# cells the blocks fill, the game by the faces they can be mounted on.
+_UNMOUNTED = "blocks in it touch by their cells but aren't mounted to each other"
+_PANEL = "a part of it is a lone panel mounted to nothing, which the game takes away"
+KNOWN_PARTS = {
+    "Danger's Own #02": (1, _PANEL),
+    "Flatliner #01": (1, _PANEL),
+    "Shed Long #01": (3, _UNMOUNTED),
+    "Shed Long #04": (3, _UNMOUNTED),
+    "Shed Long #06": (6, _UNMOUNTED),
+    "Shed Long #07": (6, _UNMOUNTED),
+    "Shed Long #08": (6, _UNMOUNTED),
+    "Shed Long #09": (6, _UNMOUNTED),
+    "Shed Small #03": (3, _UNMOUNTED),
+    "Shed Small #04": (3, _UNMOUNTED),
+    "Tower Crane #01": (3, _UNMOUNTED),
+}
 
 
 def script_text(old, name):
@@ -58,8 +76,10 @@ def parts(old, pieces):
     for name, counts in came.items():
         if name not in old.prefabs:
             continue
-        want = prefab_measure.parts(old.prefabs[name])
-        found += ["%s: came into %d parts, the script counts %d" % (name, count, want) for count in sorted(counts) if count != want]
+        known = KNOWN_PARTS.get(name[len(convert.NPC):])
+        want = known[0] if known else prefab_measure.parts(old.prefabs[name])
+        says = "%d are known" if known else "the script counts %d"
+        found += [("%s: came into %d parts, " + says) % (name, count, want) for count in sorted(counts) if count != want]
     return found
 
 

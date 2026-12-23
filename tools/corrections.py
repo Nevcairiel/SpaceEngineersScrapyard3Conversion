@@ -33,6 +33,18 @@ SPOTS = {
                                               "is inside the shop."),
 }
 
+# How high the lowest thing the ground must not reach is over the bottom of a piece, for pieces that find few places with
+# the 2 m of their profile. The ground under it may then differ by this less half a metre, and by 4 m at most.
+FLOOR = {
+    "Garage 01": (5, "The floor is"),
+    "Industrial Tower #04": (5, "The floor is"),
+}
+FLOOR.update({"Highway #0%d" % n: (10, "The deck is") for n in (1, 2)})
+FLOOR.update({"Rail Ballast %d%s" % (n, x): (4.54 if n == 2 else 4.59, "The rails are") for n in (2, 3) for x in "ABCD"})
+FLOOR.update({"Rail Station Benches 0%d" % n: (4.63, "The rails are") for n in (1, 2, 3, 4)})
+FLOOR.update({"Rail Bridge %d%s" % (n, x): (9.64 if n == 1 else 22.11, "The lowest part of a train is") for n in (1, 2) for x in "ABC"})
+FLOOR.update({"Tower Crane #0%d" % n: (7.5, "The jib is at least") for n in range(1, 9)})
+
 # MaxSlope and MaxHeightVariation, where a piece needs others than its profile has.
 LIMITS = {
 }
