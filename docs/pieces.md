@@ -35,7 +35,7 @@ These are in [corrections.py](../tools/corrections.py), and as comments in the X
 | Pieces | What | Why |
 | --- | --- | --- |
 | Fence #01 to #03 | Turned by 90° | Built with the wall along their forward. Now a line to the right joins them end to end |
-| 24 vehicles and aircraft, see below | Their nose is in front | Hendrik's flight. The old mod turned them by a Remote Control that looks another way |
+| 25 vehicles and aircraft, see below | Their nose is in front | Hendrik's flight. The old mod turned them by a Remote Control that looks another way |
 | Ballast 2 and 3, bridge 1, station benches | Turned by 90° | Hendrik's flight. The rails now run along the forward of all track |
 | Scav #01 | Faces as its first Remote Control | It has two that look opposite ways. The cockpit looks this way too |
 | Highway #01 and #02 | Two spots for vehicles each | The deck is dented. The spots are where it is mostly flat |
@@ -44,18 +44,18 @@ These are in [corrections.py](../tools/corrections.py), and as comments in the X
 
 No depth of the old mod had to be corrected.
 
-**The 24 that were turned:**
+**The 25 that were turned:**
 
 - **Sideways before:** Rust and Ready #01 and #02, Tractor and Cultivator, FlyBy Knight #01, WRK-64 Rusty
   Crane #02.
 - **Backwards before:** Rust and Ready #03, Tom Cruiser #01 and #02, Combine Harvester 02, Rush Jeep #01, Skuda
   #01 to #03, Antonio Vanderas #01 to #03, M8 Collie Pickup #01 and #03, KCLang Truck #01 to #03, Beetle #01,
-  Locust Recon Buggy #02.
+  Locust Recon Buggy #02, Combine Harvester 03, which is only the cutter of a harvester.
 - **On its side before:** Flatliner #02. The other six stood upright in the old mod too.
 
-Where a vehicle has no driver's seat, headlights, steered wheels or a twin that has one say where its nose is. A
-few wrecks have none of these, such as Combine Harvester 03. They stay as the old mod had them, and Hendrik saw
-nothing wrong with them. WRK-2 Rusty Berry #01 lies on its side, unlike #02 and #03, which suits a crashed
+Where a vehicle has no driver's seat, headlights, steered wheels or a twin that has one say where its nose is. The
+Wheelbarrow and the four dumpsters have none of these. They stay as the old mod had them, and Hendrik saw nothing
+wrong with them. WRK-2 Rusty Berry #01 lies on its side, unlike #02 and #03, which suits a crashed
 helicopter.
 
 ## The list for Hendrik
