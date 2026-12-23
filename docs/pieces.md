@@ -53,10 +53,10 @@ No depth of the old mod had to be corrected.
   Locust Recon Buggy #02, Combine Harvester 03, which is only the cutter of a harvester.
 - **On its side before:** Flatliner #02. The other six stood upright in the old mod too.
 
-Where a vehicle has no driver's seat, headlights, steered wheels or a twin that has one say where its nose is. The
-Wheelbarrow and the four dumpsters have none of these. They stay as the old mod had them, and Hendrik saw nothing
-wrong with them. WRK-2 Rusty Berry #01 lies on its side, unlike #02 and #03, which suits a crashed
-helicopter.
+Where a vehicle has no driver's seat, headlights, steered wheels or a twin that has one say where its nose is, and
+the shape of the helicopters shows it as well. The four dumpsters have no front. The Wheelbarrow stands sideways by
+its wheel, as in the old mod. WRK-2 Rusty Berry #01 lies on its side, unlike #02 and #03, which suits a crashed
+helicopter. Hendrik saw nothing wrong with these on the flight.
 
 ## The list for Hendrik
 
