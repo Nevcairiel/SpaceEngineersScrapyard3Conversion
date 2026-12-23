@@ -409,8 +409,9 @@ the lane and clear of the box, which ends at 11.25.
 - [ ] **Step 3:** Run the check on the 11 with `-Only`, which parks every vehicle in every spot. A
   vehicle that is over a limit gets a corrected spot in `SPOTS` or leaves that pool, with the reason. The
   deck and the forecourt may be lower than their cells. The measured drop then sets the height.
-  - Found: every floor is as high as its cells. On the first places on the decks five vehicles leaned more
-    than elsewhere, because of the dents. On those in `SPOTS` they don't. What is left over a limit are KCLang
+  - Found: every floor is as high as its cells. On the first places on the decks six vehicles went over
+    the limit of 15° or further over it than elsewhere, because of the dents. On those in `SPOTS` they lean
+    at most 4° more, Tom Cruiser #03 on the second place of Highway #02. What is left over a limit are KCLang
     Truck #02, Skuda #02 and #03 and Tom Cruiser #03. They do the same on open ground, as wheels are
     missing or loose, so they stay in their pools and task 7 accepts them.
 - [ ] **Step 4:** Commit `feat: park vehicles in the buildings and on the decks`.
