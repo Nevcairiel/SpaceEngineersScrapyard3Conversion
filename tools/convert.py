@@ -24,9 +24,9 @@ WIDTH = 100
 LEAST_DEPTH = -.5
 
 
-# The buildings with vehicles: how high the floor lies over the bottom, how high the room over it has to be, how wide
-# and long a place there at least, and how many there are to be.
-ROOM = {"Hangar": (2.5, 7.5, 5, 10, 1), "Highway": (10, 5, 5, 10, 2), "Service Station": (2.5, 2.5, 5, 5, 1)}
+# The buildings with vehicles: how high the floor lies over the bottom, how high the room over it has to be, and how
+# wide and long a place there at least.
+ROOM = {"Hangar": (2.5, 7.5, 5, 10), "Highway": (10, 5, 5, 10), "Service Station": (2.5, 2.5, 5, 5)}
 
 
 class Pool:
@@ -61,12 +61,11 @@ class Old:
         short = name[len(NPC):]
         room = next(room for kind, room in ROOM.items() if short.startswith(kind))
         if short in corrections.SPOTS:
-            (x, z, width, length), _ = corrections.SPOTS[short]
-            return [spots.Spot(x, room[0], z, width, length, room[1])]
-        found = spots.find(self.prefabs[name], *room)
-        if len(found) < room[-1]:
-            raise ValueError(name + ": too little free floor")
-        return found
+            return [spots.Spot(x, room[0], z, width, length, room[1]) for x, z, width, length in corrections.SPOTS[short][0]]
+        spot = spots.find(self.prefabs[name], *room)
+        if spot is None:
+            raise ValueError(name + ": no place for a vehicle")
+        return [spot]
 
     def fits(self, vehicle, spot):
         return spots.fits(spot, prefab_measure.measure(self.prefabs[vehicle], **turned(vehicle[len(NPC):])), False)
@@ -150,7 +149,7 @@ def structure_files(old):
             "What runs along a road or across the country: highway, pipeline and power line.",
             [], [
                 pool("Highways", "Highway", "Broken bits of a raised road. Their ends don't match, so they stand alone. Two vehicles stand on each deck, "
-                                             "10 m over the bottom, in the middle of a free place of at least 5 by 10 m each. "
+                                             "10 m over the bottom. " + corrections.SPOTS["Highway #01"][1] + " "
                                              "The old mod dropped two there from some metres up."),
                 pool("Pipes", "Pipeline", "Pieces of a pipeline that runs across their forward. The left end of Pipe #01 lies on the ground, "
                                           "so it can only be the first piece of a line to its right.", one_depth=True),

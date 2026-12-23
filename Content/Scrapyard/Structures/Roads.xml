@@ -4,28 +4,28 @@
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
     Broken bits of a raised road. Their ends don't match, so they stand alone. Two vehicles stand on
-    each deck, 10 m over the bottom, in the middle of a free place of at least 5 by 10 m each. The
-    old mod dropped two there from some metres up.
+    each deck, 10 m over the bottom. The deck is dented, by more than a metre in places. They stand
+    where it is mostly flat. The old mod dropped two there from some metres up.
   -->
   <Pool Id="Highways" Profile="Building">
     <Entry Prefab="(NPC-SY) Highway #01" GroundOffset="-2.85">
-      <!-- Free: 5 by 11.25 m, 5 m high. -->
+      <!-- Free: 5 by 10 m, 5 m high. -->
       <Slot Ref="DeckVehicles">
-        <Pinned><Offset x="-2.5" y="10" z="-5.62" /></Pinned>
-      </Slot>
-      <!-- Free: 5 by 11.25 m, 5 m high. -->
-      <Slot Ref="DeckVehicles">
-        <Pinned><Offset x="-2.5" y="10" z="5.62" /></Pinned>
-      </Slot>
-    </Entry>
-    <Entry Prefab="(NPC-SY) Highway #02" GroundOffset="-1.31">
-      <!-- Free: 10 by 10 m, 5 m high. -->
-      <Slot Ref="DeckVehicles">
-        <Pinned><Offset x="0" y="10" z="-11.25" /></Pinned>
+        <Pinned><Offset x="-2.5" y="10" z="2" /></Pinned>
       </Slot>
       <!-- Free: 5 by 10 m, 5 m high. -->
       <Slot Ref="DeckVehicles">
-        <Pinned><Offset x="2.5" y="10" z="3.75" /></Pinned>
+        <Pinned><Offset x="2.5" y="10" z="11.25" /></Pinned>
+      </Slot>
+    </Entry>
+    <Entry Prefab="(NPC-SY) Highway #02" GroundOffset="-1.31">
+      <!-- Free: 5 by 10 m, 5 m high. -->
+      <Slot Ref="DeckVehicles">
+        <Pinned><Offset x="0" y="10" z="-8.75" /></Pinned>
+      </Slot>
+      <!-- Free: 5 by 10 m, 5 m high. -->
+      <Slot Ref="DeckVehicles">
+        <Pinned><Offset x="-2.5" y="10" z="6.25" /></Pinned>
       </Slot>
     </Entry>
   </Pool>

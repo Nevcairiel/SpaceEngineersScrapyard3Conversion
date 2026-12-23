@@ -347,7 +347,7 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual(7 * 20 + 2 * 2 * 18 + 5 + 1, checked)
 
     def test_where_they_are(self):
-        for short, places in {"Hangar #01": [(-1.25, 2.5, 1.25)], "Hangar #02": [(7.5, 2.5, 0)], "Highway #02": [(0, 10, -11.25), (2.5, 10, 3.75)],
+        for short, places in {"Hangar #01": [(-1.25, 2.5, 1.25)], "Hangar #02": [(7.5, 2.5, 0)], "Highway #01": [(-2.5, 10, 2), (2.5, 10, 11.25)], "Highway #02": [(0, 10, -8.75), (-2.5, 10, 6.25)],
                               "Service Station #01": [(-6.25, 2.5, -1.25), (14, 0, 0)], "Service Station #02": [(-5, 2.5, 0), (14, 0, 0)]}.items():
             self.assertEqual(places, [at for _, at, _ in self.slots(short)], short)
 

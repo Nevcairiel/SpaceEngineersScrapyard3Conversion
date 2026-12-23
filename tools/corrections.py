@@ -24,9 +24,12 @@ NOTES = {
     "Silo #03": "It stood this deep in the old mod too, which may have been a mistake there.",
 }
 
-# Where a vehicle is pinned, in place of the largest free floor: x, z, width and length in the piece's frame.
+# Where vehicles are pinned, in place of the largest free floor: x, z, width and length of each spot in the piece's frame.
+_DECK = "The deck is dented, by more than a metre in places. They stand where it is mostly flat."
 SPOTS = {
-    "Service Station #02": ((-5, 0, 2.5, 15), "Freight and planters stand in the lane, which leaves one column of 2.5 m. The largest free floor "
+    "Highway #01": ([(-2.5, 2, 5, 10), (2.5, 11.25, 5, 10)], _DECK),
+    "Highway #02": ([(0, -8.75, 5, 10), (-2.5, 6.25, 5, 10)], _DECK),
+    "Service Station #02": ([(-5, 0, 2.5, 15)], "Freight and planters stand in the lane, which leaves one column of 2.5 m. The largest free floor "
                                               "is inside the shop."),
 }
 

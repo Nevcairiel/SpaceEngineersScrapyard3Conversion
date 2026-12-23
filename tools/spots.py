@@ -18,12 +18,12 @@ TOUCH = .05  # a block that reaches no further than this into a cell leaves it f
 PLAY = .001
 
 
-def find(prefab, floor, clear, width, length, count=1):
-    """Up to count places of at least this width and length, on level floor at a height, the largest first.
+def find(prefab, floor, clear, width, length):
+    """The largest place of at least this width and length on level floor at a height, or None.
 
-    Every cell of a place has an armour block with a level top right below floor and nothing within
-    clear above it, so ramps don't count. A place long enough for several is shared out from front to
-    back. Of two as large, the one nearest the middle of the building is taken.
+    Every cell of it has an armour block with a level top right below floor and nothing within clear
+    above it, so ramps don't count. Dents do not show here. Of two as large, the one nearest the
+    middle of the building is taken.
     """
     measure = prefab_measure.measure(prefab)
     low = measure.low
@@ -34,19 +34,11 @@ def find(prefab, floor, clear, width, length, count=1):
             below |= cells
         if start[1] < floor + clear - TOUCH and end[1] > floor + TOUCH:
             above |= cells
-    free = below - above
-
-    found = []
-    while len(found) < count:
-        x0, x1, z0, z1 = _largest(free, low, width, length) or (0, 0, 0, 0)
-        if x0 == x1:
-            break
-        free -= {(x, z) for x in range(x0, x1) for z in range(z0, z1)}
-        parts = min(count - len(found), int((z1 - z0) * CELL / length + PLAY))
-        long = (z1 - z0) * CELL / parts
-        found += [Spot(low[0] + (x0 + x1) * CELL / 2, floor, low[2] + z0 * CELL + (part + .5) * long, (x1 - x0) * CELL, long, clear)
-                  for part in range(parts)]
-    return found
+    ends = _largest(below - above, low, width, length)
+    if ends is None:
+        return None
+    x0, x1, z0, z1 = ends
+    return Spot(low[0] + (x0 + x1) * CELL / 2, floor, low[2] + (z0 + z1) * CELL / 2, (x1 - x0) * CELL, (z1 - z0) * CELL, clear)
 
 
 def _largest(free, low, width, length):
