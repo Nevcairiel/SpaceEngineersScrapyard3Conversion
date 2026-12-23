@@ -126,6 +126,8 @@ without extra packages, as SY's `tools/Check-PrefabBoxes.py` does.
 - **Facing.** The engine finds it as the old mod did for 195 of the 206. The other 11
   (design §11) are listed by the content check, which logs the block the engine takes. If one
   then stands across its line or its yard, it gets a `Yaw`.
+  - Hendrik's first tour showed vehicles facing sideways or backwards, as their Remote Control did in the
+    old mod. Forward is now the nose of every vehicle and aircraft that shows where it is.
 - **The script works out frames, boxes and pivots itself.** The content check prints the
   engine's own measure of every prefab, and the two must agree before a pin or a line is
   built on them.
@@ -189,8 +191,9 @@ table, chances are those the old lists mean unless marked *new*.
   is not converted.
 - **Trains.** Each set is continued by its own plain piece, as the rails lie at different places
   across the sets. For ballast these are 1D, 2D, 3D and 4C, for bridges 1C, 2C and 3C. The
-  old list had forgotten 4C. The rails of ballast 1 and 4 and bridges 2 and 3 run along the
-  piece's forward, those of the others across it. That sets the line's `Direction`.
+  old list had forgotten 4C. The rails run along the piece's forward, so a line goes straight
+  ahead. (Changed in part 1: ballast 2 and 3, bridge 1 and the benches had them across, and got a
+  quarter turn after Hendrik's first tour.)
 - **Joining track.** The ends are ragged. Placed box against box, ballast 1 to 3 have a
   hole of 2.5 to 7.5 m in the rails. So 1D, 2D and 3D, as track in a line, get a `Footprint`
   as long as their rails, and the ragged ballast overlaps. The sets keep their full box, as a
