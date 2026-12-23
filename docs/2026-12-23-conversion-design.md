@@ -130,8 +130,8 @@ without extra packages, as SY's `tools/Check-PrefabBoxes.py` does.
   engine's own measure of every prefab, and the two must agree before a pin or a line is
   built on them.
 - **Processing** strips the old mod's helper blocks and all Remote Controls, and empties
-  cargo containers, as in the example mod. The old mod left a second Remote Control in four
-  prefabs, and a few items in nine. Comments say so.
+  cargo containers, as in the example mod. Four prefabs have
+  more than one Remote Control, and nine have a few items in cargo containers. Comments say so.
 - **Loose pieces are set down whole.** The old mod dropped aircraft and harvesters from some
   metres up, which could break them. The engine has no drop, and nothing says it was meant.
 - **Loot.** One rule set with the five old rules, and the old container types copied as

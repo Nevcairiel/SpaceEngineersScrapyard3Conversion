@@ -52,9 +52,9 @@ Addons\SYCoreOld` in SY.
 
 - **Height.** With *S* the centre of the prefab's bounding box in the saved frame, *M* the centre of the
   marker block there, and *b* the lowest point of the piece below *M* along the marker's up, the bottom
-  lay at `Position.Y + (M.y − S.y) + b` over the spawn point. That point was 0 to 1 m over the ground.
-  The script takes 0, the deepest the old mod went. Read in `MyPrefabManager.CreateGridsFromPrefab` and
-  `SpawnPrefabInternalSetProperties`. A trial over all prefabs gave the depths named in the design.
+  lay at `Position.Y + (M.y − S.y) + b` over the spawn point. That point was on the ground: the
+  old mod asked for 0 to 1 m over it, but its `Random.Next(0, 1)` always gives 0. Read in
+  `MyPrefabManager.CreateGridsFromPrefab` and `SpawnPrefabInternalSetProperties`. A trial over all prefabs gave the depths named in the design.
 - **32 pieces come apart** once the helper blocks are gone, 22 of them buildings and track, 10 of them
   loose. The old mod did the same. The check reports parts, and `compare_measures.py` holds them to the
   number the script counts. The design's limit now says so.
@@ -352,7 +352,7 @@ def test_parts(self):
   generators the old rule did not name. No old prefab has one, and a comment says so.
 - **Comments** as the design's *The mod as an example* asks: at the top of each file what it holds, at
   each pool where its odds come from, at a piece only what is special about it. That includes the four
-  prefabs that lose a second Remote Control and the nine whose containers held a few items.
+  prefabs with more than one Remote Control and the nine whose cargo containers held a few items.
 
 - [ ] **Step 1:** Tests on the written files, `test_convert.py`: every prefab equals the old file byte
   for byte; each of the 206 ids is defined once; the share of every vehicle in `CivilianVehicles` through
