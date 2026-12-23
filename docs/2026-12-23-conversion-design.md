@@ -136,9 +136,9 @@ without extra packages, as SY's `tools/Check-PrefabBoxes.py` does.
   metres up, which could break them. The engine has no drop, and nothing says it was meant.
 - **Loot.** One rule set with the five old rules, and the old container types copied as
   they are. Two of the old block types change: `LargeBlockLockerWeaponRack` does not exist and
-  becomes `LargeBlockWeaponRack`, which stands in six prefabs. `Freight1` to `Freight3` are
-  decoration without an inventory and are left out. Ranges are taken as written, both
-  ends included.
+  becomes `LargeBlockWeaponRack`, which stands in six prefabs. Blocks that stand in none of the
+  prefabs are left out. Ranges are taken as written, both ends included. (Corrected in part 1:
+  `Freight1` to `Freight3` have an inventory and stay in the cargo rule.)
 - **Faction** `SCRAP`, as in the example mod, which has the corrected definition.
 
 **Terrain limits.** Buildings start with the example's limits (8° and 2 m), loose

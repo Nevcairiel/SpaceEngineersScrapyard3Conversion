@@ -338,8 +338,8 @@ def test_parts(self):
   structures. `RoadVehicles` holds `ParkedVehicles` as a pool at weight 37, and `CivilianVehicles` holds
   `RoadVehicles` at 46, so the odds stay those of the flat lists. `Trains` holds the benches at 4 and the
   seven sets at 1 each, 36 % for the benches. `FarmThings` has the only `NothingWeight`.
-- **Profiles.** `Building`: `MaxSlope="8" MaxHeightVariation="2" GroundOffset="-0.5"`. `Loose`:
-  `MaxSlope="12"`. A prefab with a static grid gets the first, any other the second, stated on the entry
+- **Profiles.** `Building`: `MaxSlope="8" MaxHeightVariation="2"` (first planned with a `GroundOffset` of
+  −0.5, which does nothing: the engine sets a static piece that deep anyway). `Loose`: `MaxSlope="12"`. A prefab with a static grid gets the first, any other the second, stated on the entry
   where a pool has both.
 - **`GroundOffset`** is `old_bottom`, to the centimetre, when that is below −0.5. Otherwise none is
   written. A comment names the 18 pieces where that changes the height. Shared, the deepest of each:
@@ -348,8 +348,8 @@ def test_parts(self):
 - **Cap.** A static piece with small grids is set no deeper than their lowest point over its bottom,
   rounded down to 0.1 m. That changes Warehouse #01 only, from −2.41 to −2.0.
 - **`Yaw`.** 90 for the three fences, as in the example mod.
-- **Loot.** Locker rule 0-8, armory 0-8 with `LargeBlockWeaponRack`, cargo 0-6 without the Freight
-  blocks, oxygen generators 1-8 with the type alone, cockpits 0-8. The type alone also takes in
+- **Loot.** Locker rule 0-8, armory 0-8 with `LargeBlockWeaponRack`, cargo 0-6 with the Freight
+  blocks (first planned without them, but they do hold an inventory), oxygen generators 1-8 with the type alone, cockpits 0-8. The type alone also takes in
   generators the old rule did not name. No old prefab has one, and a comment says so.
 - **Comments** as the design's *The mod as an example* asks: at the top of each file what it holds, at
   each pool where its odds come from, at a piece only what is special about it. That includes the four
