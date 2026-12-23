@@ -14,6 +14,7 @@ from xml.sax.saxutils import quoteattr
 import corrections
 import old_mod
 import prefab_measure
+import spots
 
 CONTENT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Content")
 NPC = "(NPC-SY) "
@@ -21,6 +22,11 @@ WIDTH = 100
 
 # The engine sets every static piece this deep at least, so a GroundOffset counts only below it.
 LEAST_DEPTH = -.5
+
+
+# The buildings with vehicles: how high the floor lies over the bottom, how high the room over it has to be, how wide
+# and long a place there at least, and how many there are to be.
+ROOM = {"Hangar": (2.5, 7.5, 5, 10, 1), "Highway": (10, 5, 5, 10, 2), "Service Station": (2.5, 2.5, 5, 5, 1)}
 
 
 class Pool:
@@ -42,9 +48,28 @@ class Old:
         heights = {prefab: y for group in self.groups.values() for prefab, y in group.prefabs}
         self.bottoms = {name: prefab_measure.old_bottom(prefab, heights[name]) for name, prefab in self.prefabs.items() if prefab.has_static}
         self.filled = {name for name, path in self.files.items() if _holds_items(path)}
+        self.parked = self.names("HangarInternalVehicle")
+        decks = [spot for name in self.names("Highway") for spot in self.spots(name)]
+        self.deck = [name for name in self.parked if all(self.fits(name, spot) for spot in decks)]
+        self.station = [name for name in self.parked if any(self.fits(name, spot) for station in self.names("Service Station") for spot in self.spots(station))]
 
     def names(self, spawner):
         return [name for name in self.spawners[spawner] if name not in old_mod.DUMMIES]
+
+    def spots(self, name):
+        """The free places for a vehicle in or on a building."""
+        short = name[len(NPC):]
+        room = next(room for kind, room in ROOM.items() if short.startswith(kind))
+        if short in corrections.SPOTS:
+            (x, z, width, length), _ = corrections.SPOTS[short]
+            return [spots.Spot(x, room[0], z, width, length, room[1])]
+        found = spots.find(self.prefabs[name], *room)
+        if len(found) < room[-1]:
+            raise ValueError(name + ": too little free floor")
+        return found
+
+    def fits(self, vehicle, spot):
+        return spots.fits(spot, prefab_measure.measure(self.prefabs[vehicle], **turned(vehicle[len(NPC):])), False)
 
 
 def _holds_items(path):
@@ -68,7 +93,7 @@ def structure_files(old):
                     [prefab for prefab, _ in group("Train Rail " + number).prefabs], one_depth=True)
 
     ahead, across = "along the piece's forward", "across the piece's forward"
-    parked = old.names("HangarInternalVehicle")
+    parked, deck = old.parked, old.deck
     close = old.names("CloseVehicleSecondary")
     civil = old.names("VehicleCivCore")
     flatliners = [name for name in old.names("VehicleMilCore") if name in close]
@@ -80,11 +105,15 @@ def structure_files(old):
         "Buildings.xml": (
             "The large buildings. Each kind is a pool, and the themes use most of them as the anchor of a place.",
             [], [
-                pool("Hangars", "Hangar", "Wide halls with room for a vehicle."),
+                pool("Hangars", "Hangar", "Wide halls with a vehicle in each. Pinned sets a piece down at an Offset from the middle of its parent's bottom: x is to the "
+                                          "right, y up and z to the back. The floor is 2.5 m over the bottom. Each vehicle stands in the middle of the largest "
+                                          "rectangle of level floor with nothing within 7.5 m over it. The old mod dropped them at one offset from the Remote Control "
+                                          "in all seven."),
                 pool("Industrial", "Industrial", "Halls, towers, tanks and workshops of a works."),
                 pool("Warehouses", "Warehouse", "As wide as the hangars."),
                 pool("Offices", "Office", "Half of the old list stood for no office. That chance belongs to the slot that uses the pool."),
-                pool("ServiceStations", "Service Station", None),
+                pool("ServiceStations", "Service Station", "Each has a vehicle under its canopy and a dumpster outside. In the old mod the vehicle stood 6 m "
+                                                               "outside the wall and the dumpster in the building."),
                 pool("Watchtowers", "WatchTower", "Watchtowers, and three lonely houses the old mod counted among them."),
             ]),
         "Farm.xml": (
@@ -120,7 +149,9 @@ def structure_files(old):
         "Roads.xml": (
             "What runs along a road or across the country: highway, pipeline and power line.",
             [], [
-                pool("Highways", "Highway", "Broken bits of a raised road. Their ends don't match, so they stand alone."),
+                pool("Highways", "Highway", "Broken bits of a raised road. Their ends don't match, so they stand alone. Two vehicles stand on each deck, "
+                                             "10 m over the bottom, in the middle of a free place of at least 5 by 10 m each. "
+                                             "The old mod dropped two there from some metres up."),
                 pool("Pipes", "Pipeline", "Pieces of a pipeline that runs across their forward. The left end of Pipe #01 lies on the ground, "
                                           "so it can only be the first piece of a line to its right.", one_depth=True),
                 pool("PipesB", "PipelineB", "Bits of pipe that lie apart from the pipeline."),
@@ -137,8 +168,10 @@ def structure_files(old):
         "Vehicles.xml": (
             "Wrecked vehicles. None is static: they are set down whole and settle on the ground. The old mod had long lists of vehicles that "
             "repeated each other. Here a larger pool holds a smaller one instead.",
-            flatliners, [
-                Pool("ParkedVehicles", "Those the old mod put inside hangars, on highways and at service stations. The Skudas are rarer.", parked),
+            old.station + flatliners, [
+                Pool("DeckVehicles", "Those that fit any place on the deck of a highway: 5 by 10 m, and 5 m high. The Skudas are rarer.", deck),
+                Pool("ParkedVehicles", "Those the old mod put inside hangars, on highways and at service stations.",
+                     [name for name in parked if name not in deck], nested={"DeckVehicles": deck}),
                 Pool("RoadVehicles", "What stands beside a road or a building: those above, and some more. A pool in a pool must weigh what "
                                      "its entries weigh together, or they come less often than those that stand here.",
                      [name for name in close if name not in parked], nested={"ParkedVehicles": parked}),
@@ -222,7 +255,39 @@ def piece(old, name, one_depth):
         notes.append("It has more than one Remote Control. They all go.")
     if name in old.filled:
         notes.append("Its cargo containers held a few items in the old mod. Here they start empty.")
-    return attributes, children, notes
+    return attributes, children + slots(old, name), notes
+
+
+def slots(old, name):
+    """The slots of a building with room for vehicles, as lines."""
+    short = name[len(NPC):]
+    if not short.startswith(tuple(ROOM)):
+        return []
+    lines, station = [], short.startswith("Service Station")
+    for spot in old.spots(name):
+        comment = "Free: %s by %s m, %s m high." % (_number(spot.width), _number(spot.length), _number(spot.clear))
+        refs = ["ParkedVehicles"]
+        if short.startswith("Highway"):
+            refs = ["DeckVehicles"]
+        elif station:
+            refs = [vehicle for vehicle in old.station if old.fits(vehicle, spot)]
+            comment += " " + corrections.SPOTS[short][1] if short in corrections.SPOTS else ""
+            comment += " Only %s small enough%s." % (("this vehicle is", "") if len(refs) == 1 else ("these vehicles are", ", so the slot lists them itself"))
+        lines += _slot(comment, refs, {}, (spot.x, spot.y, spot.z))
+    if station:
+        lines += _slot("OnGround sets it on the terrain, on the side away from the lane, so it needs no height.",
+                       ["Dumpsters"], {"OnGround": "true", "Yaw": "90"}, (14, None, 0))
+    return lines
+
+
+def _slot(comment, refs, pinned, at):
+    offset = "<Offset%s />" % "".join(" %s=\"%s\"" % (axis, _number(value)) for axis, value in zip("xyz", at) if value is not None)
+    # The element indents its children by 6 at most.
+    lines = _comment(comment, 0, WIDTH - 6)
+    lines.append("<Slot Ref=%s>" % quoteattr(refs[0]) if len(refs) == 1 else "<Slot>")
+    if len(refs) > 1:
+        lines += ["  <Entry Ref=%s />" % quoteattr(ref) for ref in refs]
+    return lines + ["  <Pinned%s>%s</Pinned>" % ("".join(" %s=\"%s\"" % pair for pair in pinned.items()), offset), "</Slot>"]
 
 
 def profile(old, name):
@@ -240,16 +305,16 @@ def _vector(tag, vector):
     return "<%s x=\"%s\" y=\"%s\" z=\"%s\" />" % ((tag,) + tuple(_number(value) for value in vector))
 
 
-def _comment(text, indent):
+def _comment(text, indent, width=WIDTH):
     """The lines of a comment. An empty line parts two paragraphs."""
     if "--" in text:
         raise ValueError("a comment can't hold two hyphens: " + text)
     pad = "  " * indent
-    if len(pad) + len(text) + 9 <= WIDTH and "\n" not in text:
+    if len(pad) + len(text) + 9 <= width and "\n" not in text:
         return [pad + "<!-- " + text + " -->"]
     lines = []
     for paragraph in text.split("\n\n"):
-        lines += [""] + textwrap.wrap(paragraph, WIDTH, initial_indent=pad + "  ", subsequent_indent=pad + "  ",
+        lines += [""] + textwrap.wrap(paragraph, width, initial_indent=pad + "  ", subsequent_indent=pad + "  ",
                                       break_long_words=False, break_on_hyphens=False)
     return [pad + "<!--"] + lines[1:] + [pad + "-->"]
 
@@ -360,7 +425,7 @@ def _listed(parts):
 def _structures(old, comment, structures, pools):
     lines = _comment(comment, 0) + [_root("ScrapyardContent"), "                  xsi:noNamespaceSchemaLocation=\"../Scrapyard.xsd\">"]
     if structures:
-        lines += [""] + _comment("In two pools below, so they stand here and the pools refer to them.", 1)
+        lines += [""] + _comment("In more than one pool or slot, so they stand here and those refer to them.", 1)
     for name in structures:
         attributes, children, notes = piece(old, name, None)
         if notes:

@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 import convert
 import old_mod
 import prefab_measure
+import spots
 from tests import folders
 
 OLD = old_mod.old_folder(folders.SY)
@@ -48,7 +49,8 @@ class ConvertTests(unittest.TestCase):
     def shares(self, pool, part=1.0, shares=None):
         """prefab -> how often the pool gives it, through the pools in it. None is nothing."""
         shares = collections.Counter() if shares is None else shares
-        entries = [(entry, float(entry.get("Weight") or 1)) for entry in self.pools[pool].iter("Entry")]
+        # Not iter(): the slots of an entry have entries too.
+        entries = [(entry, float(entry.get("Weight") or 1)) for entry in self.pools[pool].findall("Entry")]
         nothing = float(self.pools[pool].get("NothingWeight") or 0)
         total = sum(weight for _, weight in entries) + nothing
         if nothing:
@@ -134,10 +136,10 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual(sorted(self.files), sorted(element.get("Prefab") for element in self.defined))
 
     def test_every_reference_is_there(self):
-        for pool in self.pools.values():
-            for entry in pool.iter("Entry"):
-                if entry.get("Ref"):
-                    self.assertTrue(entry.get("Ref") in self.pools or entry.get("Ref") in self.pieces, entry.get("Ref"))
+        for element in list(self.pools.values()) + self.defined:
+            for found in element.iter():
+                if found.get("Ref"):
+                    self.assertTrue(found.get("Ref") in self.pools or found.get("Ref") in self.pieces, found.get("Ref"))
 
     def test_odds(self):
         for pool, spawner in {
@@ -153,7 +155,8 @@ class ConvertTests(unittest.TestCase):
 
     def test_weights_are_on_the_scale_of_the_pool(self):
         # What its own entries mostly weigh is 1, and a pool in it weighs what its pieces weigh together on that scale.
-        weights = {(pool.get("Id"), entry.get("Ref") or entry.get("Prefab")): entry.get("Weight") for pool in self.pools.values() for entry in pool.iter("Entry")}
+        weights = {(pool.get("Id"), entry.get("Ref") or entry.get("Prefab")): entry.get("Weight") for pool in self.pools.values() for entry in pool.findall("Entry")}
+        self.assertEqual("16.5", weights["ParkedVehicles", "DeckVehicles"])
         self.assertEqual("37", weights["RoadVehicles", "ParkedVehicles"])
         self.assertEqual("46", weights["CivilianVehicles", "RoadVehicles"])
         self.assertEqual("4", weights["Trains", "RailBenches"])
@@ -274,10 +277,10 @@ class ConvertTests(unittest.TestCase):
         self.assertIn("in place of the old 2.41 m", notes["Warehouse #01"])
 
     def test_corrections_by_hand(self):
-        old, name = convert.Old.__new__(convert.Old), NPC + "Hangar #01"
+        old, name = convert.Old.__new__(convert.Old), NPC + "Warehouse #02"
         old.prefabs, old.bottoms, old.filled = self.prefabs, {name: -1.25}, set()
-        with unittest.mock.patch.object(convert.corrections, "LIMITS", {"Hangar #01": ({"MaxHeightVariation": 3.5}, "A high floor.")}), \
-                unittest.mock.patch.object(convert.corrections, "GROUND_OFFSET", {"Hangar #01": (-2, "Looks better.")}):
+        with unittest.mock.patch.object(convert.corrections, "LIMITS", {"Warehouse #02": ({"MaxHeightVariation": 3.5}, "A high floor.")}), \
+                unittest.mock.patch.object(convert.corrections, "GROUND_OFFSET", {"Warehouse #02": (-2, "Looks better.")}):
             self.assertEqual(({"Prefab": name, "GroundOffset": "-2", "MaxHeightVariation": "3.5"}, [], ["Looks better.", "A high floor."]),
                              convert.piece(old, name, None))
         self.assertEqual("-1.25", convert.piece(old, name, None)[0]["GroundOffset"])
@@ -285,6 +288,78 @@ class ConvertTests(unittest.TestCase):
     def test_two_hyphens_in_a_comment(self):
         with self.assertRaises(ValueError):
             convert._comment("a -- b", 0)
+
+    # --- What is pinned to them -----------------------------------------------------------------
+
+    def slots(self, short):
+        """(what it can give, where it goes, its Pinned element), of every slot of a piece."""
+        found = []
+        for slot in self.pieces[NPC + short].findall("Slot"):
+            pinned = slot.find("Pinned")
+            names = [slot.get("Ref")] if slot.get("Ref") else [entry.get("Ref") for entry in slot.findall("Entry")]
+            pieces = {piece for name in names for piece in (self.shares(name) if name in self.pools else [name])}
+            found.append((pieces, tuple(float(pinned.find("Offset").get(axis) or 0) for axis in "xyz"), pinned))
+        return found
+
+    def test_who_has_slots(self):
+        slots = {name[len(NPC):]: [slot.get("Ref") or [entry.get("Ref")[len(NPC):] for entry in slot.findall("Entry")] for slot in piece.findall("Slot")]
+                 for name, piece in self.pieces.items() if piece.find("Slot") is not None}
+        want = {"Hangar #0%d" % number: ["ParkedVehicles"] for number in range(1, 8)}
+        want.update({"Highway #0%d" % number: ["DeckVehicles", "DeckVehicles"] for number in (1, 2)})
+        want["Service Station #01"] = [["Rust and Ready #01", "Rust and Ready #02", "Rust and Ready #03", "Rust and Ready #04", "Tom Cruiser #01"], "Dumpsters"]
+        want["Service Station #02"] = [NPC + "Rust and Ready #03", "Dumpsters"]
+        self.assertEqual(want, slots)
+        for piece in self.defined:
+            for slot in piece.findall("Slot"):
+                # Always one, as in the old mod. The vehicles of the station were all as common.
+                self.assertEqual(set(), set(slot.attrib) - {"Ref"})
+                self.assertEqual([], [entry.get("Weight") for entry in slot.findall("Entry") if entry.get("Weight")])
+
+    def test_deck_vehicles(self):
+        parked, deck = self.shares("ParkedVehicles"), self.shares("DeckVehicles")
+        self.assertEqual({NPC + "Antonio Vanderas #01", NPC + "Antonio Vanderas #02"}, set(parked) - set(deck))
+        self.assertEqual(set(), set(deck) - set(parked))
+
+    def test_a_vehicle_has_its_place_free(self):
+        # Held against the blocks themselves, not against the spot the script found.
+        def box(name, at):
+            measure = prefab_measure.measure(self.prefabs[name])
+            return prefab_measure.add(measure.low, at), prefab_measure.add(measure.high, at)
+
+        def overlap(a, b):
+            return all(a[0][i] < b[1][i] - .06 and b[0][i] < a[1][i] - .06 for i in range(3))
+
+        checked = 0
+        for name in self.pieces:
+            vehicles = [[box(piece, at) for piece in pieces] for pieces, at, pinned in self.slots(name[len(NPC):]) if not pinned.get("OnGround")]
+            if vehicles:
+                building = list(spots.boxes(self.prefabs[name], prefab_measure.measure(self.prefabs[name])))
+                level = [box for box, block in zip(building, spots.blocks(self.prefabs[name])) if "Slope" not in block.subtype]
+                for vehicle in [vehicle for slot in vehicles for vehicle in slot]:
+                    self.assertFalse(any(overlap(vehicle, block) for block in building), name)
+                    (left, floor, front), (right, _, back) = vehicle
+                    for x, z in (left, front), (left, back), (right, front), (right, back), ((left + right) / 2, (front + back) / 2):
+                        self.assertTrue(any(low[0] - .06 < x < high[0] + .06 and low[2] - .06 < z < high[2] + .06 and abs(high[1] - floor) < .06
+                                            for low, high in level), "%s: no level floor under a vehicle" % name)
+                    checked += 1
+                for first, second in zip(vehicles, vehicles[1:]):
+                    self.assertFalse(any(overlap(a, b) for a in first for b in second), name)
+        self.assertEqual(7 * 20 + 2 * 2 * 18 + 5 + 1, checked)
+
+    def test_where_they_are(self):
+        for short, places in {"Hangar #01": [(-1.25, 2.5, 1.25)], "Hangar #02": [(7.5, 2.5, 0)], "Highway #02": [(0, 10, -11.25), (2.5, 10, 3.75)],
+                              "Service Station #01": [(-6.25, 2.5, -1.25), (14, 0, 0)], "Service Station #02": [(-5, 2.5, 0), (14, 0, 0)]}.items():
+            self.assertEqual(places, [at for _, at, _ in self.slots(short)], short)
+
+    def test_dumpsters_stand_beside_the_station(self):
+        for short in "Service Station #01", "Service Station #02":
+            pieces, at, pinned = self.slots(short)[1]
+            self.assertEqual({"OnGround": "true", "Yaw": "90"}, pinned.attrib)
+            wall = prefab_measure.measure(self.prefabs[NPC + short]).high[0]
+            for piece in pieces:
+                # A quarter turn brings its length across.
+                measure = prefab_measure.measure(self.prefabs[piece])
+                self.assertGreater(at[0] - max(-measure.low[2], measure.high[2]), wall + 1)
 
     # --- Loot -----------------------------------------------------------------------------------
 

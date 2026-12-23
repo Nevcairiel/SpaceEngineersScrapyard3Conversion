@@ -24,6 +24,12 @@ NOTES = {
     "Silo #03": "It stood this deep in the old mod too, which may have been a mistake there.",
 }
 
+# Where a vehicle is pinned, in place of the largest free floor: x, z, width and length in the piece's frame.
+SPOTS = {
+    "Service Station #02": ((-5, 0, 2.5, 15), "Freight and planters stand in the lane, which leaves one column of 2.5 m. The largest free floor "
+                                              "is inside the shop."),
+}
+
 # MaxSlope and MaxHeightVariation, where a piece needs others than its profile has.
 LIMITS = {
 }

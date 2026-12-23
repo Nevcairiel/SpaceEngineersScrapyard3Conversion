@@ -6,7 +6,13 @@
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
-  <!-- In two pools below, so they stand here and the pools refer to them. -->
+  <!-- In more than one pool or slot, so they stand here and those refer to them. -->
+  <!-- Its cargo containers held a few items in the old mod. Here they start empty. -->
+  <Structure Prefab="(NPC-SY) Rust and Ready #01" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Rust and Ready #02" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Rust and Ready #03" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Rust and Ready #04" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Tom Cruiser #01" Profile="Loose" />
   <Structure Prefab="(NPC-SY) Flatliner #01" Profile="Loose" />
   <Structure Prefab="(NPC-SY) Flatliner #02" Profile="Loose" />
   <Structure Prefab="(NPC-SY) Flatliner #03" Profile="Loose" />
@@ -16,22 +22,20 @@
   <Structure Prefab="(NPC-SY) Flatliner #07" Profile="Loose" />
 
   <!--
-    Those the old mod put inside hangars, on highways and at service stations. The Skudas are rarer.
+    Those that fit any place on the deck of a highway: 5 by 10 m, and 5 m high. The Skudas are
+    rarer.
   -->
-  <Pool Id="ParkedVehicles" Profile="Loose">
+  <Pool Id="DeckVehicles" Profile="Loose">
     <Entry Prefab="(NPC-SY) Red Jalopy #01" />
     <!-- Its cargo containers held a few items in the old mod. Here they start empty. -->
     <Entry Prefab="(NPC-SY) Red Jalopy #02" />
     <Entry Prefab="(NPC-SY) Red Jalopy #03" />
     <!-- Its cargo containers held a few items in the old mod. Here they start empty. -->
     <Entry Prefab="(NPC-SY) Red Jalopy #04" />
-    <!-- Its cargo containers held a few items in the old mod. Here they start empty. -->
-    <Entry Prefab="(NPC-SY) Rust and Ready #01" />
-    <Entry Prefab="(NPC-SY) Rust and Ready #02" />
-    <Entry Prefab="(NPC-SY) Rust and Ready #03" />
-    <Entry Prefab="(NPC-SY) Rust and Ready #04" />
-    <Entry Prefab="(NPC-SY) Antonio Vanderas #01" />
-    <Entry Prefab="(NPC-SY) Antonio Vanderas #02" />
+    <Entry Ref="(NPC-SY) Rust and Ready #01" />
+    <Entry Ref="(NPC-SY) Rust and Ready #02" />
+    <Entry Ref="(NPC-SY) Rust and Ready #03" />
+    <Entry Ref="(NPC-SY) Rust and Ready #04" />
     <Entry Prefab="(NPC-SY) KCLang Truck #01" />
     <Entry Prefab="(NPC-SY) KCLang Truck #02" />
     <Entry Prefab="(NPC-SY) KCLang Truck #03" />
@@ -39,9 +43,20 @@
     <Entry Prefab="(NPC-SY) Skuda #01" Weight="0.5" />
     <Entry Prefab="(NPC-SY) Skuda #02" Weight="0.5" />
     <Entry Prefab="(NPC-SY) Skuda #03" Weight="0.5" />
-    <Entry Prefab="(NPC-SY) Tom Cruiser #01" />
+    <Entry Ref="(NPC-SY) Tom Cruiser #01" />
     <Entry Prefab="(NPC-SY) Tom Cruiser #02" />
     <Entry Prefab="(NPC-SY) Tom Cruiser #03" />
+  </Pool>
+
+  <!--
+    Those the old mod put inside hangars, on highways and at service stations. The weights in
+    DeckVehicles add up to 16.5, and a weight of 1 there is as much as 1 here. That makes 16.5, to
+    be worked out again when that pool changes.
+  -->
+  <Pool Id="ParkedVehicles" Profile="Loose">
+    <Entry Ref="DeckVehicles" Weight="16.5" />
+    <Entry Prefab="(NPC-SY) Antonio Vanderas #01" />
+    <Entry Prefab="(NPC-SY) Antonio Vanderas #02" />
   </Pool>
 
   <!--
