@@ -121,7 +121,8 @@ def structure_files(old):
                 pool("Watchtowers", "WatchTower", "Watchtowers, and three lonely houses the old mod counted among them."),
             ]),
         "Farm.xml": (
-            "What stands on a farm: silos, water towers and wind towers as anchors, and the things around them.",
+            "What stands on a farm: silos, water towers and wind towers as anchors, and the things around them. The head of Vehicles.xml "
+            "says how Yaw, Up and Forward turn a piece.",
             [], [
                 pool("Silos", "Silo", None),
                 pool("WaterTowers", "WaterTower", None),
@@ -141,7 +142,7 @@ def structure_files(old):
         "Trains.xml": (
             "Trains on their track. Each set of track is a pool: pieces with parts of a train on them, and the last one of each set "
             "is plain track. The rails run along the forward of every piece, so a line of track goes straight ahead. The sets don't join "
-            "each other, as their rails lie at different places.",
+            "each other, as their rails lie at different places. The head of Vehicles.xml says how Yaw, Up and Forward turn a piece.",
             [], [
                 rail("RailBallast1", "Ballast 1"), rail("RailBallast2", "Ballast 2"), rail("RailBallast3", "Ballast 3"), rail("RailBallast4", "Ballast 4"),
                 rail("RailBridge1", "Bridge 1"), rail("RailBridge2", "Bridge 2"), rail("RailBridge3", "Bridge 3"),
@@ -171,7 +172,11 @@ def structure_files(old):
             ]),
         "Vehicles.xml": (
             "Wrecked vehicles. None is static: they are set down whole and settle on the ground. The old mod had long lists of vehicles that "
-            "repeated each other. Here a larger pool holds a smaller one instead.",
+            "repeated each other. Here a larger pool holds a smaller one instead.\n\n"
+            "Which way a piece faces: left alone, the engine takes it from the cockpit or Remote Control in the prefab, as the old mod did. "
+            "Where that looks another way than the vehicle drives, the piece says it itself. Yaw counts in degrees, clockwise from above, from the main grid's own forward, on "
+            "the grid's own up, so Yaw 0 is not the same as none: it stands the piece as its grid was built. Where the grid was built on its "
+            "side, Up and Forward name the two directions on the grid's axes instead.",
             old.station + flatliners, [
                 Pool("DeckVehicles", "Those that fit any place on the deck of a highway: 5 by 10 m, and 5 m high. The Skudas are rarer.", deck),
                 Pool("ParkedVehicles", "Those the old mod put inside hangars, on highways and at service stations.",
@@ -185,7 +190,8 @@ def structure_files(old):
                                                            "and the pools refer to it."),
             ]),
         "Aircraft.xml": (
-            "Crashed aircraft. The old mod dropped them from some metres up. The engine sets them down whole.",
+            "Crashed aircraft. The old mod dropped them from some metres up. The engine sets them down whole. "
+            "The head of Vehicles.xml says how Yaw turns a piece.",
             [], [pool("Aircraft", "VehiclePlaneCore", None)]),
     }
 

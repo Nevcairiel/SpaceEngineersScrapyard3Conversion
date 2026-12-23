@@ -3,6 +3,12 @@
   Wrecked vehicles. None is static: they are set down whole and settle on the ground. The old mod
   had long lists of vehicles that repeated each other. Here a larger pool holds a smaller one
   instead.
+
+  Which way a piece faces: left alone, the engine takes it from the cockpit or Remote Control in the
+  prefab, as the old mod did. Where that looks another way than the vehicle drives, the piece says
+  it itself. Yaw counts in degrees, clockwise from above, from the main grid's own forward, on the
+  grid's own up, so Yaw 0 is not the same as none: it stands the piece as its grid was built. Where
+  the grid was built on its side, Up and Forward name the two directions on the grid's axes instead.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
