@@ -32,8 +32,9 @@ Addons\SYCoreOld` in SY.
 - Never two Torch servers at once. Only `SY-Torch-DevServer` is used.
 - Conventional Commits, no attribution lines, code and documents apart, no push.
 - SY commits use the scope `tools`. SY's full suite passes after tasks 1, 2 and 3.
-- A fresh Opus reviewer checks the result of every task before the next one starts. Then Hendrik gets a
-  short report with the commits and test results.
+- A fresh Opus reviewer checks the result of every task before the next one starts, and Fable once the
+  findings are worked in (Hendrik, 23 December 2026). Then Hendrik gets a short report with the commits
+  and test results.
 
 ## Review focus
 
