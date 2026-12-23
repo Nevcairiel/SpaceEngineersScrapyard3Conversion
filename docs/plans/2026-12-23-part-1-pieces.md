@@ -381,25 +381,29 @@ def test_parts(self):
 **Interfaces**
 
 - Consumes: tasks 4 and 5.
-- Produces: `spots.find(prefab, floor, clear, least=5.0) -> Spot(x, y, z, width, length, clear)`, the
-  largest rectangle of whole cells at least `least` wide and long that have a block below `floor` and
-  nothing in `clear` metres above it, seen in the piece's frame. On a tie the one nearest the middle.
+- Produces: `spots.find(prefab, floor, clear, width, length, count=1) -> [Spot(x, y, z, width, length, clear)]`,
+  the largest rectangles of whole cells, at least `width` by `length`, that have a **level** armour block
+  below `floor` and nothing in `clear` metres above it, seen in the piece's frame. A long one is shared by
+  several from front to back. On a tie the one nearest the middle.
   `spots.fits(spot, measure, turned) -> bool` with 1 mm of play.
+  - This plan first took any block as floor. Then the ramps at both ends of each hangar counted, and in
+    Hangar #02 and #03 half the spot lay on one.
 - Slots on the 7 hangars, 2 highways and 2 service stations.
 
 | Building | Floor | Clear | Spot | Pool |
 | --- | --- | --- | --- | --- |
-| Hangars | 2.5 | 7.5 | The middle of the rectangle | `ParkedVehicles`, all 20 fit |
-| Highways | 10 | 5 | Two, the middles of the front and back half | `DeckVehicles`, 18 of the 20, without the two Antonio Vanderas. `ParkedVehicles` holds that pool and these two |
+| Hangars | 2.5 | 7.5 | The middle of the largest place of 5 by 10 m or more | `ParkedVehicles`, all 20 fit |
+| Highways | 10 | 5 | Two places of 5 by 10 m or more: on #01 the halves of one, on #02 two apart | `DeckVehicles`, 18 of the 20, without Antonio Vanderas #01 and #02. `ParkedVehicles` holds that pool and these two |
 | Service station #01 | 2.5 | 2.5 | In the lane under the canopy, x −8.75 to −3.75, z −5 to 2.5 | The five that fit, as entries by `Ref` in the slot: Rust and Ready #01 to #04, Tom Cruiser #01 |
 | Service station #02 | 2.5 | 2.5 | In its one free column, x −6.25 to −3.75, z 0, from `SPOTS` | Rust and Ready #03 alone. Only #02 would fit too, turned |
 
 Each station also gets a dumpster `Pinned OnGround="true"` at x 14, z 0, `Yaw` 90, on the side away from
 the lane and clear of the box, which ends at 11.25.
 
-- [ ] **Step 1:** Tests `test_spots.py`: Hangar #01 gives x −2.5, z 0, 10 by 35 m; Hangar #05 is 7.5 m
-  wide; Highway #01 is 5 by 25 m at x −2.5; a 10.000 m truck fits 10 m and a 10.1 m one does not; all 20
-  vehicles fit all 7 hangars; exactly 18 fit both halves of both decks. Run, expect failures.
+- [ ] **Step 1:** Tests `test_spots.py`: Hangar #01 gives x −1.25, z 1.25, 12.5 by 22.5 m; no spot
+  in a hangar reaches a ramp; Highway #01 gives two of 5 by 11.25 m at x −2.5; a 10.000 m truck fits 10 m
+  and a 10.1 m one does not; all 20 vehicles fit all 7 hangars; exactly 18 fit all four spots on the decks.
+  Run, expect failures.
 - [ ] **Step 2:** Write `spots.py` and the slots in `convert.py`. A comment at each says the floor, the
   free room and what the old mod did there. Run, expect passes.
 - [ ] **Step 3:** Run the check on the 11 with `-Only`, which parks every vehicle in every spot. A
