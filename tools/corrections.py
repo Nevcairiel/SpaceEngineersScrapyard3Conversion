@@ -38,6 +38,8 @@ FACING.update({
     "Rust and Ready #01": ((_LEFT, _BACK), _SIDEWAYS),
     "Rust and Ready #02": ((_LEFT, _BACK), _SIDEWAYS),
     "Rust and Ready #03": ((_LEFT, _BACK), _BACKWARDS),
+    # Only the cutter of a harvester. Combine Harvester 01 has the same one in front.
+    "Combine Harvester 03": ((_BACK, _LEFT), _BACKWARDS),
     "Tractor and Cultivator": ((_AHEAD, _LEFT), _SIDEWAYS),
     "Flatliner #02": ((_LEFT, _AHEAD), "The old mod had it lying on its side, unlike the other six."),
 })

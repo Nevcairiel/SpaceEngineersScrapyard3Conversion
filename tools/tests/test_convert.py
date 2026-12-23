@@ -318,21 +318,36 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual(5, found)
 
     def test_twins_face_the_same_way(self):
-        """Two states of one wreck share most blocks, so these have to lie the same way in both. The first of each shows its nose."""
-        def middles(name):
-            measure = self.measured(NPC + name)
-            return [(prefab_measure.add(prefab_measure.turn(prefab_measure.times(prefab_measure.add(block.low, block.high), .5), placed.rotation),
-                                        placed.position), block.subtype)
-                    for grid, placed in zip(self.prefabs[NPC + name].grids, measure.grids) for block in grid.kept()]
+        """Two states of one wreck share blocks, which have to lie the same way in both. The first of each pair shows its nose."""
+        def blocks(name, quarters):
+            """What stands where and how in the piece's frame, turned by some quarters."""
+            def turned(point):
+                for _ in range(quarters):
+                    point = (-point[2], point[1], point[0])
+                return point
 
-        for one, other in (("Flatliner #01", "Flatliner #02"), ("Skuda #01", "Skuda #02"), ("Rust and Ready #01", "Rust and Ready #02"),
-                           ("Rust and Ready #01", "Rust and Ready #03"), ("WRK-64 Rusty Crane #01", "WRK-64 Rusty Crane #02"),
-                           ("Antonio Vanderas #02", "Antonio Vanderas #01"), ("Antonio Vanderas #02", "Antonio Vanderas #03"),
-                           ("Locust Recon Buggy #01", "Locust Recon Buggy #02"), ("KCLang Truck #01", "KCLang Truck #02"),
-                           ("KCLang Truck #01", "KCLang Truck #03")):
-            a, b = middles(one), middles(other)
-            shifts = collections.Counter(tuple(round(4 * value) for value in prefab_measure.minus(p, q)) for p, kind in a for q, same in b if kind == same)
-            self.assertGreater(shifts.most_common(1)[0][1], .4 * min(len(a), len(b)), other)
+            measure, found = self.measured(NPC + name), []
+            for grid, placed in zip(self.prefabs[NPC + name].grids, measure.grids):
+                for block in grid.kept():
+                    middle = prefab_measure.times(prefab_measure.add(block.low, block.high), .5)
+                    ways = [tuple(round(value) + 0 for value in turned(prefab_measure.turn(way, placed.rotation))) for way in (block.forward, block.up)]
+                    found.append((turned(prefab_measure.add(prefab_measure.turn(middle, placed.rotation), placed.position)), (block.subtype, *ways)))
+            return found
+
+        for one, others in {"Flatliner #01": ["Flatliner #02"], "Skuda #01": ["Skuda #02"], "Locust Recon Buggy #01": ["Locust Recon Buggy #02"],
+                            "Rust and Ready #01": ["Rust and Ready #02", "Rust and Ready #03"], "Combine Harvester 01": ["Combine Harvester 03"],
+                            "Antonio Vanderas #02": ["Antonio Vanderas #01", "Antonio Vanderas #03"],
+                            "KCLang Truck #01": ["KCLang Truck #02", "KCLang Truck #03"], "WRK-64 Rusty Crane #01": ["WRK-64 Rusty Crane #02"]}.items():
+            want = blocks(one, 0)
+            for other in others:
+                shared = []
+                for quarters in range(4):
+                    got = blocks(other, quarters)
+                    shifts = collections.Counter(tuple(round(4 * value) for value in prefab_measure.minus(p, q))
+                                                 for p, kind in want for q, same in got if kind == same)
+                    shared.append(max(shifts.values(), default=0) / min(len(want), len(got)))
+                self.assertGreater(shared[0], .2, other)
+                self.assertGreater(shared[0], 2 * max(shared[1:]), other)
 
     def test_a_yaw_that_would_lay_a_piece_down_is_refused(self):
         with self.assertRaisesRegex(ValueError, "Yaw"):
