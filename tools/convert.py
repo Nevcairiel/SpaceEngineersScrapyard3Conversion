@@ -4,6 +4,9 @@
 
 The two folders can also stand in SCRAPYARD_REPO and SCRAPYARD_GAME_DATA. The same files come out each
 time. What is decided by hand for a piece stands in corrections.py.
+
+This was for the one-time conversion and is kept for reference. The XML is the source from now on and is
+edited by hand: running this again overwrites what was changed there.
 """
 import os
 import re
