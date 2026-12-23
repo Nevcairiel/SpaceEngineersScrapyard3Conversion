@@ -6,7 +6,7 @@ prefab was edited.
 
 ## Figures
 
-From the last two full checks with SY's `tools/Check-Content.ps1`, after Hendrik's flight:
+From the last three full checks with SY's `tools/Check-Content.ps1`, after Hendrik's flight:
 
 - **Loading.** 206 structures, no error. 24 warnings say that a pool is not used yet, as there are no
   themes.
@@ -35,7 +35,7 @@ These are in [corrections.py](../tools/corrections.py), and as comments in the X
 | Pieces | What | Why |
 | --- | --- | --- |
 | Fence #01 to #03 | Turned by 90° | Built with the wall along their forward. Now a line to the right joins them end to end |
-| 19 vehicles and aircraft, see below | Their nose is in front | Hendrik's flight. The old mod turned them by a Remote Control that looks another way |
+| 24 vehicles and aircraft, see below | Their nose is in front | Hendrik's flight. The old mod turned them by a Remote Control that looks another way |
 | Ballast 2 and 3, bridge 1, station benches | Turned by 90° | Hendrik's flight. The rails now run along the forward of all track |
 | Scav #01 | Faces as its first Remote Control | It has two that look opposite ways. The cockpit looks this way too |
 | Highway #01 and #02 | Two spots for vehicles each | The deck is dented. The spots are where it is mostly flat |
@@ -44,15 +44,19 @@ These are in [corrections.py](../tools/corrections.py), and as comments in the X
 
 No depth of the old mod had to be corrected.
 
-**The 19 that were turned:**
+**The 24 that were turned:**
 
 - **Sideways before:** Rust and Ready #01 and #02, Tractor and Cultivator, FlyBy Knight #01, WRK-64 Rusty
   Crane #02.
 - **Backwards before:** Rust and Ready #03, Tom Cruiser #01 and #02, Combine Harvester 02, Rush Jeep #01, Skuda
-  #01 to #03, Antonio Vanderas #01 to #03, M8 Collie Pickup #01 and #03.
+  #01 to #03, Antonio Vanderas #01 to #03, M8 Collie Pickup #01 and #03, KCLang Truck #01 to #03, Beetle #01,
+  Locust Recon Buggy #02.
 - **On its side before:** Flatliner #02. The other six stood upright in the old mod too.
 
-The rest showed nothing wrong: their seats look forward, or they have no seats and Hendrik saw nothing to correct.
+Where a vehicle has no driver's seat, headlights, steered wheels or a twin that has one say where its nose is. A
+few wrecks have none of these, such as Combine Harvester 03. They stay as the old mod had them, and Hendrik saw
+nothing wrong with them. WRK-2 Rusty Berry #01 lies on its side, unlike #02 and #03, which suits a crashed
+helicopter.
 
 ## The list for Hendrik
 
@@ -75,7 +79,7 @@ through it. Each metre of foundation added below allows one more metre of differ
 ### Faults of the prefabs
 
 They came with the old mod and only show when a piece is watched for a while. Unless the table says
-otherwise, they need an edit of the prefab. The figures are the largest of the two checks.
+otherwise, they need an edit of the prefab. The figures are the largest of the three checks.
 
 | Pieces | What happens | What would help |
 | --- | --- | --- |
@@ -87,7 +91,7 @@ otherwise, they need an edit of the prefab. The figures are the largest of the t
 | KCLang Truck #02 | A wheel rolls away, 18.5 m at most, for the same reason | The same |
 | Construction Scout 01, Cool Bus #02, Flatliner #06 and #07, Locust Recon Buggy #01, Scav #01, Skuda #03, Tom Cruiser #02 and #03, Tractor and Cultivator, Till All Are One #02 | Lean by 15° to 28°, as wheels are missing | Fine for a wreck. Otherwise the missing wheels |
 | Till All Are One #02 | Also rolls down a steep slope | A lower `MaxSlope`, without an edit |
-| Rusty Beeriev Plane 01 to 04, WRK-6 Rusty Bird #01, FlyBy Knight #02 | Stand on a point or an edge and tip over. Broken off parts of the planes slide up to 30 m, and Plane 01 can lose 2 blocks | Build them lying down |
+| Rusty Beeriev Plane 01 to 04, WRK-6 Rusty Bird #01, FlyBy Knight #02 | Stand on a point or an edge and tip over. Broken off parts of the planes slide up to 30 m, and Plane 01 can lose 8 of its 1863 blocks | Build them lying down |
 | Warehouse #03a to #03c | Lose 1 to 4 blocks, as their two loose shelves are built 0.13 m into the floor | Raise the shelves |
 | Rail Bridge 1A and 1B | One of the loose wrecks on them slides up to 3 m | Fine as it is |
 
