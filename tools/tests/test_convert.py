@@ -286,6 +286,24 @@ class ConvertTests(unittest.TestCase):
                         self.assertGreater(-looks[2], .8, name)
                         self.assertGreater(up[1], .8, name)
 
+    def test_headlights_shine_forward(self):
+        lit = set()
+        for name in self.prefabs:
+            measure = self.measured(name)
+            for grid, placed in zip(self.prefabs[name].grids, measure.grids):
+                for block in grid.kept():
+                    if not measure.has_static and block.subtype == "SmallBlockFrontLight":
+                        self.assertGreater(-prefab_measure.turn(block.forward, placed.rotation)[2], .7, name)
+                        lit.add(name[len(NPC):])
+        self.assertIn("Beetle #01", lit)
+
+    def test_the_bench_of_the_truck_looks_forward(self):
+        """It has no driver's seat, only a bench in its cab. Its twins are held to it."""
+        name = NPC + "KCLang Truck #01"
+        looks = [prefab_measure.turn(block.forward, placed.rotation) for grid, placed in zip(self.prefabs[name].grids, self.measured(name).grids)
+                 for block in grid.kept() if block.subtype == "PassengerBench"]
+        self.assertEqual([(0, 0, -1)] * 3, [tuple(round(value) for value in way) for way in looks])
+
     def test_aircraft_fly_forward(self):
         """The FlyBy Knight's cockpit looks back over its tail, so guns and thrusters say where the nose is."""
         found = 0
@@ -300,12 +318,21 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual(5, found)
 
     def test_twins_face_the_same_way(self):
-        """Two states of one wreck share most blocks, so these have to lie the same way in both."""
+        """Two states of one wreck share most blocks, so these have to lie the same way in both. The first of each shows its nose."""
+        def middles(name):
+            measure = self.measured(NPC + name)
+            return [(prefab_measure.add(prefab_measure.turn(prefab_measure.times(prefab_measure.add(block.low, block.high), .5), placed.rotation),
+                                        placed.position), block.subtype)
+                    for grid, placed in zip(self.prefabs[NPC + name].grids, measure.grids) for block in grid.kept()]
+
         for one, other in (("Flatliner #01", "Flatliner #02"), ("Skuda #01", "Skuda #02"), ("Rust and Ready #01", "Rust and Ready #02"),
-                           ("Rust and Ready #01", "Rust and Ready #03"), ("WRK-64 Rusty Crane #01", "WRK-64 Rusty Crane #02")):
-            a, b = (self.measured(NPC + name).grids[prefab_measure.main_grid(self.prefabs[NPC + name])].rotation for name in (one, other))
-            for i in range(3):
-                self.assertGreater(prefab_measure.dot(a[i], b[i]), .99, other)
+                           ("Rust and Ready #01", "Rust and Ready #03"), ("WRK-64 Rusty Crane #01", "WRK-64 Rusty Crane #02"),
+                           ("Antonio Vanderas #02", "Antonio Vanderas #01"), ("Antonio Vanderas #02", "Antonio Vanderas #03"),
+                           ("Locust Recon Buggy #01", "Locust Recon Buggy #02"), ("KCLang Truck #01", "KCLang Truck #02"),
+                           ("KCLang Truck #01", "KCLang Truck #03")):
+            a, b = middles(one), middles(other)
+            shifts = collections.Counter(tuple(round(4 * value) for value in prefab_measure.minus(p, q)) for p, kind in a for q, same in b if kind == same)
+            self.assertGreater(shifts.most_common(1)[0][1], .4 * min(len(a), len(b)), other)
 
     def test_a_yaw_that_would_lay_a_piece_down_is_refused(self):
         with self.assertRaisesRegex(ValueError, "Yaw"):

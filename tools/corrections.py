@@ -25,9 +25,12 @@ _UP, _LEFT, _AHEAD, _BACK = (0, 1, 0), (-1, 0, 0), (0, 0, -1), (0, 0, 1)
 _BACKWARDS = "The old mod had it facing backwards."
 _SIDEWAYS = "The old mod had it facing sideways."
 FACING.update({name: (0, _BACKWARDS) for name in (
-    "Antonio Vanderas #01", "Antonio Vanderas #02", "Antonio Vanderas #03", "Combine Harvester 02", "M8 Collie Pickup #01",
-    "M8 Collie Pickup #03", "Rush Jeep #01", "Skuda #01", "Skuda #02", "Skuda #03", "Tom Cruiser #01", "Tom Cruiser #02")})
+    "Antonio Vanderas #01", "Antonio Vanderas #02", "Antonio Vanderas #03", "Beetle #01", "Combine Harvester 02",
+    "KCLang Truck #01", "KCLang Truck #02", "KCLang Truck #03", "M8 Collie Pickup #01", "M8 Collie Pickup #03",
+    "Rush Jeep #01", "Skuda #01", "Skuda #02", "Skuda #03", "Tom Cruiser #01", "Tom Cruiser #02")})
 FACING.update({
+    # Built the other way round than Locust Recon Buggy #01.
+    "Locust Recon Buggy #02": (180, _BACKWARDS),
     # The cockpit looks back over the tail. Its gun and thrusters say where the nose is.
     "FlyBy Knight #01": (0, _SIDEWAYS),
     "WRK-64 Rusty Crane #02": (0, _SIDEWAYS),

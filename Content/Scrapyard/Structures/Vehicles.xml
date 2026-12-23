@@ -55,9 +55,12 @@
     <Entry Ref="(NPC-SY) Rust and Ready #02" />
     <Entry Ref="(NPC-SY) Rust and Ready #03" />
     <Entry Ref="(NPC-SY) Rust and Ready #04" />
-    <Entry Prefab="(NPC-SY) KCLang Truck #01" />
-    <Entry Prefab="(NPC-SY) KCLang Truck #02" />
-    <Entry Prefab="(NPC-SY) KCLang Truck #03" />
+    <!-- The old mod had it facing backwards. -->
+    <Entry Prefab="(NPC-SY) KCLang Truck #01" Yaw="0" />
+    <!-- The old mod had it facing backwards. -->
+    <Entry Prefab="(NPC-SY) KCLang Truck #02" Yaw="0" />
+    <!-- The old mod had it facing backwards. -->
+    <Entry Prefab="(NPC-SY) KCLang Truck #03" Yaw="0" />
     <!-- The old mod had it facing backwards. -->
     <Entry Prefab="(NPC-SY) Rush Jeep #01" Yaw="0" />
     <!-- The old mod had it facing backwards. -->
@@ -132,9 +135,11 @@
     refer to it.
   -->
   <Pool Id="MilitaryVehicles" Profile="Loose">
-    <Entry Prefab="(NPC-SY) Beetle #01" />
+    <!-- The old mod had it facing backwards. -->
+    <Entry Prefab="(NPC-SY) Beetle #01" Yaw="0" />
     <Entry Prefab="(NPC-SY) Locust Recon Buggy #01" />
-    <Entry Prefab="(NPC-SY) Locust Recon Buggy #02" />
+    <!-- The old mod had it facing backwards. -->
+    <Entry Prefab="(NPC-SY) Locust Recon Buggy #02" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
     <Entry Prefab="(NPC-SY) M8 Collie Pickup #01" Yaw="0" />
     <Entry Prefab="(NPC-SY) M8 Collie Pickup #02" />
