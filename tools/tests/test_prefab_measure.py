@@ -145,10 +145,21 @@ class PrefabMeasureTests(unittest.TestCase):
                 found = prefab_measure.old_control(piece)
                 self.assertIs(None if chosen is None else piece.grids[0].blocks[chosen], found and found[1])
 
+    def test_a_yaw_turns_from_the_control(self):
+        """Its Remote Control lies otherwise than its grid."""
+        track = self.prefabs["(NPC-SY) Rail Ballast 2A"]
+        plain, turned, written = (prefab_measure.measure(track, **how).text("a").splitlines() for how in (
+            {}, {"yaw": 90}, {"up": (0, 0, -1), "forward": (0, 1, 0)}))
+        self.assertEqual(plain, prefab_measure.measure(track, yaw=0).text("a").splitlines())
+        self.assertEqual(plain[1], turned[1])
+        self.assertNotEqual(plain[2:], turned[2:])
+        self.assertEqual(written[2:], turned[2:])
+
     def test_up_and_forward_are_a_yaw_written_out(self):
         fence = self.prefab("Fence #01")
-        self.assertEqual(prefab_measure.measure(fence, yaw=90).text("a"),
-                         prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, 0, 0)).text("a"))
+        # Its Remote Control lies as the grid does. The second line says which of the two it was turned by.
+        self.assertEqual(prefab_measure.measure(fence, yaw=90).text("a").splitlines()[2:],
+                         prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, 0, 0)).text("a").splitlines()[2:])
         # Up stays as written where the two are not square.
         self.assertEqual(prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, 0, 0)).text("a"),
                          prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, .5, 0)).text("a"))

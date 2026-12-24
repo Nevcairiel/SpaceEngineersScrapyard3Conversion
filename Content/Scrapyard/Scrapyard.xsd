@@ -444,7 +444,7 @@
     </xs:attribute>
     <xs:attribute name="Yaw">
       <xs:annotation>
-        <xs:documentation>Turns the main grid's forward clockwise about its up axis. Input — a number from -360 to 360. Excludes Up and Forward. Unit degrees. Omission — Use Up and Forward together or the prefab's orientation. Invalid input — An invalid structure is rejected along with entries that need it. Example Yaw="15".</xs:documentation>
+        <xs:documentation>Turns the piece clockwise about its up axis, from the facing it has without Yaw. Input — a number from -360 to 360. Excludes Up and Forward. The prefab's cockpit or Remote Control gives the facing, else its main grid. Unit degrees. Omission — Keep the facing of the prefab, or give Up and Forward. Invalid input — An invalid structure is rejected along with entries that need it. Example Yaw="15".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -881,7 +881,7 @@
     </xs:attribute>
     <xs:attribute name="Yaw">
       <xs:annotation>
-        <xs:documentation>Turns the main grid's forward clockwise about its up axis. Input — a number from -360 to 360. Excludes Up and Forward. Unit degrees. Omission — Use Up and Forward together or the prefab's orientation. Invalid input — An invalid structure is rejected along with entries that need it. Example Yaw="180".</xs:documentation>
+        <xs:documentation>Turns the piece clockwise about its up axis, from the facing it has without Yaw. Input — a number from -360 to 360. Excludes Up and Forward. The prefab's cockpit or Remote Control gives the facing, else its main grid. Unit degrees. Omission — Keep the facing of the prefab, or give Up and Forward. Invalid input — An invalid structure is rejected along with entries that need it. Example Yaw="180".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1195,7 +1195,7 @@
     </xs:attribute>
     <xs:attribute name="Yaw">
       <xs:annotation>
-        <xs:documentation>Turns the main grid's forward clockwise about its up axis. Input — a number from -360 to 360. Only with Prefab. Using this on a Ref entry drops the entry. Excludes Up and Forward. Unit degrees. Omission — Use Up and Forward together or the prefab's orientation. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Yaw="90".</xs:documentation>
+        <xs:documentation>Turns the piece clockwise about its up axis, from the facing it has without Yaw. Input — a number from -360 to 360. Only with Prefab. Using this on a Ref entry drops the entry. Excludes Up and Forward. The prefab's cockpit or Remote Control gives the facing, else its main grid. Unit degrees. Omission — Keep the facing of the prefab, or give Up and Forward. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Yaw="90".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1346,7 +1346,7 @@
     </xs:attribute>
     <xs:attribute name="Yaw">
       <xs:annotation>
-        <xs:documentation>Turns the main grid's forward clockwise about its up axis. Input — a number from -360 to 360. Only with Prefab. Using this on a Ref entry drops the entry. Excludes Up and Forward. Unit degrees. Omission — Use Up and Forward together or the prefab's orientation. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Yaw="90".</xs:documentation>
+        <xs:documentation>Turns the piece clockwise about its up axis, from the facing it has without Yaw. Input — a number from -360 to 360. Only with Prefab. Using this on a Ref entry drops the entry. Excludes Up and Forward. The prefab's cockpit or Remote Control gives the facing, else its main grid. Unit degrees. Omission — Keep the facing of the prefab, or give Up and Forward. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Yaw="90".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1497,7 +1497,7 @@
     </xs:attribute>
     <xs:attribute name="Yaw">
       <xs:annotation>
-        <xs:documentation>Turns the main grid's forward clockwise about its up axis. Input — a number from -360 to 360. Only with Prefab. Using this on a Ref entry drops the entry. Excludes Up and Forward. Unit degrees. Omission — Use Up and Forward together or the prefab's orientation. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Yaw="45".</xs:documentation>
+        <xs:documentation>Turns the piece clockwise about its up axis, from the facing it has without Yaw. Input — a number from -360 to 360. Only with Prefab. Using this on a Ref entry drops the entry. Excludes Up and Forward. The prefab's cockpit or Remote Control gives the facing, else its main grid. Unit degrees. Omission — Keep the facing of the prefab, or give Up and Forward. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Yaw="45".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">

@@ -5,10 +5,10 @@
   instead.
 
   Which way a piece faces: left alone, the engine takes it from the cockpit or Remote Control in the
-  prefab, as the old mod did. Where that looks another way than the vehicle drives, the piece says
-  it itself. Yaw counts in degrees, clockwise from above, from the main grid's own forward, on the
-  grid's own up, so Yaw 0 is not the same as none: it stands the piece as its grid was built. Where
-  the grid was built on its side, Up and Forward name the two directions on the grid's axes instead.
+  prefab, as the old mod did. Where that looks another way than the vehicle drives, a Yaw turns the
+  piece from there, in degrees, clockwise from above: 180 turns it round. Where the piece would lie
+  on its side, or its Remote Controls disagree, Up and Forward name the two directions on the main
+  grid's own axes instead.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
@@ -17,23 +17,14 @@
     The old mod had it facing sideways. Its cargo containers held a few items in the old mod. Here
     they start empty.
   -->
-  <Structure Prefab="(NPC-SY) Rust and Ready #01" Profile="Loose">
-    <Up x="-1" y="0" z="0" />
-    <Forward x="0" y="0" z="1" />
-  </Structure>
+  <Structure Prefab="(NPC-SY) Rust and Ready #01" Yaw="-90" Profile="Loose" />
   <!-- The old mod had it facing sideways. -->
-  <Structure Prefab="(NPC-SY) Rust and Ready #02" Profile="Loose">
-    <Up x="-1" y="0" z="0" />
-    <Forward x="0" y="0" z="1" />
-  </Structure>
+  <Structure Prefab="(NPC-SY) Rust and Ready #02" Yaw="-90" Profile="Loose" />
   <!-- The old mod had it facing backwards. -->
-  <Structure Prefab="(NPC-SY) Rust and Ready #03" Profile="Loose">
-    <Up x="-1" y="0" z="0" />
-    <Forward x="0" y="0" z="1" />
-  </Structure>
+  <Structure Prefab="(NPC-SY) Rust and Ready #03" Yaw="180" Profile="Loose" />
   <Structure Prefab="(NPC-SY) Rust and Ready #04" Profile="Loose" />
   <!-- The old mod had it facing backwards. -->
-  <Structure Prefab="(NPC-SY) Tom Cruiser #01" Yaw="0" Profile="Loose" />
+  <Structure Prefab="(NPC-SY) Tom Cruiser #01" Yaw="180" Profile="Loose" />
   <Structure Prefab="(NPC-SY) Flatliner #01" Profile="Loose" />
   <!-- The old mod had it lying on its side, unlike the other six. -->
   <Structure Prefab="(NPC-SY) Flatliner #02" Profile="Loose">
@@ -62,22 +53,22 @@
     <Entry Ref="(NPC-SY) Rust and Ready #03" />
     <Entry Ref="(NPC-SY) Rust and Ready #04" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) KCLang Truck #01" Yaw="0" />
+    <Entry Prefab="(NPC-SY) KCLang Truck #01" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) KCLang Truck #02" Yaw="0" />
+    <Entry Prefab="(NPC-SY) KCLang Truck #02" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) KCLang Truck #03" Yaw="0" />
+    <Entry Prefab="(NPC-SY) KCLang Truck #03" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) Rush Jeep #01" Yaw="0" />
+    <Entry Prefab="(NPC-SY) Rush Jeep #01" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) Skuda #01" Weight="0.5" Yaw="0" />
+    <Entry Prefab="(NPC-SY) Skuda #01" Weight="0.5" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) Skuda #02" Weight="0.5" Yaw="0" />
+    <Entry Prefab="(NPC-SY) Skuda #02" Weight="0.5" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) Skuda #03" Weight="0.5" Yaw="0" />
+    <Entry Prefab="(NPC-SY) Skuda #03" Weight="0.5" Yaw="180" />
     <Entry Ref="(NPC-SY) Tom Cruiser #01" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) Tom Cruiser #02" Yaw="0" />
+    <Entry Prefab="(NPC-SY) Tom Cruiser #02" Yaw="180" />
     <Entry Prefab="(NPC-SY) Tom Cruiser #03" />
   </Pool>
 
@@ -89,9 +80,9 @@
   <Pool Id="ParkedVehicles" Profile="Loose">
     <Entry Ref="DeckVehicles" Weight="16.5" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) Antonio Vanderas #01" Yaw="0" />
+    <Entry Prefab="(NPC-SY) Antonio Vanderas #01" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) Antonio Vanderas #02" Yaw="0" />
+    <Entry Prefab="(NPC-SY) Antonio Vanderas #02" Yaw="180" />
   </Pool>
 
   <!--
@@ -106,7 +97,7 @@
       The old mod had it facing backwards. Its cargo containers held a few items in the old mod.
       Here they start empty.
     -->
-    <Entry Prefab="(NPC-SY) Antonio Vanderas #03" Weight="2" Yaw="0" />
+    <Entry Prefab="(NPC-SY) Antonio Vanderas #03" Weight="2" Yaw="180" />
     <Entry Ref="(NPC-SY) Flatliner #01" />
     <Entry Ref="(NPC-SY) Flatliner #02" />
     <Entry Ref="(NPC-SY) Flatliner #03" />
@@ -142,20 +133,23 @@
   -->
   <Pool Id="MilitaryVehicles" Profile="Loose">
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) Beetle #01" Yaw="0" />
+    <Entry Prefab="(NPC-SY) Beetle #01" Yaw="180" />
     <Entry Prefab="(NPC-SY) Locust Recon Buggy #01" />
     <!-- The old mod had it facing backwards. -->
     <Entry Prefab="(NPC-SY) Locust Recon Buggy #02" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) M8 Collie Pickup #01" Yaw="0" />
+    <Entry Prefab="(NPC-SY) M8 Collie Pickup #01" Yaw="180" />
     <Entry Prefab="(NPC-SY) M8 Collie Pickup #02" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) M8 Collie Pickup #03" Yaw="0" />
+    <Entry Prefab="(NPC-SY) M8 Collie Pickup #03" Yaw="180" />
     <!--
       Its two Remote Controls look opposite ways, and nothing says which one counts. This is the way
       of the first, and of the cockpit. It has more than one Remote Control. They all go.
     -->
-    <Entry Prefab="(NPC-SY) Scav #01" Yaw="0" />
+    <Entry Prefab="(NPC-SY) Scav #01">
+      <Up x="0" y="1" z="0" />
+      <Forward x="0" y="0" z="-1" />
+    </Entry>
     <Entry Ref="(NPC-SY) Flatliner #01" Weight="0.5" />
     <Entry Ref="(NPC-SY) Flatliner #02" Weight="0.5" />
     <Entry Ref="(NPC-SY) Flatliner #03" Weight="0.5" />

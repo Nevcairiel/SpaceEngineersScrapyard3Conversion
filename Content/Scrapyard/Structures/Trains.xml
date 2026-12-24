@@ -3,7 +3,7 @@
   Trains on their track. Each set of track is a pool: pieces with parts of a train on them, and the
   last one of each set is plain track. The rails run along the forward of every piece, so a line of
   track goes straight ahead. The sets don't join each other, as their rails lie at different places.
-  The head of Vehicles.xml says how Yaw, Up and Forward turn a piece.
+  The head of Vehicles.xml says how a Yaw turns a piece.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
@@ -24,22 +24,10 @@
     stand 3.82 m deep, so that a line of them has no steps on level ground.
   -->
   <Pool Id="RailBallast2" Profile="Building">
-    <Entry Prefab="(NPC-SY) Rail Ballast 2A" GroundOffset="-3.82" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
-    <Entry Prefab="(NPC-SY) Rail Ballast 2B" GroundOffset="-3.82" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
-    <Entry Prefab="(NPC-SY) Rail Ballast 2C" GroundOffset="-3.82" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
-    <Entry Prefab="(NPC-SY) Rail Ballast 2D" GroundOffset="-3.82" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Ballast 2A" Yaw="90" GroundOffset="-3.82" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 2B" Yaw="90" GroundOffset="-3.82" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 2C" Yaw="90" GroundOffset="-3.82" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 2D" Yaw="90" GroundOffset="-3.82" MaxHeightVariation="4" />
   </Pool>
 
   <!--
@@ -49,22 +37,10 @@
     Ballast 3A at 3.43 m, Rail Ballast 3C at 3.43 m and Rail Ballast 3D at 3.43 m.
   -->
   <Pool Id="RailBallast3" Profile="Building">
-    <Entry Prefab="(NPC-SY) Rail Ballast 3A" GroundOffset="-3.73" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
-    <Entry Prefab="(NPC-SY) Rail Ballast 3B" GroundOffset="-3.73" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
-    <Entry Prefab="(NPC-SY) Rail Ballast 3C" GroundOffset="-3.73" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
-    <Entry Prefab="(NPC-SY) Rail Ballast 3D" GroundOffset="-3.73" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Ballast 3A" Yaw="90" GroundOffset="-3.73" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 3B" Yaw="90" GroundOffset="-3.73" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 3C" Yaw="90" GroundOffset="-3.73" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Ballast 3D" Yaw="90" GroundOffset="-3.73" MaxHeightVariation="4" />
   </Pool>
 
   <!--
@@ -83,9 +59,9 @@
     profile. They all stand 8.94 m deep, so that a line of them has no steps on level ground.
   -->
   <Pool Id="RailBridge1" Profile="Building">
-    <Entry Prefab="(NPC-SY) Rail Bridge 1A" Yaw="-90" GroundOffset="-8.94" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Bridge 1B" Yaw="-90" GroundOffset="-8.94" MaxHeightVariation="4" />
-    <Entry Prefab="(NPC-SY) Rail Bridge 1C" Yaw="-90" GroundOffset="-8.94" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 1A" Yaw="90" GroundOffset="-8.94" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 1B" Yaw="90" GroundOffset="-8.94" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Bridge 1C" Yaw="90" GroundOffset="-8.94" MaxHeightVariation="4" />
   </Pool>
 
   <!--
@@ -115,22 +91,10 @@
     profile.
   -->
   <Pool Id="RailBenches" Profile="Building">
-    <Entry Prefab="(NPC-SY) Rail Station Benches 01" GroundOffset="-3.08" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
-    <Entry Prefab="(NPC-SY) Rail Station Benches 02" GroundOffset="-3.12" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
-    <Entry Prefab="(NPC-SY) Rail Station Benches 03" GroundOffset="-3.12" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
-    <Entry Prefab="(NPC-SY) Rail Station Benches 04" GroundOffset="-3.12" MaxHeightVariation="4">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="0" y="1" z="0" />
-    </Entry>
+    <Entry Prefab="(NPC-SY) Rail Station Benches 01" Yaw="90" GroundOffset="-3.08" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Station Benches 02" Yaw="90" GroundOffset="-3.12" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Station Benches 03" Yaw="90" GroundOffset="-3.12" MaxHeightVariation="4" />
+    <Entry Prefab="(NPC-SY) Rail Station Benches 04" Yaw="90" GroundOffset="-3.12" MaxHeightVariation="4" />
   </Pool>
 
   <!--

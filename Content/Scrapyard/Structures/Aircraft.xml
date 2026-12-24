@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Crashed aircraft. The old mod dropped them from some metres up. The engine sets them down whole.
-  The head of Vehicles.xml says how Yaw turns a piece.
+  The head of Vehicles.xml says how a Yaw turns a piece.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
@@ -14,7 +14,7 @@
       The old mod had it facing sideways. Its cargo containers held a few items in the old mod. Here
       they start empty.
     -->
-    <Entry Prefab="(NPC-SY) FlyBy Knight #01" Yaw="0" />
+    <Entry Prefab="(NPC-SY) FlyBy Knight #01" Yaw="-90" />
     <Entry Prefab="(NPC-SY) FlyBy Knight #02" />
     <Entry Prefab="(NPC-SY) WRK-2 Rusty Berry #01" />
     <Entry Prefab="(NPC-SY) WRK-2 Rusty Berry #02" />
@@ -25,7 +25,7 @@
     <Entry Prefab="(NPC-SY) WRK-47 Rusty NooK #02" />
     <Entry Prefab="(NPC-SY) WRK-64 Rusty Crane #01" />
     <!-- The old mod had it facing sideways. -->
-    <Entry Prefab="(NPC-SY) WRK-64 Rusty Crane #02" Yaw="0" />
+    <Entry Prefab="(NPC-SY) WRK-64 Rusty Crane #02" Yaw="90" />
     <Entry Prefab="(NPC-SY) Rusty Beeriev Plane 01" />
     <Entry Prefab="(NPC-SY) Rusty Beeriev Plane 02" />
     <Entry Prefab="(NPC-SY) Rusty Beeriev Plane 03" />

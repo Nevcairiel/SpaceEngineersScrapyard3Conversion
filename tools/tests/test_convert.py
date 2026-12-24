@@ -268,10 +268,13 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual(set(corrections.FACING), turned)
         for name in "Fence #01", "Fence #02", "Fence #03":
             self.assertEqual("90", self.pieces[NPC + name].get("Yaw"))
+        # The first lies on its side, and the controls of the second disagree, which a Yaw doesn't settle.
+        written = {"Flatliner #02", "Scav #01"}
+        self.assertEqual(written, {name for name in turned if self.pieces[NPC + name].get("Yaw") is None})
+        self.assertLessEqual({self.pieces[NPC + name].get("Yaw") for name in turned - written}, {"90", "-90", "180"})
         # Written out, it stands as the engine would stand it anyway.
         want = prefab_measure.measure(self.prefabs[NPC + "Scav #01"]).text("a").splitlines()[2:]
-        got = prefab_measure.measure(self.prefabs[NPC + "Scav #01"], yaw=float(self.pieces[NPC + "Scav #01"].get("Yaw")))
-        self.assertEqual(want, got.text("a").splitlines()[2:])
+        self.assertEqual(want, self.measured(NPC + "Scav #01").text("a").splitlines()[2:])
 
     def test_vehicles_face_the_way_they_drive(self):
         """Forward is where the seats look, on their own up."""
@@ -348,10 +351,6 @@ class ConvertTests(unittest.TestCase):
                     shared.append(max(shifts.values(), default=0) / min(len(want), len(got)))
                 self.assertGreater(shared[0], .2, other)
                 self.assertGreater(shared[0], 2 * max(shared[1:]), other)
-
-    def test_a_yaw_that_would_lay_a_piece_down_is_refused(self):
-        with self.assertRaisesRegex(ValueError, "Yaw"):
-            convert.facing(self.prefabs[NPC + "Rail Ballast 1A"], 90)
 
     def test_notes_on_single_pieces(self):
         notes = collections.defaultdict(str)

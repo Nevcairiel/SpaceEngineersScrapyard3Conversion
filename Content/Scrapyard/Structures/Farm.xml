@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   What stands on a farm: silos, water towers and wind towers as anchors, and the things around them.
-  The head of Vehicles.xml says how Yaw, Up and Forward turn a piece.
+  The head of Vehicles.xml says how a Yaw turns a piece.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
@@ -34,19 +34,13 @@
     <Entry Prefab="(NPC-SY) Farm Crush" Weight="3" Profile="Building" />
     <Entry Prefab="(NPC-SY) Feed Trough" Weight="4" GroundOffset="-2.66" Profile="Building" />
     <!-- The old mod had it facing sideways. -->
-    <Entry Prefab="(NPC-SY) Tractor and Cultivator" Profile="Loose">
-      <Up x="0" y="0" z="-1" />
-      <Forward x="-1" y="0" z="0" />
-    </Entry>
+    <Entry Prefab="(NPC-SY) Tractor and Cultivator" Yaw="90" Profile="Loose" />
     <Entry Prefab="(NPC-SY) Wheelbarrow" Profile="Loose" />
     <Entry Prefab="(NPC-SY) Combine Harvester 01" Profile="Loose" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) Combine Harvester 02" Yaw="0" Profile="Loose" />
+    <Entry Prefab="(NPC-SY) Combine Harvester 02" Yaw="180" Profile="Loose" />
     <!-- The old mod had it facing backwards. -->
-    <Entry Prefab="(NPC-SY) Combine Harvester 03" Profile="Loose">
-      <Up x="0" y="0" z="1" />
-      <Forward x="-1" y="0" z="0" />
-    </Entry>
+    <Entry Prefab="(NPC-SY) Combine Harvester 03" Yaw="180" Profile="Loose" />
   </Pool>
 
   <!--

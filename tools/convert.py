@@ -122,7 +122,7 @@ def structure_files(old):
             ]),
         "Farm.xml": (
             "What stands on a farm: silos, water towers and wind towers as anchors, and the things around them. The head of Vehicles.xml "
-            "says how Yaw, Up and Forward turn a piece.",
+            "says how a Yaw turns a piece.",
             [], [
                 pool("Silos", "Silo", None),
                 pool("WaterTowers", "WaterTower", None),
@@ -142,7 +142,7 @@ def structure_files(old):
         "Trains.xml": (
             "Trains on their track. Each set of track is a pool: pieces with parts of a train on them, and the last one of each set "
             "is plain track. The rails run along the forward of every piece, so a line of track goes straight ahead. The sets don't join "
-            "each other, as their rails lie at different places. The head of Vehicles.xml says how Yaw, Up and Forward turn a piece.",
+            "each other, as their rails lie at different places. The head of Vehicles.xml says how a Yaw turns a piece.",
             [], [
                 rail("RailBallast1", "Ballast 1"), rail("RailBallast2", "Ballast 2"), rail("RailBallast3", "Ballast 3"), rail("RailBallast4", "Ballast 4"),
                 rail("RailBridge1", "Bridge 1"), rail("RailBridge2", "Bridge 2"), rail("RailBridge3", "Bridge 3"),
@@ -174,9 +174,9 @@ def structure_files(old):
             "Wrecked vehicles. None is static: they are set down whole and settle on the ground. The old mod had long lists of vehicles that "
             "repeated each other. Here a larger pool holds a smaller one instead.\n\n"
             "Which way a piece faces: left alone, the engine takes it from the cockpit or Remote Control in the prefab, as the old mod did. "
-            "Where that looks another way than the vehicle drives, the piece says it itself. Yaw counts in degrees, clockwise from above, from the main grid's own forward, on "
-            "the grid's own up, so Yaw 0 is not the same as none: it stands the piece as its grid was built. Where the grid was built on its "
-            "side, Up and Forward name the two directions on the grid's axes instead.",
+            "Where that looks another way than the vehicle drives, a Yaw turns the piece from there, in degrees, clockwise from above: 180 turns "
+            "it round. Where the piece would lie on its side, or its Remote Controls disagree, Up and Forward name the two directions on the "
+            "main grid's own axes instead.",
             old.station + flatliners, [
                 Pool("DeckVehicles", "Those that fit any place on the deck of a highway: 5 by 10 m, and 5 m high. The Skudas are rarer.", deck),
                 Pool("ParkedVehicles", "Those the old mod put inside hangars, on highways and at service stations.",
@@ -191,23 +191,17 @@ def structure_files(old):
             ]),
         "Aircraft.xml": (
             "Crashed aircraft. The old mod dropped them from some metres up. The engine sets them down whole. "
-            "The head of Vehicles.xml says how Yaw turns a piece.",
+            "The head of Vehicles.xml says how a Yaw turns a piece.",
             [], [pool("Aircraft", "VehiclePlaneCore", None)]),
     }
 
 
 # --- One piece ------------------------------------------------------------------------------
 
-def facing(prefab, value):
+def facing(value):
     """The attributes and child elements that turn a piece as corrections.FACING says."""
     if isinstance(value, tuple):
         return {}, [_vector("Up", value[0]), _vector("Forward", value[1])]
-    # A Yaw stands the piece on its main grid's own up. Where the marker block has another, it would lie on its side.
-    found = prefab_measure.new_control(prefab)
-    if found:
-        up = prefab_measure.rotation_of(prefab, found)[1]
-        if prefab_measure.dot(up, prefab.grids[prefab_measure.main_grid(prefab)].rotation[1]) < .999:
-            raise ValueError("%s: its up is not that of its main grid, so it takes Up and Forward in place of a Yaw" % prefab.path)
     return {"Yaw": _number(value)}, []
 
 
@@ -246,7 +240,7 @@ def piece(old, name, one_depth):
     attributes, children, notes = {"Prefab": name}, [], []
     if short in corrections.FACING:
         value, reason = corrections.FACING[short]
-        more, children = facing(prefab, value)
+        more, children = facing(value)
         attributes.update(more)
         notes.append(reason)
     if prefab.has_static:

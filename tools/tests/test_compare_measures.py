@@ -19,7 +19,7 @@ class CompareMeasuresTests(unittest.TestCase):
 
     def test_agrees(self):
         self.assertEqual([], compare_measures.differences(self.old, self.text))
-        self.assertIn("oriented by: Override on grid 0", compare_measures.script_text(self.old, FENCE))
+        self.assertIn("oriented by: Block on grid 0, RemoteControl/", compare_measures.script_text(self.old, FENCE))
 
     def test_a_figure_may_be_2_mm_off(self):
         self.assertIn("17.500", self.text)

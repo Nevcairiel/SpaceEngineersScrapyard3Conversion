@@ -310,13 +310,11 @@ class Measure:
 def measure(prefab, yaw=None, up=None, forward=None, pivot=None):
     """How the engine will stand the piece.
 
-    yaw, or up and forward, are what the structure sets, on the main grid's own axes. pivot is the
-    structure's Pivot, from the middle of the bottom.
+    yaw, or up and forward, are what the structure sets. A yaw turns the piece from the way it stands
+    without one, up and forward are on the main grid's own axes. pivot is the structure's Pivot, from
+    the middle of the bottom.
     """
     main = main_grid(prefab)
-    if yaw is not None:
-        angle = math.radians(yaw)
-        up, forward = (0, 1, 0), (math.sin(angle), 0, -math.cos(angle))
     if up is not None:
         # Up stays as it is written, and forward gives way where the two are not square.
         square = cross(up, cross(forward, up))
@@ -329,6 +327,9 @@ def measure(prefab, yaw=None, up=None, forward=None, pivot=None):
             source = "Block on grid %d, %s/%s%s" % (g, block.type, block.subtype, " '%s'" % block.name if block.name else "")
         else:
             rotation, source = prefab.grids[main].rotation, "MainGrid on grid %d" % main
+        if yaw is not None:
+            angle = math.radians(yaw)
+            rotation = then(facing((math.sin(angle), 0, -math.cos(angle)), (0, 1, 0)), rotation)
 
     # First in the piece's own axes, still from the file's origin: the pivot comes out of the box.
     to_piece = inverse(rotation)
