@@ -110,6 +110,11 @@ without extra packages, as SY's `tools/Check-PrefabBoxes.py` does.
 - **Weights** are the old `Frequency`, scaled so that the most common value in a pool
   is 1. A name that a list repeats counts each time. Groups with several prefabs (the
   trains) share theirs evenly.
+  - A pool in a pool shares its scale with the one that holds it and has no `Weight`. The
+    engine then lets it weigh what is in it, so each piece comes as often as if it stood
+    in the outer pool.
+  - `Trains` holds pools only. Each has a `Weight`, as they are equally common whatever is
+    in them, apart from the benches.
 - **Height.** The script works out how deep the old mod set a static piece on
   level ground. Notes, *Where SpawnPrefab puts the prefab*, has the maths: the centre
   of the prefab's sphere goes to the spawn point plus `Position`, then the prefab turns about
