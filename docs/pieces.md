@@ -87,6 +87,7 @@ otherwise, they need an edit of the prefab. The figures are the largest of the t
 | FlyBy Knight #01, Skuda #02, Locust Recon Buggy #02, WRK-2 Rusty Berry #02, WRK-6 Rusty Bird #02, WRK-64 Rusty Crane #02 | Fall in two, as only marker blocks held them together | A block in place of the marker |
 | Antonio Vanderas #03 | Two sets of panels fall off, for the same reason | The same |
 | Shed Long #03 | Its cargo container falls to the floor, for the same reason | The same |
+| Shed Small #03 | Its workbench falls 0.5 m to the floor, for the same reason. In 2 of 14 runs it tipped over and fell out, 4.95 m at most | The same |
 | Tower Crane #01 | Its jib falls down and loses 3 blocks, for the same reason | The same |
 | KCLang Truck #02 | A wheel rolls away, 18.5 m at most, for the same reason | The same |
 | Construction Scout 01, Cool Bus #02, Flatliner #06 and #07, Locust Recon Buggy #01, Scav #01, Skuda #03, Tom Cruiser #02 and #03, Tractor and Cultivator, Till All Are One #02 | Lean by 15° to 28°, as wheels are missing | Fine for a wreck. Otherwise the missing wheels |
