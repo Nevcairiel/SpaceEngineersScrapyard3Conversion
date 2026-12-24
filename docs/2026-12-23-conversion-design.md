@@ -6,8 +6,8 @@ A plan with tasks follows for each of its three parts.
 
 *SY* is the engine's repository, *SY-Content* this one. *Design* is
 `docs/Scrapyard-Reimplementation-Design.md` in SY, *notes* is
-`docs/Scrapyard-Implementation-Notes.md` there. The old mod is in
-`Reference Addons/SYCoreOld` of the local SY folder, MES beside it. Both are read only.
+`docs/Scrapyard-Implementation-Notes.md` there. The old mod,
+`SYCoreOld`, and MES are kept outside both repositories. Both are read only.
 
 ## What it is for
 

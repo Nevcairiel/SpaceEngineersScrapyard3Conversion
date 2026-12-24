@@ -7,7 +7,7 @@ import old_mod
 import prefab_measure
 from tests import folders
 
-OLD = old_mod.old_folder(folders.SY)
+OLD = folders.OLD
 MEASURES = os.path.join(folders.SY, "mods", "ScrapyardTests", "Expected", "PrefabMeasures.txt")
 NUMBER = re.compile(r"-?\d+\.\d+")
 

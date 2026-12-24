@@ -11,7 +11,7 @@ HANGAR, SHED, FENCE = "(NPC-SY) Hangar #03", "(NPC-SY) Shed Long #05", "(NPC-SY)
 class CompareMeasuresTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.old = convert.Old(folders.SY, folders.GAME_DATA)
+        cls.old = convert.Old(folders.OLD, folders.GAME_DATA)
         for name in list(cls.old.prefabs):
             if name not in (HANGAR, SHED, FENCE):
                 del cls.old.prefabs[name]
@@ -60,7 +60,7 @@ class CompareMeasuresTests(unittest.TestCase):
 
 class OtherBlockTests(unittest.TestCase):
     def test_the_11_that_another_block_turns(self):
-        old = convert.Old(folders.SY, folders.GAME_DATA)
+        old = convert.Old(folders.OLD, folders.GAME_DATA)
         self.assertEqual(["(NPC-SY) " + short for short in
                           ["Excavator #03", "Rail Ballast 3B", "Rail Bridge 3B"] + ["Tower Crane #0%d" % n for n in range(2, 9)] + ["Warehouse #01"]],
                          compare_measures.other_block(old))

@@ -24,21 +24,20 @@ HELPER_FOLDERS = ("Core Prefab", "Dummy")
 
 
 def folders(arguments=None):
-    """SY's folder and the game's Content\\Data folder, from the command line or the environment."""
+    """SY's folder, the game's Content\\Data folder and the old mod's Data folder, from the command line or
+    the environment."""
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument("--sy", default=os.environ.get("SCRAPYARD_REPO"))
     parser.add_argument("--game-data", default=os.environ.get("SCRAPYARD_GAME_DATA"))
+    parser.add_argument("--old-mod", default=os.environ.get("SCRAPYARD_OLD_MOD"))
     known, _ = parser.parse_known_args(arguments)
-    if not known.sy or not os.path.isdir(old_folder(known.sy)):
+    if not known.sy or not os.path.isdir(os.path.join(known.sy, "mods", "ScrapyardExample")):
         raise SystemExit("give the folder of the Scrapyard engine's repository with --sy or in SCRAPYARD_REPO")
     if not known.game_data or not os.path.isdir(os.path.join(known.game_data, "CubeBlocks")):
         raise SystemExit("give the game's Content\\Data folder with --game-data or in SCRAPYARD_GAME_DATA")
-    return known.sy, known.game_data
-
-
-def old_folder(sy):
-    """The old mod's Data folder."""
-    return os.path.join(sy, "Reference Addons", "SYCoreOld", "Data")
+    if not known.old_mod or not os.path.isdir(os.path.join(known.old_mod, "Data", "SpawnGroups")):
+        raise SystemExit("give the folder of the old Scrapyard mod with --old-mod or in SCRAPYARD_OLD_MOD")
+    return known.sy, known.game_data, os.path.join(known.old_mod, "Data")
 
 
 def read_groups(old):

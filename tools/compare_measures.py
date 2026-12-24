@@ -1,6 +1,6 @@
 """Holds what the script works out from the prefab files against what the engine measured in the game.
 
-    python tools/compare_measures.py <Measures.txt> [<Pieces.txt>] --sy ... --game-data ...
+    python tools/compare_measures.py <Measures.txt> [<Pieces.txt>] --sy ... --game-data ... --old-mod ...
 
 Both files come from SY's tools/Check-Content.ps1. Ends with 1 if anything differs. Pieces that come apart
 in another number of parts than the script counts are told as well, except for those in KNOWN_PARTS.
@@ -98,7 +98,8 @@ def main():
     files = [argument for argument in sys.argv[1:] if argument.lower().endswith(".txt")]
     if not files:
         raise SystemExit(__doc__)
-    old = convert.Old(*old_mod.folders())
+    _, game_data, folder = old_mod.folders()
+    old = convert.Old(folder, game_data)
     found = differences(old, _read(files[0])) + (parts(old, _read(files[1])) if len(files) > 1 else [])
     print("\n".join(found + ["%d pieces, %d differences" % (len(old.prefabs), len(found))]))
     print("turned by another block than in the old mod: " + ", ".join(name[len(convert.NPC):] for name in other_block(old)))

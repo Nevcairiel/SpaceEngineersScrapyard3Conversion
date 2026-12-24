@@ -3,7 +3,7 @@ import unittest
 import old_mod
 from tests import folders
 
-OLD = old_mod.old_folder(folders.SY)
+OLD = folders.OLD
 
 
 class OldModTests(unittest.TestCase):

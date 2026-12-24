@@ -25,15 +25,16 @@ load the two together.
 From now on **the XML is the source** and is edited by hand. The script stays for
 reference. Running it again overwrites what was changed by hand.
 
-    python tools/convert.py --sy <the engine's folder> --game-data <the game's Content\Data folder>
+    python tools/convert.py --sy <the engine's folder> --game-data <the game's Content\Data folder> --old-mod <the old mod's folder>
 
-It needs Python 3.11 or later, no packages, and the old mod in the
-engine folder's `Reference Addons`. What was decided by hand for a piece is in
-`tools/corrections.py`. The tests take the two folders from the environment, here for
+It needs Python 3.11 or later, no packages, and the old mod, which
+is in neither repository. What was decided by hand for a piece is in
+`tools/corrections.py`. The tests take the folders from the environment, here for
 PowerShell:
 
     $env:SCRAPYARD_REPO = "<the engine's folder>"
     $env:SCRAPYARD_GAME_DATA = "<the game's Content\Data folder>"
+    $env:SCRAPYARD_OLD_MOD = "<the old mod's folder>"
     python -m unittest discover -s tools/tests -t tools
 
 ## Checking the mod

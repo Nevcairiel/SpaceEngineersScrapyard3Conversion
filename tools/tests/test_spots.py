@@ -6,7 +6,7 @@ import prefab_measure
 import spots
 from tests import folders
 
-OLD = old_mod.old_folder(folders.SY)
+OLD = folders.OLD
 NPC = "(NPC-SY) "
 
 

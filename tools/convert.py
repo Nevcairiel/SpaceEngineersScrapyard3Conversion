@@ -1,8 +1,8 @@
 """Writes the pieces of the old Scrapyard mod as content for the Scrapyard engine, into Content/.
 
-    python tools/convert.py --sy <SY's folder> --game-data <the game's Content\\Data folder>
+    python tools/convert.py --sy <SY's folder> --game-data <the game's Content\\Data folder> --old-mod <the old mod's folder>
 
-The two folders can also stand in SCRAPYARD_REPO and SCRAPYARD_GAME_DATA. The same files come out each
+The folders can also stand in SCRAPYARD_REPO, SCRAPYARD_GAME_DATA and SCRAPYARD_OLD_MOD. The same files come out each
 time. What is decided by hand for a piece stands in corrections.py.
 
 This was for the one-time conversion and is kept for reference. The XML is the source from now on and is
@@ -44,8 +44,8 @@ class Pool:
 
 class Old:
     """The old mod, with all that is worked out from it."""
-    def __init__(self, sy, game_data):
-        self.folder = old_mod.old_folder(sy)
+    def __init__(self, folder, game_data):
+        self.folder = folder
         self.files = old_mod.prefab_files(self.folder)
         self.groups = old_mod.read_groups(self.folder)
         self.spawners = old_mod.read_spawners(self.folder)
@@ -524,9 +524,9 @@ def _bytes(*path):
         return file.read()
 
 
-def build(sy, game_data):
+def build(sy, game_data, old_folder):
     """Path in Content/ -> what goes there."""
-    old = Old(sy, game_data)
+    old = Old(old_folder, game_data)
     files = structure_files(old)
     old.structures = {name for _, structures, _ in files.values() for name in structures}
     old.pools = {pool.name: pool for _, _, pools in files.values() for pool in pools}

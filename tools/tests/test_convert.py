@@ -14,7 +14,7 @@ import prefab_measure
 import spots
 from tests import folders
 
-OLD = old_mod.old_folder(folders.SY)
+OLD = folders.OLD
 CONTENT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "Content")
 NPC = "(NPC-SY) "
 TRACK = tuple("RailBallast%d" % n for n in (1, 2, 3, 4)) + tuple("RailBridge%d" % n for n in (1, 2, 3))
@@ -43,7 +43,7 @@ class ConvertTests(unittest.TestCase):
         cls.prefabs = {name: prefab_measure.load(path, cls.blocks) for name, path in cls.files.items()}
         cls.groups = old_mod.read_groups(OLD)
         cls.spawners = old_mod.read_spawners(OLD)
-        cls.written = convert.build(folders.SY, folders.GAME_DATA)
+        cls.written = convert.build(folders.SY, folders.GAME_DATA, folders.OLD)
 
     def offset(self, short):
         return self.pieces[NPC + short].get("GroundOffset")
