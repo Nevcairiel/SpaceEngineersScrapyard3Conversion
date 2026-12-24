@@ -128,6 +128,9 @@ without extra packages, as SY's `tools/Check-PrefabBoxes.py` does.
   then stands across its line or its yard, it gets a `Yaw`.
   - Hendrik's first tour showed vehicles facing sideways or backwards, as their Remote Control did in the
     old mod. Forward is now the nose of every vehicle and aircraft that shows where it is.
+  - Since 24 December 2026 a `Yaw` turns a piece from the facing the engine finds, no longer from the
+    main grid's forward. 42 pieces have a plain 90, −90 or 180. Only Flatliner #02 and Scav #01 need
+    `Up` and `Forward`: the one lies on its side, and the two Remote Controls of the other disagree.
 - **The script works out frames, boxes and pivots itself.** The content check prints the
   engine's own measure of every prefab, and the two must agree before a pin or a line is
   built on them.
