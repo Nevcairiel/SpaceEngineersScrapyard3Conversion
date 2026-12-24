@@ -73,12 +73,12 @@
   </Pool>
 
   <!--
-    Those the old mod put inside hangars, on highways and at service stations. The weights in
-    DeckVehicles add up to 16.5, and a weight of 1 there is as much as 1 here. That makes 16.5, to
-    be worked out again when that pool changes.
+    Those the old mod put inside hangars, on highways and at service stations. A pool in a pool has
+    no Weight here. It then weighs what its entries weigh together, so each piece comes as often as
+    if it stood in this list.
   -->
   <Pool Id="ParkedVehicles" Profile="Loose">
-    <Entry Ref="DeckVehicles" Weight="16.5" />
+    <Entry Ref="DeckVehicles" />
     <!-- The old mod had it facing backwards. -->
     <Entry Prefab="(NPC-SY) Antonio Vanderas #01" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
@@ -86,45 +86,41 @@
   </Pool>
 
   <!--
-    What stands beside a road or a building: those above, and some more. A pool in a pool must weigh
-    what its entries weigh together, or they come less often than those that stand here. The weights
-    in ParkedVehicles add up to 18.5, and a weight of 1 there is as much as 2 here. That makes 37,
-    to be worked out again when that pool changes.
+    What stands beside a road or a building: those above, and some more. The Flatliners are rarer.
   -->
   <Pool Id="RoadVehicles" Profile="Loose">
-    <Entry Ref="ParkedVehicles" Weight="37" />
+    <Entry Ref="ParkedVehicles" />
     <!--
       The old mod had it facing backwards. Its cargo containers held a few items in the old mod.
       Here they start empty.
     -->
-    <Entry Prefab="(NPC-SY) Antonio Vanderas #03" Weight="2" Yaw="180" />
-    <Entry Ref="(NPC-SY) Flatliner #01" />
-    <Entry Ref="(NPC-SY) Flatliner #02" />
-    <Entry Ref="(NPC-SY) Flatliner #03" />
-    <Entry Ref="(NPC-SY) Flatliner #04" />
-    <Entry Ref="(NPC-SY) Flatliner #05" />
-    <Entry Ref="(NPC-SY) Flatliner #06" />
-    <Entry Ref="(NPC-SY) Flatliner #07" />
+    <Entry Prefab="(NPC-SY) Antonio Vanderas #03" Yaw="180" />
+    <Entry Ref="(NPC-SY) Flatliner #01" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #02" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #03" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #04" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #05" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #06" Weight="0.5" />
+    <Entry Ref="(NPC-SY) Flatliner #07" Weight="0.5" />
   </Pool>
 
   <!--
-    All civilian vehicles, in the same way: those above, and bikes, buses and other odd ones. The
-    weights in RoadVehicles add up to 46, and a weight of 1 there is as much as 1 here. That makes
-    46, to be worked out again when that pool changes.
+    All civilian vehicles, in the same way: those above, and bikes, buses and other odd ones, which
+    are rarer.
   -->
   <Pool Id="CivilianVehicles" Profile="Loose">
-    <Entry Ref="RoadVehicles" Weight="46" />
-    <Entry Prefab="(NPC-SY) Construction Scout 01" />
-    <Entry Prefab="(NPC-SY) Construction Scout 02" />
-    <Entry Prefab="(NPC-SY) Quad Bike 01" />
-    <Entry Prefab="(NPC-SY) Quad Bike 02" />
-    <Entry Prefab="(NPC-SY) Scrap Bike" />
-    <Entry Prefab="(NPC-SY) Till All Are One #01" />
-    <Entry Prefab="(NPC-SY) Till All Are One #02" />
-    <Entry Prefab="(NPC-SY) Till All Are One #03" />
-    <Entry Prefab="(NPC-SY) Cool Bus #01" />
-    <Entry Prefab="(NPC-SY) Cool Bus #02" />
-    <Entry Prefab="(NPC-SY) Cool Bus #03" />
+    <Entry Ref="RoadVehicles" />
+    <Entry Prefab="(NPC-SY) Construction Scout 01" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Construction Scout 02" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Quad Bike 01" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Quad Bike 02" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Scrap Bike" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Till All Are One #01" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Till All Are One #02" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Till All Are One #03" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Cool Bus #01" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Cool Bus #02" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Cool Bus #03" Weight="0.5" />
   </Pool>
 
   <!--

@@ -100,16 +100,16 @@
   <!--
     Any of them, as the anchor of a place. An entry can name another pool: the set is picked first,
     then a piece of it. The old list names the benches four times and each set once, so they come in
-    4 of 11 cases.
+    4 of 11 cases. Each has a Weight, or it would weigh what its pieces weigh together.
   -->
   <Pool Id="Trains">
-    <Entry Ref="RailBallast1" />
-    <Entry Ref="RailBallast2" />
-    <Entry Ref="RailBallast3" />
-    <Entry Ref="RailBallast4" />
-    <Entry Ref="RailBridge1" />
-    <Entry Ref="RailBridge2" />
-    <Entry Ref="RailBridge3" />
+    <Entry Ref="RailBallast1" Weight="1" />
+    <Entry Ref="RailBallast2" Weight="1" />
+    <Entry Ref="RailBallast3" Weight="1" />
+    <Entry Ref="RailBallast4" Weight="1" />
+    <Entry Ref="RailBridge1" Weight="1" />
+    <Entry Ref="RailBridge2" Weight="1" />
+    <Entry Ref="RailBridge3" Weight="1" />
     <Entry Ref="RailBenches" Weight="4" />
   </Pool>
 </ScrapyardContent>

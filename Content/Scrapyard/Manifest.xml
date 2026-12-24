@@ -6,9 +6,9 @@
   only one of the two.
 
   The weights in the pools are the odds the old lists of spawn groups meant: the frequency of a
-  group, times how often a list names it, on a scale where the most common value in a pool is 1. The
-  old spawner only asked whether a list names a group at all, so some pieces came more often than
-  meant, and some less.
+  group, times how often a list names it, on a scale where the most common value in a pool is 1. A
+  pool in a pool shares its scale with the one that holds it. The old spawner only asked whether a
+  list names a group at all, so some pieces came more often than meant, and some less.
 -->
 <ScrapyardManifest SchemaVersion="1" Id="Scrapyard" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:noNamespaceSchemaLocation="Scrapyard.xsd">

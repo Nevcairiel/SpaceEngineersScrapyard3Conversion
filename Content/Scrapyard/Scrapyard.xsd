@@ -1261,7 +1261,7 @@
     </xs:attribute>
     <xs:attribute name="Weight">
       <xs:annotation>
-        <xs:documentation>Relative selection weight in this pool. Input — a number of 0 or more. Zero disables selection and produces a warning. Omission — 1. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Weight="2".</xs:documentation>
+        <xs:documentation>Relative selection weight in this pool. Input — a number of 0 or more. Zero disables selection and produces a warning. Omission — 1 for a structure. For a pool, the sum of its entries' weights and its NothingWeight. The NothingWeight is left out where a piece must be given. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Weight="2".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1412,7 +1412,7 @@
     </xs:attribute>
     <xs:attribute name="Weight">
       <xs:annotation>
-        <xs:documentation>Relative selection weight in this pool. Input — a number of 0 or more. Zero disables selection and produces a warning. Omission — 1. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Weight="3".</xs:documentation>
+        <xs:documentation>Relative selection weight in this pool. Input — a number of 0 or more. Zero disables selection and produces a warning. Omission — 1 for a structure. For a pool, the sum of its entries' weights and its NothingWeight. The NothingWeight is left out where a piece must be given. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Weight="3".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1563,7 +1563,7 @@
     </xs:attribute>
     <xs:attribute name="Weight">
       <xs:annotation>
-        <xs:documentation>Relative selection weight in this pool. Input — a number of 0 or more. Zero disables selection and produces a warning. Omission — 1. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Weight="2".</xs:documentation>
+        <xs:documentation>Relative selection weight in this pool. Input — a number of 0 or more. Zero disables selection and produces a warning. Omission — 1 for a structure. For a pool, the sum of its entries' weights and its NothingWeight. The NothingWeight is left out where a piece must be given. Invalid input — A bad entry is skipped. Invalid inline structure settings can also cost the structure. Example Weight="2".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">

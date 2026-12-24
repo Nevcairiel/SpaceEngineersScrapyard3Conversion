@@ -54,11 +54,18 @@ class ConvertTests(unittest.TestCase):
         vectors = {tag.lower(): tuple(float(piece.find(tag).get(axis)) for axis in "xyz") for tag in ("Up", "Forward") if piece.find(tag) is not None}
         return prefab_measure.measure(self.prefabs[name], yaw=float(piece.get("Yaw")) if piece.get("Yaw") else None, **vectors)
 
+    def weight(self, entry):
+        """What an entry weighs in a draw. Without a Weight a pool weighs what is in it, and a structure 1."""
+        name = entry.get("Ref")
+        if entry.get("Weight") or name not in self.pools:
+            return float(entry.get("Weight") or 1)
+        return sum(map(self.weight, self.pools[name].findall("Entry"))) + float(self.pools[name].get("NothingWeight") or 0)
+
     def shares(self, pool, part=1.0, shares=None):
         """prefab -> how often the pool gives it, through the pools in it. None is nothing."""
         shares = collections.Counter() if shares is None else shares
         # Not iter(): the slots of an entry have entries too.
-        entries = [(entry, float(entry.get("Weight") or 1)) for entry in self.pools[pool].findall("Entry")]
+        entries = [(entry, self.weight(entry)) for entry in self.pools[pool].findall("Entry")]
         nothing = float(self.pools[pool].get("NothingWeight") or 0)
         total = sum(weight for _, weight in entries) + nothing
         if nothing:
@@ -161,13 +168,25 @@ class ConvertTests(unittest.TestCase):
                 self.assertShares(self.meant(spawner), self.shares(pool))
         self.assertAlmostEqual(4 / 11, sum(share for name, share in self.shares("Trains").items() if "Benches" in name))
 
-    def test_weights_are_on_the_scale_of_the_pool(self):
-        # What its own entries mostly weigh is 1, and a pool in it weighs what its pieces weigh together on that scale.
-        weights = {(pool.get("Id"), entry.get("Ref") or entry.get("Prefab")): entry.get("Weight") for pool in self.pools.values() for entry in pool.findall("Entry")}
-        self.assertEqual("16.5", weights["ParkedVehicles", "DeckVehicles"])
-        self.assertEqual("37", weights["RoadVehicles", "ParkedVehicles"])
-        self.assertEqual("46", weights["CivilianVehicles", "RoadVehicles"])
-        self.assertEqual("4", weights["Trains", "RailBenches"])
+    def test_a_pool_in_a_pool_weighs_what_is_in_it(self):
+        def written(pool):
+            return {(entry.get("Ref") or entry.get("Prefab")).removeprefix(NPC): entry.get("Weight") for entry in self.pools[pool].findall("Entry")}
+
+        def summed(pool, inner):
+            return next(self.weight(entry) for entry in self.pools[pool].findall("Entry") if entry.get("Ref") == inner)
+
+        # The pools share one scale, so none of them needs a Weight in the next.
+        self.assertEqual({"DeckVehicles": None, "Antonio Vanderas #01": None, "Antonio Vanderas #02": None}, written("ParkedVehicles"))
+        self.assertEqual(16.5, summed("ParkedVehicles", "DeckVehicles"))
+        self.assertEqual({"ParkedVehicles": None, "Antonio Vanderas #03": None, **{"Flatliner #0%d" % n: "0.5" for n in range(1, 8)}}, written("RoadVehicles"))
+        self.assertEqual(18.5, summed("RoadVehicles", "ParkedVehicles"))
+        civilian = written("CivilianVehicles")
+        self.assertIsNone(civilian.pop("RoadVehicles"))
+        self.assertEqual(["0.5"] * 11, list(civilian.values()))
+        self.assertEqual(23, summed("CivilianVehicles", "RoadVehicles"))
+
+        # The sets of track are as common as each other, whatever is in them.
+        self.assertEqual({**dict.fromkeys(TRACK, "1"), "RailBenches": "4"}, written("Trains"))
 
     def test_odds_without_nothing(self):
         # The chance of nothing goes on the slot, as the same pool is used with others.

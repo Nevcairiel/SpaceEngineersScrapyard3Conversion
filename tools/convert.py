@@ -148,7 +148,8 @@ def structure_files(old):
                 rail("RailBridge1", "Bridge 1"), rail("RailBridge2", "Bridge 2"), rail("RailBridge3", "Bridge 3"),
                 Pool("RailBenches", "A station with benches at the track.", [prefab for prefab, _ in group("Train Rail Benches").prefabs]),
                 Pool("Trains", "Any of them, as the anchor of a place. An entry can name another pool: the set is picked first, then a "
-                               "piece of it. The old list names the benches four times and each set once, so they come in 4 of 11 cases.",
+                               "piece of it. The old list names the benches four times and each set once, so they come in 4 of 11 cases. "
+                               "Each has a Weight, or it would weigh what its pieces weigh together.",
                      [], nested=sets),
             ]),
         "Roads.xml": (
@@ -179,12 +180,14 @@ def structure_files(old):
             "main grid's own axes instead.",
             old.station + flatliners, [
                 Pool("DeckVehicles", "Those that fit any place on the deck of a highway: 5 by 10 m, and 5 m high. The Skudas are rarer.", deck),
-                Pool("ParkedVehicles", "Those the old mod put inside hangars, on highways and at service stations.",
+                Pool("ParkedVehicles", "Those the old mod put inside hangars, on highways and at service stations. A pool in a pool has no "
+                                       "Weight here. It then weighs what its entries weigh together, so each piece comes as often as if it "
+                                       "stood in this list.",
                      [name for name in parked if name not in deck], nested={"DeckVehicles": deck}),
-                Pool("RoadVehicles", "What stands beside a road or a building: those above, and some more. A pool in a pool must weigh what "
-                                     "its entries weigh together, or they come less often than those that stand here.",
+                Pool("RoadVehicles", "What stands beside a road or a building: those above, and some more. The Flatliners are rarer.",
                      [name for name in close if name not in parked], nested={"ParkedVehicles": parked}),
-                Pool("CivilianVehicles", "All civilian vehicles, in the same way: those above, and bikes, buses and other odd ones.",
+                Pool("CivilianVehicles", "All civilian vehicles, in the same way: those above, and bikes, buses and other odd ones, "
+                                         "which are rarer.",
                      [name for name in civil if name not in close], nested={"RoadVehicles": [name for name in civil if name in close]}),
                 pool("MilitaryVehicles", "VehicleMilCore", "The Flatliners are in here too. A structure in two pools is written once, above, "
                                                            "and the pools refer to it."),
@@ -350,23 +353,27 @@ def _entries(old, pool):
     prefab_of.update({name: group.prefabs[0][0] for name, group in old.groups.items() if len(group.prefabs) == 1})
     everything = pool.names + [name for names in pool.nested.values() for name in names]
     if all(name in old.groups for name in everything):
-        # All on one scale, that of the entries the pool holds itself, or of its pools if it holds none.
+        # All on one scale. A pool with pieces of its own shares that of the pool it holds, down to the innermost, so that the
+        # weights in there count in here as they are.
+        innermost = pool
+        while innermost.names and innermost.nested:
+            innermost = old.pools[next(iter(innermost.nested))]
         values = old_mod.weights(everything, old.groups)
-        factor = old_mod.scale(everything, old.groups) / old_mod.scale(pool.names, old.groups) if pool.names else 1
+        factor = old_mod.scale(everything, old.groups) / old_mod.scale(innermost.names, old.groups) if pool.names else 1
         values = {name: value * factor for name, value in values.items()}
     else:
         # The prefabs of one group, which share its frequency evenly.
         values = {name: 1 for name in everything}
 
-    entries = []
-    for ref, names in pool.nested.items():
-        entries.append(({"Ref": ref, "Weight": sum(values[name] for name in set(names))}, [], []))
-    if pool.nested and not pool.names:
-        # Pools only: the most common of them weighs 1.
-        weights = [entry[0]["Weight"] for entry in entries]
-        one = max(set(weights), key=weights.count)
-        for entry in entries:
-            entry[0]["Weight"] /= one
+    pools_only = pool.nested and not pool.names
+    if pools_only:
+        # How common each of them is as a whole. The most common weighs 1.
+        weights = {ref: sum(values[name] for name in set(names)) for ref, names in pool.nested.items()}
+        one = max(weights.values(), key=list(weights.values()).count)
+        entries = [({"Ref": ref, "Weight": weight / one}, [], []) for ref, weight in weights.items()]
+    else:
+        # Without a Weight a pool weighs what is in it.
+        entries = [({"Ref": ref}, [], []) for ref in pool.nested]
 
     # A list can name the same piece again.
     own = [prefab_of[name] for name in dict.fromkeys(pool.names)]
@@ -378,9 +385,9 @@ def _entries(old, pool):
             attributes, children, notes = piece(old, prefab, own if pool.one_depth else None)
         entries.append((dict([next(iter(attributes.items())), ("Weight", values[name])] + list(attributes.items())[1:]), children, notes))
     for attributes, _, _ in entries:
-        if attributes["Weight"] == 1:
+        if attributes.get("Weight") == 1 and not pools_only:
             del attributes["Weight"]
-        else:
+        elif "Weight" in attributes:
             attributes["Weight"] = _number(attributes["Weight"])
     return entries, own
 
@@ -405,12 +412,6 @@ def _pool(old, pool):
             comment += " " + note
             for _, _, notes in entries:
                 notes.remove(note)
-    for ref in pool.nested if pool.names else ():
-        # On its own scale that pool adds up to something else than it weighs here.
-        inside = sum(float(entry[0].get("Weight", 1)) for entry in _entries(old, old.pools[ref])[0])
-        weight = next(float(entry[0]["Weight"]) for entry in entries if entry[0].get("Ref") == ref)
-        comment += " The weights in %s add up to %s, and a weight of 1 there is as much as %s here. That makes %s, to be worked out again " \
-                   "when that pool changes." % (ref, _number(inside), _number(weight / inside), _number(weight))
     if pool.one_depth:
         deepest = round(min(old.bottoms[name] for name in own), 2)
         others = [name for name in own if round(old.bottoms[name], 2) != deepest]
@@ -455,7 +456,8 @@ def _manifest(old, files):
                      "the old ones, unchanged. The game loads what is in Data, the engine this file and those it lists. The mod shares its "
                      "prefab ids with the engine's own example mod, so load only one of the two.\n\n"
                      "The weights in the pools are the odds the old lists of spawn groups meant: the frequency of a group, times how often a "
-                     "list names it, on a scale where the most common value in a pool is 1. The old spawner only asked whether a list names a "
+                     "list names it, on a scale where the most common value in a pool is 1. A pool in a pool shares its scale with the one that "
+                     "holds it. The old spawner only asked whether a list names a "
                      "group at all, so some pieces came more often than meant, and some less.", 0)
     lines += [_root("ScrapyardManifest", " SchemaVersion=\"1\" Id=\"Scrapyard\""), "                   xsi:noNamespaceSchemaLocation=\"Scrapyard.xsd\">"]
     lines += _comment("The pieces, one file for each kind of them", 1)
