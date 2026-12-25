@@ -12,46 +12,38 @@
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
-  <!-- In more than one pool or slot, so they stand here and those refer to them. -->
   <!--
-    The old mod had it facing sideways. Its cargo containers held a few items in the old mod. Here
-    only the loot is in them.
+    The smallest cars, which fit the lane of a service station too: 5 by 7.5 m, and 2.5 m high. A piece is
+    written once, in one pool. Whatever else wants it refers to that pool, or to the piece by its name.
   -->
-  <Structure Prefab="(NPC-SY) Rust and Ready #01" Yaw="-90" Profile="Loose" />
-  <!-- The old mod had it facing sideways. -->
-  <Structure Prefab="(NPC-SY) Rust and Ready #02" Yaw="-90" Profile="Loose" />
-  <!-- The old mod had it facing backwards. -->
-  <Structure Prefab="(NPC-SY) Rust and Ready #03" Yaw="180" Profile="Loose" />
-  <Structure Prefab="(NPC-SY) Rust and Ready #04" Profile="Loose" />
-  <!-- The old mod had it facing backwards. -->
-  <Structure Prefab="(NPC-SY) Tom Cruiser #01" Yaw="180" Profile="Loose" />
-  <Structure Prefab="(NPC-SY) Flatliner #01" Profile="Loose" />
-  <!-- The old mod had it lying on its side, unlike the other six. -->
-  <Structure Prefab="(NPC-SY) Flatliner #02" Profile="Loose">
-    <Up x="-1" y="0" z="0" />
-    <Forward x="0" y="0" z="-1" />
-  </Structure>
-  <Structure Prefab="(NPC-SY) Flatliner #03" Profile="Loose" />
-  <Structure Prefab="(NPC-SY) Flatliner #04" Profile="Loose" />
-  <Structure Prefab="(NPC-SY) Flatliner #05" Profile="Loose" />
-  <Structure Prefab="(NPC-SY) Flatliner #06" Profile="Loose" />
-  <Structure Prefab="(NPC-SY) Flatliner #07" Profile="Loose" />
+  <Pool Id="SmallDeckVehicles" Profile="Loose">
+    <!--
+      The old mod had it facing sideways. Its cargo containers held a few items in the old mod. Here
+      only the loot is in them.
+    -->
+    <Entry Prefab="(NPC-SY) Rust and Ready #01" Yaw="-90" />
+    <!-- The old mod had it facing sideways. -->
+    <Entry Prefab="(NPC-SY) Rust and Ready #02" Yaw="-90" />
+    <!-- The old mod had it facing backwards. -->
+    <Entry Prefab="(NPC-SY) Rust and Ready #03" Yaw="180" />
+    <Entry Prefab="(NPC-SY) Rust and Ready #04" />
+    <!-- The old mod had it facing backwards. -->
+    <Entry Prefab="(NPC-SY) Tom Cruiser #01" Yaw="180" />
+  </Pool>
 
   <!--
     Those that fit any place on the deck of a highway: 5 by 10 m, and 5 m high. The Skudas are
-    rarer.
+    rarer. A pool in a pool has no Weight here. It then weighs what its entries weigh together, so each
+    piece comes as often as if it stood in this list.
   -->
   <Pool Id="DeckVehicles" Profile="Loose">
+    <Entry Ref="SmallDeckVehicles" />
     <Entry Prefab="(NPC-SY) Red Jalopy #01" />
     <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
     <Entry Prefab="(NPC-SY) Red Jalopy #02" />
     <Entry Prefab="(NPC-SY) Red Jalopy #03" />
     <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
     <Entry Prefab="(NPC-SY) Red Jalopy #04" />
-    <Entry Ref="(NPC-SY) Rust and Ready #01" />
-    <Entry Ref="(NPC-SY) Rust and Ready #02" />
-    <Entry Ref="(NPC-SY) Rust and Ready #03" />
-    <Entry Ref="(NPC-SY) Rust and Ready #04" />
     <!-- The old mod had it facing backwards. -->
     <Entry Prefab="(NPC-SY) KCLang Truck #01" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
@@ -66,17 +58,12 @@
     <Entry Prefab="(NPC-SY) Skuda #02" Weight="0.5" Yaw="180" />
     <!-- The old mod had it facing backwards. -->
     <Entry Prefab="(NPC-SY) Skuda #03" Weight="0.5" Yaw="180" />
-    <Entry Ref="(NPC-SY) Tom Cruiser #01" />
     <!-- The old mod had it facing backwards. -->
     <Entry Prefab="(NPC-SY) Tom Cruiser #02" Yaw="180" />
     <Entry Prefab="(NPC-SY) Tom Cruiser #03" />
   </Pool>
 
-  <!--
-    For the hangars: those above, and two that are too large for the deck of a highway. A pool in a
-    pool has no Weight here. It then weighs what its entries weigh together, so each piece comes as
-    often as if it stood in this list.
-  -->
+  <!-- For the hangars: those above, and two that are too large for the deck of a highway. -->
   <Pool Id="ParkedVehicles" Profile="Loose">
     <Entry Ref="DeckVehicles" />
     <!-- The old mod had it facing backwards. -->
@@ -86,8 +73,23 @@
   </Pool>
 
   <!--
-    What stands beside a road or a building: those above, and some more. The Flatliners are rarer.
+    For the roads and for the military, where each is half as common as most others.
   -->
+  <Pool Id="Flatliners" Profile="Loose">
+    <Entry Prefab="(NPC-SY) Flatliner #01" Weight="0.5" />
+    <!-- The old mod had it lying on its side, unlike the other six. -->
+    <Entry Prefab="(NPC-SY) Flatliner #02" Weight="0.5">
+      <Up x="-1" y="0" z="0" />
+      <Forward x="0" y="0" z="-1" />
+    </Entry>
+    <Entry Prefab="(NPC-SY) Flatliner #03" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Flatliner #04" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Flatliner #05" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Flatliner #06" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Flatliner #07" Weight="0.5" />
+  </Pool>
+
+  <!-- What stands beside a road or a building: those above, and some more. -->
   <Pool Id="RoadVehicles" Profile="Loose">
     <Entry Ref="ParkedVehicles" />
     <!--
@@ -95,13 +97,7 @@
       Here only the loot is in them.
     -->
     <Entry Prefab="(NPC-SY) Antonio Vanderas #03" Yaw="180" />
-    <Entry Ref="(NPC-SY) Flatliner #01" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #02" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #03" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #04" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #05" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #06" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #07" Weight="0.5" />
+    <Entry Ref="Flatliners" />
   </Pool>
 
   <!--
@@ -123,10 +119,7 @@
     <Entry Prefab="(NPC-SY) Cool Bus #03" Weight="0.5" />
   </Pool>
 
-  <!--
-    Buggies, pickups and other military cars. The Flatliners are in here too. A structure in two pools
-    is written once, above, and the pools refer to it.
-  -->
+  <!-- Buggies, pickups and other military cars. The Flatliners are in here too. -->
   <Pool Id="MilitaryVehicles" Profile="Loose">
     <!-- The old mod had it facing backwards. -->
     <Entry Prefab="(NPC-SY) Beetle #01" Yaw="180" />
@@ -146,12 +139,6 @@
       <Up x="0" y="1" z="0" />
       <Forward x="0" y="0" z="-1" />
     </Entry>
-    <Entry Ref="(NPC-SY) Flatliner #01" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #02" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #03" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #04" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #05" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #06" Weight="0.5" />
-    <Entry Ref="(NPC-SY) Flatliner #07" Weight="0.5" />
+    <Entry Ref="Flatliners" />
   </Pool>
 </ScrapyardContent>

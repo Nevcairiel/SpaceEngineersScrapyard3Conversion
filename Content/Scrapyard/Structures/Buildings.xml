@@ -130,16 +130,8 @@
   -->
   <Pool Id="ServiceStations" Profile="Building">
     <Entry Prefab="(NPC-SY) Service Station #01" GroundOffset="-1.8">
-      <!--
-        Free: 5 by 7.5 m, 2.5 m high. Only these vehicles are small enough, so the slot lists them
-        itself.
-      -->
-      <Slot>
-        <Entry Ref="(NPC-SY) Rust and Ready #01" />
-        <Entry Ref="(NPC-SY) Rust and Ready #02" />
-        <Entry Ref="(NPC-SY) Rust and Ready #03" />
-        <Entry Ref="(NPC-SY) Rust and Ready #04" />
-        <Entry Ref="(NPC-SY) Tom Cruiser #01" />
+      <!-- Free: 5 by 7.5 m, 2.5 m high. Only the vehicles of this pool are small enough. -->
+      <Slot Ref="SmallDeckVehicles">
         <Pinned><Offset x="-6.25" y="2.5" z="-1.25" /></Pinned>
       </Slot>
       <!--
@@ -152,8 +144,8 @@
     <Entry Prefab="(NPC-SY) Service Station #02" GroundOffset="-1.7">
       <!--
         Free in the lane: 2.5 by 15 m, 2.5 m high. Freight and planters take the rest of its width. There
-        is more free floor in the shop, but no car belongs there. Only these vehicles are small enough,
-        so the slot lists them itself.
+        is more free floor in the shop, but no car belongs there. Only these two are narrow enough, so the
+        slot lists them itself.
       -->
       <Slot>
         <Entry Ref="(NPC-SY) Rust and Ready #02" />

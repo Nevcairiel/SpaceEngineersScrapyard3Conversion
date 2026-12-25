@@ -113,7 +113,12 @@ class ContentTests(unittest.TestCase):
         # The pools share one scale, so none of them needs a Weight in the next.
         self.assertEqual({"DeckVehicles": None, "Antonio Vanderas #01": None, "Antonio Vanderas #02": None}, written("ParkedVehicles"))
         self.assertEqual(16.5, summed("ParkedVehicles", "DeckVehicles"))
-        self.assertEqual({"ParkedVehicles": None, "Antonio Vanderas #03": None, **{"Flatliner #0%d" % n: "0.5" for n in range(1, 8)}}, written("RoadVehicles"))
+        self.assertIsNone(written("DeckVehicles")["SmallDeckVehicles"])
+        self.assertEqual(5, summed("DeckVehicles", "SmallDeckVehicles"))
+        self.assertEqual({"ParkedVehicles": None, "Antonio Vanderas #03": None, "Flatliners": None}, written("RoadVehicles"))
+        self.assertIsNone(written("MilitaryVehicles")["Flatliners"])
+        self.assertEqual({"Flatliner #0%d" % n: "0.5" for n in range(1, 8)}, written("Flatliners"))
+        self.assertEqual(3.5, summed("RoadVehicles", "Flatliners"))
         self.assertEqual(18.5, summed("RoadVehicles", "ParkedVehicles"))
         civilian = written("CivilianVehicles")
         self.assertIsNone(civilian.pop("RoadVehicles"))
@@ -359,7 +364,7 @@ class ContentTests(unittest.TestCase):
                  for name, piece in self.pieces.items() if self.pinned(piece)}
         want = {"Hangar #0%d" % number: ["ParkedVehicles"] for number in range(1, 8)}
         want.update({"Highway #0%d" % number: ["DeckVehicles", "DeckVehicles"] for number in (1, 2)})
-        want["Service Station #01"] = [["Rust and Ready #01", "Rust and Ready #02", "Rust and Ready #03", "Rust and Ready #04", "Tom Cruiser #01"], "Dumpsters"]
+        want["Service Station #01"] = ["SmallDeckVehicles", "Dumpsters"]
         want["Service Station #02"] = [["Rust and Ready #02", "Rust and Ready #03"], "Dumpsters"]
         self.assertEqual(want, slots)
         for piece in self.defined:

@@ -129,7 +129,7 @@ class ThemesTests(unittest.TestCase):
             "Pipeline": {"slot 1 PipeRun": 1 + 2.5 * .8, "slot 1 PipesB": 1, "slot 2 RoadVehicles": vehicle},
             "PowerLine": {"anchor Pylons": 3, "slot 1 Aircraft": 1, "slot 2 RoadVehicles": vehicle},
             "Highway": {"slot 1 DeckVehicles": 1, "slot 2 DeckVehicles": 1},
-            "ServiceStation": {"slot 1 entries": 1, "slot 2 Dumpsters": 1, "slot 1 Sheds": shed},
+            "ServiceStation": {"slot 1 SmallDeckVehicles": .5, "slot 1 entries": .5, "slot 2 Dumpsters": 1, "slot 1 Sheds": shed},
             "Billboard": {"slot 1 RoadVehicles": vehicle},
             "Industrial": {"slot 1 Warehouses": .5, "slot 2 Industrial": 5, "slot 3 Pylons": 2.5, "slot 4 Dumpsters": 1, "slot 5 RoadVehicles": vehicle},
             "Warehouse": {"slot 1 Industrial": 2, "slot 2 Pylons": 2.5},
