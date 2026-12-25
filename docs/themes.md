@@ -43,7 +43,8 @@ and with no hole between them.
 **25 December 2026.** `MaxHeightVariation` of the track structures decides two things: how high a step between two
 pieces that touch can get, and how often a piece finds ground. The step `themes` stood them at each limit, on
 1000 jobs of `Trains`. The figures are the share of the rolled pieces that stood. Each comes from 95 to 187 pieces,
-so it can be some points off.
+so it can be some points off. They are from before part 3: since then a line goes on when its first piece finds no
+ground, and at the limits set 1 to 5 points more stand.
 
 | Track | 0.5 m | 1 m | 1.5 m | 2 m | 2.5 m | 3 m | 3.5 m | 4 m | Set to |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
