@@ -55,6 +55,9 @@ class CompareMeasuresTests(unittest.TestCase):
         # What broke off is a part more. Fewer parts than the script counts are told all the same.
         self.assertEqual([], came(8, 4))
         self.assertEqual([SHED + ": came into 2 parts, the script counts 3"], came(8, 2))
+        # One block can't make two parts.
+        self.assertEqual([SHED + ": came into 5 parts, the script counts 3"], came(8, 5))
+        self.assertEqual([], came(7, 5))
         self.assertEqual([SHED + ": came into 4 parts, the script counts 3"], came(9, 4))
 
     def test_parts_in_clusters(self):

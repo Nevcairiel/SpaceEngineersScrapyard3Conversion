@@ -79,8 +79,8 @@ These slots were corrected first, as they were over the limit of 20 %:
 | `WaterTower`, `Fences` | The same | 23 % | 19 % |
 | `WindTower`, `Fences` | Up to 40 m away instead of 25 | 21 % | 19 % |
 
-What didn't help was taken back: warehouses and tower cranes up to 80 m away. With the pylons before the buildings of
-`Industrial` they came to 29 %, but the buildings to 22 %.
+What didn't help was taken back: warehouses and tower cranes up to 80 m away, and the pylons of `Industrial` up to
+80 m, which came to 35 %. With these pylons before the buildings they came to 29 %, but the buildings to 22 %.
 
 **The list for Hendrik.** These stay over 20 %. The anchor of a place always stands, so a place is never empty.
 
@@ -89,8 +89,8 @@ What didn't help was taken back: warehouses and tower cranes up to 80 m away. Wi
 | `Trains`, the track | 50 to 75 % | See the table above. A place without more track is still a bit of railway | *For part 3* |
 | `Pipeline`, `PipeRun` | 38 % | One try for each place in a line, and none after a first that fails | *For part 3* |
 | `PowerLine`, `Pylons` | 47 % | One try for each place in a line | *For part 3*. Perhaps a shorter `Gap` |
-| `Industrial`, `Pylons` | 37 % | As with the pipes | *For part 3* |
-| `Silo`, `Fences` | 21 % | As with the pipes | *For part 3* |
+| `Industrial`, `Pylons` | 37 % | The first has eight tries, and each after it one | *For part 3* |
+| `Silo`, `Fences` | 21 % | The same | *For part 3* |
 | `Industrial`, `Warehouses` | 55 % | They are large and take 2 m of height difference at most | A deeper foundation |
 | `Office`, `TowerCranes` | 32 % | The ground differs by more than the 4 m they take | Nothing simple |
 

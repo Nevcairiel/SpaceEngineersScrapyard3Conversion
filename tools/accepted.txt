@@ -23,12 +23,10 @@
 (NPC-SY) Rusty Beeriev Plane 01: blocks lost up to 20 | some of its 1863 blocks can break when it tips over, none in most checks
 (NPC-SY) Rusty Beeriev Plane 01: others moved up to 30 | its broken off parts are grids of their own, which fall over and slide
 (NPC-SY) Rusty Beeriev Plane 02: turned up to 36 | it stands on a point and tips over
-(NPC-SY) Rusty Beeriev Plane 02: blocks lost up to 20 | it tips over, and as with planes 01 and 03 some of its blocks can break
 (NPC-SY) Rusty Beeriev Plane 03: turned up to 28 | it stands on a point and tips over
 (NPC-SY) Rusty Beeriev Plane 03: blocks lost up to 20 | some of its 1345 blocks can break when it tips over, none in most checks
 (NPC-SY) Rusty Beeriev Plane 03: others moved up to 50 | its broken off parts are grids of their own, which fall over and slide
 (NPC-SY) Rusty Beeriev Plane 04: turned up to 26 | it stands on a point and tips over
-(NPC-SY) Rusty Beeriev Plane 04: blocks lost up to 20 | it tips over, and as with planes 01 and 03 some of its blocks can break
 (NPC-SY) Rusty Beeriev Plane 04: others moved up to 20 | its broken off parts are grids of their own, which fall over and slide
 
 # Vehicles without all of their wheels, which lean to where one is missing.
@@ -148,6 +146,6 @@ Theme Trains > slot 1 BridgeTrack3: no room up to 55 | a line has one try at eac
 Theme Pipeline > slot 1 PipeRun: no room up to 43 | a line has one try at each place, and none after a first piece that fails
 Theme PowerLine > anchor Pylons: no room up to 52 | a line has one try at each place, and the ground is often too uneven there
 Theme Industrial > slot 1 Warehouses: no room up to 60 | a warehouse is large and stands on 2 m of height difference at most
-Theme Industrial > slot 3 Pylons: no room up to 42 | a line has one try at each place, and none after a first piece that fails
+Theme Industrial > slot 3 Pylons: no room up to 42 | only the first of its line has more than one try, and the ground is often too uneven for the others
 Theme Office > slot 1 TowerCranes: no room up to 37 | the ground under a crane differs by more than 4 m
-Theme Silo > slot 1 Fences: no room up to 26 | a line has one try at each place, and none after a first piece that fails
+Theme Silo > slot 1 Fences: no room up to 26 | only the first of its line has more than one try, and the ground is often too uneven for the others

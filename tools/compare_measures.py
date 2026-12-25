@@ -3,8 +3,8 @@
     python tools/compare_measures.py <Measures.txt> [<Pieces.txt>] [<Clusters.txt>] --sy ... --game-data ... --old-mod ...
 
 The files come from SY's tools/Check-Content.ps1. Ends with 1 if anything differs. Pieces that come apart
-in another number of parts than the script counts are told as well, except for those in KNOWN_PARTS. A piece that
-lost blocks broke, and can be in more parts for that. Every structure has to be in one of the two files with pieces.
+in another number of parts than the script counts are told as well, except for those in KNOWN_PARTS. For each
+block that a piece lost it can be in one part more, as what breaks off is one. Every structure has to be in one of the two files with pieces.
 """
 import re
 import sys
@@ -84,7 +84,7 @@ def parts(pieces, lines):
     for line in lines.splitlines():
         match = PIECE.match(line)
         if match:
-            came.setdefault(match.group(1), set()).add((int(match.group(4)), int(match.group(3)) < int(match.group(2))))
+            came.setdefault(match.group(1), set()).add((int(match.group(4)), int(match.group(2)) - int(match.group(3))))
     found = [name + ": never spawned" for name in pieces.structures if name not in came]
     for name, counts in came.items():
         if name not in pieces.structures:
@@ -92,7 +92,7 @@ def parts(pieces, lines):
         known = KNOWN_PARTS.get(pieces.structures[name].get("Prefab")[len(content.NPC):])
         want = known[0] if known else prefab_measure.parts(pieces.prefab(name))
         says = "%d are known" if known else "the script counts %d"
-        found += [("%s: came into %d parts, " + says) % (name, count, want) for count in sorted({count for count, broke in counts if count < want or count > want and not broke})]
+        found += [("%s: came into %d parts, " + says) % (name, count, want) for count in sorted({count for count, lost in counts if not want <= count <= want + lost})]
     return found
 
 

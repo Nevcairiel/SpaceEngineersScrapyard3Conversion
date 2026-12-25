@@ -327,6 +327,14 @@ class ContentTests(unittest.TestCase):
                 self.assertGreater(min([grid.low[1] for grid in measure.grids if grid.blocks and not grid.static] or [99]), variation + .5)
                 doors = [box[0][1] for box, block in zip(spots.boxes(self.prefabs[name], measure), spots.blocks(self.prefabs[name])) if "Door" in block.type]
                 self.assertGreater(min(doors or [99]), variation + .5 - .01)
+        # Nothing is loose on these. What the ground must not reach is the pipe on its posts, and the arms with their lights.
+        for short, part, clear in (("Pipe #02", "ConveyorPipe", 5), ("Pipe #03", "ConveyorPipe", 5), ("High Tension #01", "NeonTubes", 17.5)):
+            with self.subTest(short):
+                prefab = self.prefabs[NPC + short]
+                lowest = min(box[0][1] for box, block in zip(spots.boxes(prefab, prefab_measure.measure(prefab)), spots.blocks(prefab)) if part in block.subtype)
+                self.assertAlmostEqual(clear, lowest, delta=.01)
+                self.assertGreater(lowest, rough[NPC + short] + .5 - .01)
+        # Pipe #01 comes down to the ground at its left end, so its pipe says nothing here.
         self.assertEqual("4", self.pieces[NPC + "Highway #01"].get("MaxHeightVariation"))
         self.assertIsNone(self.pieces[NPC + "Hangar #01"].get("MaxHeightVariation"))
 
