@@ -19,7 +19,7 @@ nothing left to say.
 
 **Spec:** [the design](../2026-12-23-conversion-design.md), part 1 and *How it is checked*.
 
-*SY* is `D:\Modding\SpaceEngineers\SY`, *SY-Content* is this repository, *old* is `Reference
+*SY* is the engine's repository, *SY-Content* is this repository, *old* is `Reference
 Addons\SYCoreOld` in SY.
 
 ## Global constraints
