@@ -113,6 +113,7 @@ where these were larger.
 | Till All Are One #02 | Also rolls down a steep slope, 12.4 m at most, and was still rolling then | A lower `MaxSlope`, without an edit |
 | Rusty Beeriev Plane 01 to 04, WRK-6 Rusty Bird #01, FlyBy Knight #02 | Stand on a point or an edge and tip over. Broken off parts of the planes slide up to 39 m, Plane 01 can lose 8 of its 1863 blocks and Plane 03 one of its 1345 | Build them lying down |
 | WRK-2 Rusty Berry #03 | Tipped over by 27° in one of three spawns at the same place, on a slope of 12°. Its skids are 2.5 m apart and its weight is 2.7 m up | Fine for a wreck |
+| Warehouse #01, #02 and #02b | Their loose shelves start up to 1.4 m in the ground, and the engine warns about that. They moved by up to 1.2 m, and no block was lost | Join the shelves to the building |
 | Warehouse #03a to #03c | Lose 1 to 4 blocks, as their two loose shelves are built 0.13 m into the floor | Raise the shelves |
 | Rail Bridge 1A and 1B | One of the loose wrecks on them slides up to 4.4 m | Fine as it is |
 

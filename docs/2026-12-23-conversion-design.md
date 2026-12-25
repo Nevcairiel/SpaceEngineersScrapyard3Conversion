@@ -326,9 +326,9 @@ recommendation, or in a small fix in SY. The roadmap has the details under *phas
   clears it. It is left so.
 - ~~What happens to loose pieces that fall apart when their helper blocks go?~~ Their parts roll and
   fall, and holding them at first makes no difference. Nothing is built.
-- Which of the proposed validator warnings would have helped here? Those are
-  built. One is new: a large loose grid close to the bottom of a static piece, which the engine
-  does not check. Warehouse #02 has one.
+- ~~Which of the proposed validator warnings would have helped here?~~ None of them, so they are
+  dropped. A new one is built: a large loose grid of a static piece that is in the ground. Warehouse
+  #01, #02 and #02b have one. They stay as they are, as nothing breaks.
 
 A fault in the engine that blocks part 1 or 2 is fixed when it is found.
 
