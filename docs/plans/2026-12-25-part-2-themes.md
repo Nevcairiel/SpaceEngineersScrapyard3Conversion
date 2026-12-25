@@ -3,7 +3,8 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan
 > task by task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**25 December 2026 · Approved by Hendrik.** Reviewed by Opus and Fable, twice each, findings worked in.
+**25 December 2026 · Approved by Hendrik and done the same day,** see [what the check found](../themes.md).
+The plan was reviewed by Opus and Fable, twice each, findings worked in.
 
 **Goal:** The 206 pieces come into the world as 17 kinds of places, composed by hand, checked on the dev server
 and seen by Hendrik.

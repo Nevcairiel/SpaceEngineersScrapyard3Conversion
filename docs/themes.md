@@ -64,8 +64,8 @@ so it can be some points off.
 ## What finds no room
 
 **25 December 2026.** The step `themes` planned 1000 jobs of every theme. Each theme found a site for at least 80 %
-of its jobs: 811 for `Hangar`, 814 for `Warehouse` and 914 for `ServiceStation`, all others over 960. Every one of
-the 206 prefabs stood in a cluster that was spawned.
+of its jobs: 810 for `Hangar`, 814 for `Warehouse` and 914 for `ServiceStation`, all others over 960. Every one of
+the 206 prefabs stood in a cluster that was spawned. All figures here are those of the last run (*The last run*).
 
 These slots were corrected first, as they were over the limit of 20 %:
 
@@ -98,6 +98,38 @@ What didn't help was taken back: warehouses and tower cranes up to 80 m away, an
 level ground it fell 4.3 m and could lose three blocks. The piece stands 3.5 m deep now, and the top stayed where it
 was, 13 times out of 13.
 
+Faults of the prefabs are in the [list of the pieces](pieces.md#faults-of-the-prefabs). The clusters added Rail
+Ballast 2C to it.
+
+## The tour
+
+**25 December 2026.** Hendrik flew past three clusters of every theme and found nothing to correct. Two things
+came of it:
+
+- **The other bit of pipe at a pipeline faces any way,** as in the old mod. At one place it stood square to the
+  line. That stays, and the theme says so.
+- **The place was a forest.** Worlds to look at are built in the savannah now (SY, `CheckPlaces.Savannah`). All 51
+  clusters and all 215 structures stand there.
+
+After it Hendrik had the vehicles sorted: the Flatliners and the smallest cars have a pool of their own, and
+Flatliner #02 lies on its side again, as its author meant it to. No odds changed.
+
+## The last run
+
+**25 December 2026,** SY `ff1c5b5` and this repository at `ad30344`. The check with all its steps passed twice in a
+row (`2026-12-25T16:33:46` and `2026-12-25T16:46:47`). What was planned is the same in both, line by line. Every
+warning and every figure over a limit has a reason in `tools/accepted.txt`.
+
+- **Rolls.** All 17 themes roll each slot as often as the design says (`tools/compare_themes.py`).
+- **Joins.** In the 29 joins of track that stood, the median step was 0.09 m and the highest 1.51 m, between two
+  bridges. No hole was left between pieces that touch.
+- **SY's suite** passed on the same commits' code: 51 of 51 at the origin, far out and with a damaged table
+  (`2026-12-25T16:21:00`, `16:26:37` and `16:32:46`).
+
+- **Reviews.** Opus reviewed each task and the whole part, and Fable the whole part. Neither found anything
+  critical or major at the end. Three small points were corrected: two counts in documents, and a test that fences
+  and passing pylons stand across the view.
+
 ## For part 3
 
 What the engine could do better, to be decided in part 3. Nothing of it is changed in this part.
@@ -109,6 +141,9 @@ What the engine could do better, to be decided in part 3. Nothing of it is chang
   this off to part 3 on 25 December 2026.
 - **The site and the direction are chosen by the anchor alone,** without a look at whether a line fits there.
   Several directions could be tried, and the one kept where most of the line stands.
+- **How long a job looks for a site.** On average it tried 6 candidates for a lone wreck, 9 to 14 for most places,
+  18 for `ServiceStation`, 22 for `Warehouse` and 23 for `Hangar`. With 96 candidates 19 % of the jobs of the last two
+  found none.
 - **Each piece of a line takes its height from its own ground, and static ones stand upright.** So track on a slope
   goes in steps. The pieces of a line could share one height or slope.
 - **A piece could lie in several ways, and a slot could face several ways.** A car upright or on its side, and a
