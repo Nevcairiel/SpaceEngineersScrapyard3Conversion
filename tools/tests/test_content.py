@@ -2,81 +2,42 @@ import collections
 import filecmp
 import os
 import re
-import tempfile
 import unittest
-import unittest.mock
 import xml.etree.ElementTree as ET
 
-import convert
-import corrections
+import content
 import old_mod
 import prefab_measure
 import spots
 from tests import folders
 
 OLD = folders.OLD
-CONTENT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "Content")
-NPC = "(NPC-SY) "
+NPC = content.NPC
 TRACK = tuple("RailBallast%d" % n for n in (1, 2, 3, 4)) + tuple("RailBridge%d" % n for n in (1, 2, 3))
 
 
-def read(*path):
-    with open(os.path.join(CONTENT, *path), "rb") as file:
-        return file.read()
-
-
-class ConvertTests(unittest.TestCase):
+class ContentTests(unittest.TestCase):
     """What stands in Content/."""
 
     @classmethod
     def setUpClass(cls):
-        manifest = ET.fromstring(read("Scrapyard", "Manifest.xml"))
-        roots = [manifest] + [ET.fromstring(read(*file.text.split("/"))) for file in manifest.iter("File")]
-        cls.manifest = manifest
-        cls.pools = {pool.get("Id"): pool for root in roots for pool in root.iter("Pool")}
-        # Every element that names a prefab: a structure, or an entry that is one.
-        cls.defined = [element for root in roots for element in root.iter() if element.get("Prefab")]
-        cls.pieces = {element.get("Prefab"): element for element in cls.defined}
-        cls.rules = [rule for root in roots for rule in root.iter("Rule")]
+        cls.content = content.Content()
+        cls.manifest, cls.pools, cls.defined = cls.content.manifest, cls.content.pools, cls.content.defined
+        # Each prefab under its own id. A prefab can be a second structure under another one.
+        cls.pieces = {name: element for name, element in cls.content.structures.items() if name == element.get("Prefab")}
+        cls.rules = [rule for root in cls.content.roots for rule in root.iter("Rule")]
         cls.files = old_mod.prefab_files(OLD)
         cls.blocks = prefab_measure.read_blocks(folders.GAME_DATA)
         cls.prefabs = {name: prefab_measure.load(path, cls.blocks) for name, path in cls.files.items()}
         cls.groups = old_mod.read_groups(OLD)
         cls.spawners = old_mod.read_spawners(OLD)
-        cls.written = convert.build(folders.SY, folders.GAME_DATA, folders.OLD)
 
     def offset(self, short):
         return self.pieces[NPC + short].get("GroundOffset")
 
     def measured(self, name):
         """The piece as its element in the XML turns it."""
-        piece = self.pieces[name]
-        vectors = {tag.lower(): tuple(float(piece.find(tag).get(axis)) for axis in "xyz") for tag in ("Up", "Forward") if piece.find(tag) is not None}
-        return prefab_measure.measure(self.prefabs[name], yaw=float(piece.get("Yaw")) if piece.get("Yaw") else None, **vectors)
-
-    def weight(self, entry):
-        """What an entry weighs in a draw. Without a Weight a pool weighs what is in it, and a structure 1."""
-        name = entry.get("Ref")
-        if entry.get("Weight") or name not in self.pools:
-            return float(entry.get("Weight") or 1)
-        return sum(map(self.weight, self.pools[name].findall("Entry"))) + float(self.pools[name].get("NothingWeight") or 0)
-
-    def shares(self, pool, part=1.0, shares=None):
-        """prefab -> how often the pool gives it, through the pools in it. None is nothing."""
-        shares = collections.Counter() if shares is None else shares
-        # Not iter(): the slots of an entry have entries too.
-        entries = [(entry, self.weight(entry)) for entry in self.pools[pool].findall("Entry")]
-        nothing = float(self.pools[pool].get("NothingWeight") or 0)
-        total = sum(weight for _, weight in entries) + nothing
-        if nothing:
-            shares[None] += part * nothing / total
-        for entry, weight in entries:
-            name = entry.get("Prefab") or entry.get("Ref")
-            if name in self.pools:
-                self.shares(name, part * weight / total, shares)
-            else:
-                shares[name] += part * weight / total
-        return shares
+        return prefab_measure.measure(self.prefabs[name], **content.stands(self.pieces[name]))
 
     def meant(self, spawner):
         """The same of an old spawner: a repeated name counts each time, and the prefabs of a group share evenly."""
@@ -94,22 +55,8 @@ class ConvertTests(unittest.TestCase):
 
     # --- The files ------------------------------------------------------------------------------
 
-    def test_the_files_are_what_the_script_writes(self):
-        # So a second run changes nothing, and nothing else lies in the folders of the script.
-        for path, data in self.written.items():
-            self.assertTrue(read(*path.split("/")) == data, path + " is not what the script writes: run it again")
-        self.assertEqual([], convert.leftovers(CONTENT, self.written))
-
-    def test_tells_of_files_it_does_not_write(self):
-        with tempfile.TemporaryDirectory() as content:
-            for path in "Data/Prefabs/A.sbc", "Data/Prefabs/A.sbcB5", "Data/Prefabs/Old.sbc", "Scrapyard/Themes/Farm.xml", "metadata.mod":
-                target = os.path.join(content, *path.split("/"))
-                os.makedirs(os.path.dirname(target), exist_ok=True)
-                open(target, "w").close()
-            self.assertEqual(["Data/Prefabs/Old.sbc", "Scrapyard/Themes/Farm.xml"], convert.leftovers(content, {"Data/Prefabs/A.sbc": b""}))
-
     def test_prefabs_are_copies(self):
-        folder = os.path.join(CONTENT, "Data", "Prefabs")
+        folder = os.path.join(content.CONTENT, "Data", "Prefabs")
         copies = [os.path.join(at, name) for at, _, names in os.walk(folder) for name in names if name.endswith(".sbc")]
         self.assertEqual(206, len(copies))
         planetary = os.path.join(OLD, "Prefabs", "Planetary")
@@ -117,15 +64,13 @@ class ConvertTests(unittest.TestCase):
             self.assertTrue(filecmp.cmp(copy, os.path.join(planetary, os.path.relpath(copy, folder)), shallow=False), copy)
 
     def test_text(self):
-        for path in self.written:
-            if path.startswith("Scrapyard/") and path.endswith(".xml"):
-                with self.subTest(path):
-                    data = read(*path.split("/"))
-                    self.assertNotIn(b"\r", data)
-                    self.assertTrue(data.endswith(b">\n"))
-                    self.assertEqual([], [line for line in data.decode("utf-8").splitlines() if len(line) > 120 or line != line.rstrip()])
-                    # The game refuses a comment inside a text element, as in <File>a<!-- b --></File>.
-                    self.assertIsNone(re.search(rb"<(\w+)[^<>]*>[^<>]*[^<>\s][^<>]*<!--", re.sub(rb"<!--.*?-->", b"<!---->", data, flags=re.S)))
+        for path, data in self.content.files.items():
+            with self.subTest(path):
+                self.assertNotIn(b"\r", data)
+                self.assertTrue(data.endswith(b">\n"))
+                self.assertEqual([], [line for line in data.decode("utf-8").splitlines() if len(line) > 120 or line != line.rstrip()])
+                # The game refuses a comment inside a text element, as in <File>a<!-- b --></File>.
+                self.assertIsNone(re.search(rb"<(\w+)[^<>]*>[^<>]*[^<>\s][^<>]*<!--", re.sub(rb"<!--.*?-->", b"<!---->", data, flags=re.S)))
 
     def test_what_holds_for_the_whole_mod(self):
         self.assertEqual({"SchemaVersion": "1", "Id": "Scrapyard"},
@@ -133,28 +78,27 @@ class ConvertTests(unittest.TestCase):
         defaults = self.manifest.find("Defaults")
         self.assertEqual({"Owner": "SCRAP", "Loot": "BasicLoot", "Processing": "StripLegacyHelpers"}, defaults.attrib)
         self.assertEqual([], list(defaults))
-        self.assertEqual("SCRAP", ET.fromstring(read("Data", "Factions.sbc")).find(".//Faction").get("Tag"))
+        self.assertEqual("SCRAP", ET.fromstring(content.read("Data", "Factions.sbc")).find(".//Faction").get("Tag"))
         self.assertEqual([("RemoveBlocks", {"Name": "DeleteThisBlock"}), ("RemoveBlocks", {"Type": "RemoteControl"}), ("ClearInventories", {"Type": "CargoContainer"})],
                          [(rule.tag, rule.attrib) for rule in self.manifest.find("ProcessingRules")])
         self.assertEqual([{"Id": "Building", "MaxSlope": "8", "MaxHeightVariation": "2"}, {"Id": "Loose", "MaxSlope": "12"}],
                          [found.attrib for found in self.manifest.iter("StructureProfile")])
 
     def test_every_file_is_listed(self):
-        listed = {file.text for file in self.manifest.iter("File")}
-        found = {path for path in self.written
-                 if path.startswith("Scrapyard/") and path.endswith(".xml") and path != "Scrapyard/Manifest.xml"}
-        self.assertEqual(found, listed)
+        self.assertEqual(sorted(set(self.content.files) - {"Scrapyard/Manifest.xml"}), sorted(file.text for file in self.manifest.iter("File")))
 
     # --- The pieces -----------------------------------------------------------------------------
 
     def test_each_prefab_is_one_structure(self):
-        self.assertEqual(sorted(self.files), sorted(element.get("Prefab") for element in self.defined))
+        own = [element.get("Prefab") for element in self.defined if element.get("Id") in (None, element.get("Prefab"))]
+        self.assertEqual(sorted(self.files), sorted(own))
+        # A second structure of a prefab has an id of its own, and shares it with no pool.
+        names = [content.key(element) for element in self.defined] + list(self.pools)
+        self.assertEqual([], [name for name, times in collections.Counter(names).items() if times > 1])
 
     def test_every_reference_is_there(self):
-        for element in list(self.pools.values()) + self.defined:
-            for found in element.iter():
-                if found.get("Ref"):
-                    self.assertTrue(found.get("Ref") in self.pools or found.get("Ref") in self.pieces, found.get("Ref"))
+        for found in [element for root in self.content.roots for element in root.iter() if element.get("Ref")]:
+            self.assertTrue(found.get("Ref") in self.pools or found.get("Ref") in self.content.structures, found.get("Ref"))
 
     def test_odds(self):
         for pool, spawner in {
@@ -165,15 +109,15 @@ class ConvertTests(unittest.TestCase):
                 "Highways": "Highway", "Industrial": "Industrial", "Warehouses": "Warehouse", "Pylons": "Powerline", "Dumpsters": "Dumpster",
                 "ServiceStations": "Service Station"}.items():
             with self.subTest(pool):
-                self.assertShares(self.meant(spawner), self.shares(pool))
-        self.assertAlmostEqual(4 / 11, sum(share for name, share in self.shares("Trains").items() if "Benches" in name))
+                self.assertShares(self.meant(spawner), self.content.shares(pool))
+        self.assertAlmostEqual(4 / 11, sum(share for name, share in self.content.shares("Trains").items() if "Benches" in name))
 
     def test_a_pool_in_a_pool_weighs_what_is_in_it(self):
         def written(pool):
             return {(entry.get("Ref") or entry.get("Prefab")).removeprefix(NPC): entry.get("Weight") for entry in self.pools[pool].findall("Entry")}
 
         def summed(pool, inner):
-            return next(self.weight(entry) for entry in self.pools[pool].findall("Entry") if entry.get("Ref") == inner)
+            return next(self.content.weight(entry) for entry in self.pools[pool].findall("Entry") if entry.get("Ref") == inner)
 
         # The pools share one scale, so none of them needs a Weight in the next.
         self.assertEqual({"DeckVehicles": None, "Antonio Vanderas #01": None, "Antonio Vanderas #02": None}, written("ParkedVehicles"))
@@ -195,7 +139,7 @@ class ConvertTests(unittest.TestCase):
             with self.subTest(pool):
                 meant = self.meant(spawner)
                 nothing = meant.pop(None)
-                self.assertShares({name: share / (1 - nothing) for name, share in meant.items()}, self.shares(pool))
+                self.assertShares({name: share / (1 - nothing) for name, share in meant.items()}, self.content.shares(pool))
         self.assertEqual(["FarmThings"], [name for name, pool in self.pools.items() if pool.get("NothingWeight")])
 
     def test_profiles(self):
@@ -238,9 +182,7 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual(18, len(higher))
         self.assertEqual({"Warehouse #01", "Pipe #02", "Rail Ballast 3A", "Rail Ballast 3C", "Rail Ballast 3D", "Rail Bridge 3B", "Rail Bridge 3C"}, set(others))
         # Each of the 18 is named in a comment.
-        comments = " ".join(" ".join(re.findall("<!--(.*?)-->", read(*path.split("/")).decode("utf-8"), re.S))
-                            for path in self.written if path.endswith(".xml") and path.startswith("Scrapyard/"))
-        comments = " ".join(comments.split())
+        comments = " ".join(comment for text in self.content.files.values() for comment in content.comments(text))
         self.assertEqual([], [name for name in higher if name not in comments])
 
     def test_track_of_a_set_joins(self):
@@ -284,7 +226,6 @@ class ConvertTests(unittest.TestCase):
 
     def test_facing(self):
         turned = {name[len(NPC):] for name, piece in self.pieces.items() if piece.get("Yaw") or piece.find("Up") is not None}
-        self.assertEqual(set(corrections.FACING), turned)
         for name in "Fence #01", "Fence #02", "Fence #03":
             self.assertEqual("90", self.pieces[NPC + name].get("Yaw"))
         # The first lies on its side, and the controls of the second disagree, which a Yaw doesn't settle.
@@ -373,23 +314,13 @@ class ConvertTests(unittest.TestCase):
 
     def test_notes_on_single_pieces(self):
         notes = collections.defaultdict(str)
-        for path in self.written:
-            if path.startswith("Scrapyard/Structures/"):
-                for note, name in re.findall(r"<!--((?:(?!-->).)*)-->\s*<(?:Entry|Structure) Prefab=\"\(NPC-SY\) ([^\"]*)", read(*path.split("/")).decode("utf-8"), re.S):
-                    notes[name] = " ".join(note.split())
+        for text in self.content.files.values():
+            for note, name in re.findall(r"<!--((?:(?!-->).)*)-->\s*<(?:Entry|Structure) Prefab=\"\(NPC-SY\) ([^\"]*)", text.decode("utf-8"), re.S):
+                notes[name] = " ".join(note.split())
         self.assertEqual({"Workshop #01", "Scav #01", "Shed Long #08", "Warehouse #01"}, {name for name in notes if "more than one Remote Control" in notes[name]})
         self.assertEqual({"Danger's Own #01", "Danger's Own #02", "FlyBy Knight #01", "Antonio Vanderas #03", "Red Jalopy #02", "Red Jalopy #04",
                           "Rust and Ready #01", "Hangar #04", "Hangar #07"}, {name for name in notes if "start empty" in notes[name]})
         self.assertIn("in place of the old 2.41 m", notes["Warehouse #01"])
-
-    def test_corrections_by_hand(self):
-        old, name = convert.Old.__new__(convert.Old), NPC + "Warehouse #02"
-        old.prefabs, old.bottoms, old.filled = self.prefabs, {name: -1.25}, set()
-        with unittest.mock.patch.object(convert.corrections, "LIMITS", {"Warehouse #02": ({"MaxHeightVariation": 3.5}, "A high floor.")}), \
-                unittest.mock.patch.object(convert.corrections, "GROUND_OFFSET", {"Warehouse #02": (-2, "Looks better.")}):
-            self.assertEqual(({"Prefab": name, "GroundOffset": "-2", "MaxHeightVariation": "3.5"}, [], ["Looks better.", "A high floor."]),
-                             convert.piece(old, name, None))
-        self.assertEqual("-1.25", convert.piece(old, name, None)[0]["GroundOffset"])
 
     def test_rougher_ground(self):
         # The ground comes up to half a metre over MaxHeightVariation, and must stay below what stands or lies on the piece.
@@ -406,17 +337,6 @@ class ConvertTests(unittest.TestCase):
         self.assertEqual("4", self.pieces[NPC + "Highway #01"].get("MaxHeightVariation"))
         self.assertIsNone(self.pieces[NPC + "Hangar #01"].get("MaxHeightVariation"))
 
-    def test_the_floor_sets_how_rough_the_ground_may_be(self):
-        old, name = convert.Old.__new__(convert.Old), NPC + "Warehouse #02"
-        old.prefabs, old.bottoms, old.filled = self.prefabs, {name: -1.25}, set()
-        for height, want in (3.75, "3.25"), (4.5, "4"), (10, "4"):
-            with unittest.mock.patch.object(convert.corrections, "FLOOR", {"Warehouse #02": (height, "The door is")}):
-                self.assertEqual(want, convert.piece(old, name, None)[0]["MaxHeightVariation"])
-
-    def test_two_hyphens_in_a_comment(self):
-        with self.assertRaises(ValueError):
-            convert._comment("a -- b", 0)
-
     # --- What is pinned to them -----------------------------------------------------------------
 
     def slots(self, short):
@@ -424,9 +344,7 @@ class ConvertTests(unittest.TestCase):
         found = []
         for slot in self.pieces[NPC + short].findall("Slot"):
             pinned = slot.find("Pinned")
-            names = [slot.get("Ref")] if slot.get("Ref") else [entry.get("Ref") for entry in slot.findall("Entry")]
-            pieces = {piece for name in names for piece in (self.shares(name) if name in self.pools else [name])}
-            found.append((pieces, tuple(float(pinned.find("Offset").get(axis) or 0) for axis in "xyz"), pinned))
+            found.append((set(self.content.drawn(slot)), tuple(float(pinned.find("Offset").get(axis) or 0) for axis in "xyz"), pinned))
         return found
 
     def test_who_has_slots(self):
@@ -444,7 +362,7 @@ class ConvertTests(unittest.TestCase):
                 self.assertEqual([], [entry.get("Weight") for entry in slot.findall("Entry") if entry.get("Weight")])
 
     def test_deck_vehicles(self):
-        parked, deck = self.shares("ParkedVehicles"), self.shares("DeckVehicles")
+        parked, deck = self.content.shares("ParkedVehicles"), self.content.shares("DeckVehicles")
         self.assertEqual({NPC + "Antonio Vanderas #01", NPC + "Antonio Vanderas #02"}, set(parked) - set(deck))
         self.assertEqual(set(), set(deck) - set(parked))
 
@@ -515,8 +433,8 @@ class ConvertTests(unittest.TestCase):
 
     def test_container_types(self):
         with open(os.path.join(OLD, "ContainerTypes.sbc"), "rb") as file:
-            self.assertTrue(file.read() == read("Data", "ContainerTypes.sbc"))
-        types = {element.text for element in ET.fromstring(read("Data", "ContainerTypes.sbc")).iter("SubtypeId")}
+            self.assertTrue(file.read() == content.read("Data", "ContainerTypes.sbc"))
+        types = {element.text for element in ET.fromstring(content.read("Data", "ContainerTypes.sbc")).iter("SubtypeId")}
         self.assertEqual(set(), {rule.get("Container") for rule in self.rules} - types)
 
 

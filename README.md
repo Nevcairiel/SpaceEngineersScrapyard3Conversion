@@ -6,7 +6,8 @@ old version for Modular Encounters Systems to the
 
 - `Content/` is the mod, exactly as it is uploaded. It has no scripts and
   needs the engine's core mod.
-- `tools/` has the script that wrote the pieces, and its tests.
+- `tools/` has the scripts that hold the mod to what was decided, their tests, and
+  the one that converted the pieces.
 - `docs/` has the [design](docs/2026-12-23-conversion-design.md), the plans and
   [what the check found](docs/pieces.md) about the pieces.
 
@@ -19,23 +20,28 @@ by itself**. They come next.
 It shares prefab ids with the engine's example mod, `ScrapyardExample`. Don't
 load the two together.
 
-## The script
+## The scripts
 
-`tools/convert.py` read the old mod once and wrote everything under `Content/`.
-From now on **the XML is the source** and is edited by hand. The script stays for
-reference. Running it again overwrites what was changed by hand.
-
-    python tools/convert.py --sy <the engine's folder> --game-data <the game's Content\Data folder> --old-mod <the old mod's folder>
-
-It needs Python 3.11 or later, no packages, and the old mod, which
-is in neither repository. What was decided by hand for a piece is in
-`tools/corrections.py`. The tests take the folders from the environment, here for
-PowerShell:
+**The XML under `Content/` is the source** and is edited by hand. The tests read it
+from there and hold it against the old mod: that every prefab is there, comes as
+often as it was meant to, stands as deep and faces the right way. Run them after
+every change:
 
     $env:SCRAPYARD_REPO = "<the engine's folder>"
     $env:SCRAPYARD_GAME_DATA = "<the game's Content\Data folder>"
     $env:SCRAPYARD_OLD_MOD = "<the old mod's folder>"
     python -m unittest discover -s tools/tests -t tools
+
+This is for PowerShell. They need Python 3.11 or later, no packages, and the old
+mod, which is in neither repository.
+
+`tools/content.py` reads the files for them, and for `tools/compare_measures.py`,
+which holds what the engine measured in the game against the prefabs. It says how
+it is used.
+
+`tools/convert.py` read the old mod once and wrote the pieces. It stays for
+reference, with what was decided by hand for a piece in `tools/corrections.py`.
+Don't run it again: it overwrites what was changed since.
 
 ## Checking the mod
 

@@ -282,8 +282,10 @@ GridMeasure = collections.namedtuple("GridMeasure", "large static parent blocks 
 
 
 class Measure:
-    def __init__(self, source, low, high, grids):
-        self.source, self.low, self.high, self.grids = source, low, high, grids
+    """low and high are the corners of the box the engine plans with, blocks those of the box around the blocks.
+    They are the same unless the structure has a Footprint."""
+    def __init__(self, source, low, high, grids, blocks=None):
+        self.source, self.low, self.high, self.grids, self.blocks = source, low, high, grids, blocks or (low, high)
 
     @property
     def size(self):
@@ -296,8 +298,7 @@ class Measure:
     def text(self, name):
         """As the engine's Measures.txt writes a structure."""
         lines = ["Structure " + name, "  oriented by: " + self.source]
-        # The footprint is the same as what was measured, as no piece has a Footprint of its own here.
-        lines += ["  %s: %s to %s" % (word, _text(self.low), _text(self.high)) for word in ("box", "measured")]
+        lines += ["  %s: %s to %s" % (word, _text(low), _text(high)) for word, (low, high) in (("box", (self.low, self.high)), ("measured", self.blocks))]
         lines.append("  blocks: %d, static: %s" % (sum(grid.blocks for grid in self.grids), "yes" if self.has_static else "no"))
         for g, grid in enumerate(self.grids):
             lines.append("  grid %d: %s, %s, parent %s, blocks %d of %d, %s, lowest %s" % (
@@ -307,12 +308,13 @@ class Measure:
         return "\n".join(lines) + "\n"
 
 
-def measure(prefab, yaw=None, up=None, forward=None, pivot=None):
+def measure(prefab, yaw=None, up=None, forward=None, pivot=None, footprint=None):
     """How the engine will stand the piece.
 
     yaw, or up and forward, are what the structure sets. A yaw turns the piece from the way it stands
-    without one, up and forward are on the main grid's own axes. pivot is the structure's Pivot, from
-    the middle of the bottom.
+    without one, up and forward are on the main grid's own axes. footprint is the structure's Footprint,
+    two corners from the middle of the bottom of the blocks, and takes the place of their box. pivot is its
+    Pivot, from the middle of the bottom of that box.
     """
     main = main_grid(prefab)
     if up is not None:
@@ -343,10 +345,13 @@ def measure(prefab, yaw=None, up=None, forward=None, pivot=None):
             bounds += _wheel(block, grid, placed, at) if block.type == "Wheel" else own
         boxes.append(box_of(points) if points else None)
 
-    low, high = box_of([corner for box in boxes if box for corner in box])
+    blocks = low, high = box_of([corner for box in boxes if box for corner in box])
     # A wheel counts for the pivot as the round thing it is, not as its cells.
     wheel_low, wheel_high = box_of(bounds)
     origin = ((wheel_low[0] + wheel_high[0]) / 2, wheel_low[1], (wheel_low[2] + wheel_high[2]) / 2)
+    if footprint is not None:
+        low, high = (add(origin, corner) for corner in footprint)
+        origin = ((low[0] + high[0]) / 2, low[1], (low[2] + high[2]) / 2)
     if pivot is not None:
         origin = add(origin, pivot)
 
@@ -358,7 +363,7 @@ def measure(prefab, yaw=None, up=None, forward=None, pivot=None):
         grids.append(GridMeasure(grid.large, grid.static, parents[g], len(kept), len(grid.blocks) + grid.unknown, any(block.computer for block in kept),
                                  minus(box[0], origin), minus(box[1], origin), then(grid.rotation, to_piece),
                                  minus(turn(grid.position, to_piece), origin)))
-    return Measure(source, minus(low, origin), minus(high, origin), grids)
+    return Measure(source, minus(low, origin), minus(high, origin), grids, tuple(minus(corner, origin) for corner in blocks))
 
 
 def _wheel(block, grid, placed, at):

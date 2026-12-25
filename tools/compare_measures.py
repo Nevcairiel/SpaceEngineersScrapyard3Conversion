@@ -1,14 +1,16 @@
-"""Holds what the script works out from the prefab files against what the engine measured in the game.
+"""Holds what the script works out from the files under Content/ against what the engine measured in the game.
 
-    python tools/compare_measures.py <Measures.txt> [<Pieces.txt>] --sy ... --game-data ... --old-mod ...
+    python tools/compare_measures.py <Measures.txt> [<Pieces.txt>] [<Clusters.txt>] --sy ... --game-data ... --old-mod ...
 
-Both files come from SY's tools/Check-Content.ps1. Ends with 1 if anything differs. Pieces that come apart
-in another number of parts than the script counts are told as well, except for those in KNOWN_PARTS.
+The files come from SY's tools/Check-Content.ps1. Ends with 1 if anything differs. Pieces that come apart
+in another number of parts than the script counts are told as well, except for those in KNOWN_PARTS. In
+Pieces.txt every structure has to be there, in Clusters.txt not.
 """
+import os
 import re
 import sys
 
-import convert
+import content
 import old_mod
 import prefab_measure
 
@@ -35,12 +37,23 @@ KNOWN_PARTS = {
 }
 
 
-def script_text(old, name):
-    """The piece as the engine's Measures.txt has it."""
-    return prefab_measure.measure(old.prefabs[name], **convert.turned(name[len(convert.NPC):])).text("Scrapyard/" + name)
+class Pieces:
+    """The structures of a mod with the prefabs they stand for."""
+    def __init__(self, mod, game_data):
+        self.structures, self.id = mod.structures, mod.manifest.get("Id")
+        files, blocks = mod.prefab_files(), prefab_measure.read_blocks(game_data)
+        self.prefabs = {name: prefab_measure.load(files[name], blocks) for name in mod.prefabs}
+
+    def prefab(self, name):
+        return self.prefabs[self.structures[name].get("Prefab")]
 
 
-def differences(old, measures):
+def script_text(pieces, name):
+    """The structure as the engine's Measures.txt has it."""
+    return prefab_measure.measure(pieces.prefab(name), **content.stands(pieces.structures[name])).text(pieces.id + "/" + name)
+
+
+def differences(pieces, measures):
     """A line for everything in Measures.txt that is not what the script has."""
     engine = {}
     for line in measures.splitlines():
@@ -49,12 +62,12 @@ def differences(old, measures):
             engine[name] = []
         elif line.strip():
             engine[name].append(line.rstrip())
-    found = [name + ": not a piece of the script" for name in engine if name not in old.prefabs]
-    for name in old.prefabs:
+    found = [name + ": not a structure of the mod" for name in engine if name not in pieces.structures]
+    for name in pieces.structures:
         if name not in engine:
             found.append(name + ": not measured by the engine")
             continue
-        script = script_text(old, name).splitlines()[1:]
+        script = script_text(pieces, name).splitlines()[1:]
         if len(script) != len(engine[name]):
             found.append("%s: the engine has %d lines, the script %d" % (name, len(engine[name]), len(script)))
             continue
@@ -65,27 +78,28 @@ def differences(old, measures):
     return found
 
 
-def parts(old, pieces):
-    """A line for every piece in Pieces.txt that came into another number of parts than the script counts."""
+def parts(pieces, lines, every=True):
+    """A line for every piece in Pieces.txt or Clusters.txt that came into another number of parts than the script counts,
+    and with every for each that is not there."""
     came = {}
-    for line in pieces.splitlines():
+    for line in lines.splitlines():
         match = PIECE.match(line)
         if match:
             came.setdefault(match.group(1), set()).add(int(match.group(2)))
-    found = [name + ": never spawned" for name in old.prefabs if name not in came]
+    found = [name + ": never spawned" for name in pieces.structures if name not in came] if every else []
     for name, counts in came.items():
-        if name not in old.prefabs:
+        if name not in pieces.structures:
             continue
-        known = KNOWN_PARTS.get(name[len(convert.NPC):])
-        want = known[0] if known else prefab_measure.parts(old.prefabs[name])
+        known = KNOWN_PARTS.get(pieces.structures[name].get("Prefab")[len(content.NPC):])
+        want = known[0] if known else prefab_measure.parts(pieces.prefab(name))
         says = "%d are known" if known else "the script counts %d"
         found += [("%s: came into %d parts, " + says) % (name, count, want) for count in sorted(counts) if count != want]
     return found
 
 
-def other_block(old):
-    """The pieces the engine turns by another block than the old mod did, unless corrections.py turns them."""
-    return sorted(name for name, prefab in old.prefabs.items()
+def other_block(pieces):
+    """The prefabs the engine turns by another block than the old mod did, unless their structure says how they stand."""
+    return sorted(name for name, prefab in pieces.prefabs.items()
                   if prefab_measure.old_control(prefab)[1] is not prefab_measure.new_control(prefab)[1])
 
 
@@ -98,11 +112,13 @@ def main():
     files = [argument for argument in sys.argv[1:] if argument.lower().endswith(".txt")]
     if not files:
         raise SystemExit(__doc__)
-    _, game_data, folder = old_mod.folders()
-    old = convert.Old(folder, game_data)
-    found = differences(old, _read(files[0])) + (parts(old, _read(files[1])) if len(files) > 1 else [])
-    print("\n".join(found + ["%d pieces, %d differences" % (len(old.prefabs), len(found))]))
-    print("turned by another block than in the old mod: " + ", ".join(name[len(convert.NPC):] for name in other_block(old)))
+    _, game_data, _ = old_mod.folders()
+    pieces = Pieces(content.Content(), game_data)
+    found = differences(pieces, _read(files[0]))
+    for path in files[1:]:
+        found += parts(pieces, _read(path), every=os.path.basename(path).lower() != "clusters.txt")
+    print("\n".join(found + ["%d structures, %d differences" % (len(pieces.structures), len(found))]))
+    print("turned by another block than in the old mod: " + ", ".join(name[len(content.NPC):] for name in other_block(pieces)))
     sys.exit(1 if found else 0)
 
 

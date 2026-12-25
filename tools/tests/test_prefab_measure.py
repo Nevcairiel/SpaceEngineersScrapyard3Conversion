@@ -164,6 +164,22 @@ class PrefabMeasureTests(unittest.TestCase):
         self.assertEqual(prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, 0, 0)).text("a"),
                          prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, .5, 0)).text("a"))
 
+    def test_a_footprint_takes_the_place_of_the_box(self):
+        # The rails of the track, without the ballast that reaches out under them. The box is 17.5 by 27.5 m.
+        track = self.prefab("Rail Ballast 1D")
+        plain = prefab_measure.measure(track)
+        rails = prefab_measure.measure(track, footprint=((-8.75, 0, -11.96), (8.75, 3, 8.04)))
+        for want, got in zip((-8.75, 0, -10, 8.75, 3, 10), rails.low + rails.high):
+            self.assertAlmostEqual(want, got)
+        # The pivot is in the middle of the new box, 1.96 m further forward, so all blocks lie that much further back.
+        for before, now in zip(plain.blocks + tuple(grid.position for grid in plain.grids), rails.blocks + tuple(grid.position for grid in rails.grids)):
+            for want, got in zip((0, 0, 1.96), prefab_measure.minus(now, before)):
+                self.assertAlmostEqual(want, got)
+        # A Pivot counts from there.
+        moved = prefab_measure.measure(track, footprint=((-8.75, 0, -11.96), (8.75, 3, 8.04)), pivot=(1, 0, 0))
+        self.assertAlmostEqual(-9.75, moved.low[0])
+        self.assertAlmostEqual(-1, moved.blocks[0][0] - rails.blocks[0][0])
+
     def test_parts(self):
         self.assertEqual(32, sum(prefab_measure.parts(prefab) > 1 for prefab in self.prefabs.values()))
         self.assertEqual(3, prefab_measure.parts(self.prefab("Shed Long #05")))

@@ -66,8 +66,13 @@ def read_spawners(old):
 
 def prefab_files(old):
     """Prefab id -> file, without those of the helper groups."""
+    return prefab_files_in(os.path.join(old, "Prefabs", "Planetary"))
+
+
+def prefab_files_in(folder):
+    """The same of the folders in one."""
     files = {}
-    for path in sorted(glob.glob(os.path.join(old, "Prefabs", "Planetary", "*", "*.sbc"))):
+    for path in sorted(glob.glob(os.path.join(folder, "*", "*.sbc"))):
         if os.path.basename(os.path.dirname(path)) in HELPER_FOLDERS:
             continue
         element = ET.parse(path).getroot().find("./Prefabs/Prefab/Id")
