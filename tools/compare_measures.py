@@ -3,10 +3,9 @@
     python tools/compare_measures.py <Measures.txt> [<Pieces.txt>] [<Clusters.txt>] --sy ... --game-data ... --old-mod ...
 
 The files come from SY's tools/Check-Content.ps1. Ends with 1 if anything differs. Pieces that come apart
-in another number of parts than the script counts are told as well, except for those in KNOWN_PARTS. In
-Pieces.txt every structure has to be there, in Clusters.txt not.
+in another number of parts than the script counts are told as well, except for those in KNOWN_PARTS. Every
+structure has to be in one of the two files with pieces.
 """
-import os
 import re
 import sys
 
@@ -78,15 +77,15 @@ def differences(pieces, measures):
     return found
 
 
-def parts(pieces, lines, every=True):
-    """A line for every piece in Pieces.txt or Clusters.txt that came into another number of parts than the script counts,
-    and with every for each that is not there."""
+def parts(pieces, lines):
+    """A line for every piece in Pieces.txt or Clusters.txt that came into another number of parts than the
+    script counts, and for every structure that is not in them."""
     came = {}
     for line in lines.splitlines():
         match = PIECE.match(line)
         if match:
             came.setdefault(match.group(1), set()).add(int(match.group(2)))
-    found = [name + ": never spawned" for name in pieces.structures if name not in came] if every else []
+    found = [name + ": never spawned" for name in pieces.structures if name not in came]
     for name, counts in came.items():
         if name not in pieces.structures:
             continue
@@ -114,9 +113,7 @@ def main():
         raise SystemExit(__doc__)
     _, game_data, _ = old_mod.folders()
     pieces = Pieces(content.Content(), game_data)
-    found = differences(pieces, _read(files[0]))
-    for path in files[1:]:
-        found += parts(pieces, _read(path), every=os.path.basename(path).lower() != "clusters.txt")
+    found = differences(pieces, _read(files[0])) + (parts(pieces, "\n".join(map(_read, files[1:]))) if len(files) > 1 else [])
     print("\n".join(found + ["%d structures, %d differences" % (len(pieces.structures), len(found))]))
     print("turned by another block than in the old mod: " + ", ".join(name[len(content.NPC):] for name in other_block(pieces)))
     sys.exit(1 if found else 0)

@@ -70,6 +70,11 @@ class RolledTests(unittest.TestCase):
         self.assertRolls({"anchor entries": 2, "slot 1 Vehicles": 1.5 * .5, "slot 1 FarmThings": 1.5 * 1},
                          '<Anchor Count="3"><Line /><Entry Ref="Hangar" /><Entry Ref="Barn" /></Anchor>')
 
+    def test_slots_of_the_same_name_are_one(self):
+        # Both have a slot 1 to the same pool, as the pieces of a railway name the same track.
+        self.assertRolls({"slot 1 FarmThings": .5 * 2 * .5 + .5 * 3 * .5},
+                         '<Anchor><Entry Ref="Barn" /><Entry Prefab="Shed"><Slot Ref="FarmThings" Count="3" /></Entry></Anchor>')
+
     def test_anchors_that_give_nothing(self):
         for anchor, bad in {'<Anchor Ref="FarmThings" />': ["T"], '<Anchor Ref="Outer" />': ["T"], '<Anchor><Entry Ref="Truck" /><Entry Ref="FarmThings" /></Anchor>': ["T"],
                             '<Anchor Ref="Vehicles" />': [], '<Anchor Ref="FarmThings" Count="2"><Line /></Anchor>': []}.items():

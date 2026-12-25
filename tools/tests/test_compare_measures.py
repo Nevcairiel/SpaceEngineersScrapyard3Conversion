@@ -52,10 +52,10 @@ class CompareMeasuresTests(unittest.TestCase):
     def test_parts_in_clusters(self):
         line = "%s, theme Farm seed 6, place 59, slope 0.0°, piece %d %s: moved 0.50 m, turned 0.0°, blocks 509 then 509, parts %d"
         fine = [line % (HANGAR, 0, HANGAR, 1), line % (HANGAR, 3, FENCE, 1)]
-        # The shed is not there, which only Pieces.txt has to have.
-        self.assertEqual([], compare_measures.parts(self.pieces, "\n".join(fine), every=False))
-        self.assertEqual([FENCE + ": came into 2 parts, the script counts 1"],
-                         compare_measures.parts(self.pieces, "\n".join(fine + [line % (SHED, 2, FENCE, 2)]), every=False))
+        # The shed finds no place by itself, and stands in a cluster only.
+        fine += [SHED + ": no place, slope 9° OVER: no place", line % (HANGAR, 2, SHED, 3)]
+        self.assertEqual([], compare_measures.parts(self.pieces, "\n".join(fine)))
+        self.assertEqual([FENCE + ": came into 2 parts, the script counts 1"], compare_measures.parts(self.pieces, "\n".join(fine + [line % (SHED, 2, FENCE, 2)])))
 
     def test_a_second_structure_of_a_prefab(self):
         run = ET.fromstring('<Structure Id="PlainFence" Prefab="%s" Yaw="90"><Footprint><Min x="-1" y="0" z="-4" /><Max x="1" y="3" z="0" /></Footprint></Structure>' % FENCE)
