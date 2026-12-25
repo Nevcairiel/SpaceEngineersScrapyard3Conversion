@@ -35,9 +35,10 @@ every change:
 This is for PowerShell. They need Python 3.11 or later, no packages, and the old
 mod, which is in neither repository.
 
-`tools/content.py` reads the files for them, and for `tools/compare_measures.py`,
-which holds what the engine measured in the game against the prefabs. It says how
-it is used.
+`tools/content.py` reads the files for them, and for two scripts that take what the
+content check wrote. `tools/compare_measures.py` holds what the engine measured
+against the prefabs, and `tools/compare_themes.py` how often it rolled a piece
+against the odds in the XML. Both say how they are used.
 
 `tools/convert.py` read the old mod once and wrote the pieces. It stays for
 reference, with what was decided by hand for a piece in `tools/corrections.py`.

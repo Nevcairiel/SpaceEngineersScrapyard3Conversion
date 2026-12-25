@@ -12,6 +12,7 @@ import old_mod
 
 CONTENT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Content")
 NPC = "(NPC-SY) "
+PLACEMENTS = ("Scatter", "Pinned", "Line")
 
 
 def read(*path, folder=CONTENT):
@@ -102,6 +103,75 @@ class Content:
                 for name, share in (self.shares(entry.get("Ref"), must) if entry.get("Ref") else {key(entry): 1}).items():
                     shares[name] += share * weight / total
         return shares
+
+    # --- Slots ----------------------------------------------------------------------------------
+
+    def value(self, slot, name, default=None):
+        """An attribute of a slot, or of its profile where the slot has none."""
+        profile = self.slot_profiles[slot.get("Profile")] if slot.get("Profile") else {}
+        return slot.get(name) or profile.get(name) or default
+
+    def placement(self, slot):
+        """The element that places a slot, its own or its profile's. None is a scatter without values."""
+        of = [slot] + ([self.slot_profiles[slot.get("Profile")]] if slot.get("Profile") else [])
+        return next((holder.find(tag) for holder in of for tag in PLACEMENTS if holder.find(tag) is not None), None)
+
+    def is_line(self, slot):
+        placement = self.placement(slot)
+        return placement is not None and placement.tag == "Line"
+
+    def _pieces(self, slot, anchor=False):
+        """Structure -> how many of them the slot gives, on average. None is nothing."""
+        low, _, high = self.value(slot, "Count", "1").partition("-")
+        counts = range(int(low), int(high or low) + 1)
+        # An anchor and the first piece of a line are always there, if the slot has any piece at all.
+        firsts = sum(1 for count in counts if count) / len(counts) if anchor or self.is_line(slot) else 0
+        chance = float(self.value(slot, "Chance", 1))
+        pieces = collections.Counter()
+        for times, must in (firsts, True), (sum(counts) / len(counts) - firsts, False):
+            if times:
+                for name, share in self.drawn(slot, must).items():
+                    pieces[name] += chance * times * share
+        return pieces
+
+    def rolled(self, theme):
+        """Slot -> how many pieces it rolls in a cluster of the theme, on average, by the names in Themes.txt.
+
+        The slots of its structures count with it, and those of the same name are one. An anchor counts
+        only if it is a line, less the piece that starts it. Conditions are taken as met.
+        """
+        rolled, theme = collections.Counter(), self.themes[theme]
+        anchor = theme.find("Anchor")
+        pieces = self._pieces(anchor, anchor=True)
+        if self.is_line(anchor):
+            rolled["anchor " + _shown(anchor)] = _given(pieces) - 1
+        self._under(pieces, rolled)
+        self._add(theme, 1, rolled)
+        return dict(rolled)
+
+    def _add(self, owner, times, rolled):
+        for number, slot in enumerate(owner.findall("Slot"), 1):
+            pieces = collections.Counter({name: times * count for name, count in self._pieces(slot).items()})
+            rolled["slot %d %s" % (number, _shown(slot))] += _given(pieces)
+            self._under(pieces, rolled)
+
+    def _under(self, pieces, rolled):
+        for name, times in pieces.items():
+            if name is not None:
+                self._add(self.structures[name], times, rolled)
+
+    def anchors_that_give_nothing(self):
+        """The themes the engine refuses, as their anchor can come to nothing. A line is fine: its first piece is always one."""
+        return [name for name, theme in self.themes.items()
+                if not self.is_line(theme.find("Anchor")) and self.drawn(theme.find("Anchor"))[None]]
+
+
+def _shown(slot):
+    return slot.get("Ref") or "entries"
+
+
+def _given(pieces):
+    return sum(count for name, count in pieces.items() if name is not None)
 
 
 def comments(text):
