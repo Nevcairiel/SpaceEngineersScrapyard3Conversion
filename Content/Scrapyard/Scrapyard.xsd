@@ -370,7 +370,7 @@
     </xs:attribute>
     <xs:attribute name="Required">
       <xs:annotation>
-        <xs:documentation>Makes successful placement necessary for the parent to stand. Input — true or false. Applies when the slot omits Required. Omission — false. Invalid input — An invalid profile cannot supply values to its users. Example Required="true".</xs:documentation>
+        <xs:documentation>Makes successful placement necessary for the parent to stand. Input — true or false. One placed piece of the slot is enough. Applies when the slot omits Required. Omission — false. Invalid input — An invalid profile cannot supply values to its users. Example Required="true".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -830,7 +830,7 @@
     </xs:attribute>
     <xs:attribute name="Required">
       <xs:annotation>
-        <xs:documentation>Makes successful placement necessary for the parent to stand. Input — true or false. Applies when the slot omits Required. Omission — false. Invalid input — An invalid profile cannot supply values to its users. Example Required="false".</xs:documentation>
+        <xs:documentation>Makes successful placement necessary for the parent to stand. Input — true or false. One placed piece of the slot is enough. Applies when the slot omits Required. Omission — false. Invalid input — An invalid profile cannot supply values to its users. Example Required="false".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1903,7 +1903,7 @@
     </xs:attribute>
     <xs:attribute name="Required">
       <xs:annotation>
-        <xs:documentation>Makes successful placement necessary for the parent to stand. Input — true or false. An unreadable Required counts as true. If Required is omitted and the named profile is malformed or missing, the slot also counts as required. Omission — Try the slot profile, then false. Invalid input — An invalid optional slot is dropped. A failed required slot removes its owner, including a theme extended by its own mod. In another mod's extension it removes that extension's slots together. Example Required="true".</xs:documentation>
+        <xs:documentation>Makes successful placement necessary for the parent to stand. Input — true or false. One placed piece of the slot is enough. An unreadable Required counts as true. If Required is omitted and the named profile is malformed or missing, the slot also counts as required. Omission — Try the slot profile, then false. Invalid input — An invalid optional slot is dropped. A failed required slot removes its owner, including a theme extended by its own mod. In another mod's extension it removes that extension's slots together. Example Required="true".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2004,7 +2004,7 @@
     </xs:attribute>
     <xs:attribute name="Required">
       <xs:annotation>
-        <xs:documentation>Makes successful placement necessary for the parent to stand. Input — true or false. An unreadable Required counts as true. If Required is omitted and the named profile is malformed or missing, the slot also counts as required. Omission — Try the slot profile, then false. Invalid input — An invalid optional slot is dropped. A failed required slot removes its owner, including a theme extended by its own mod. In another mod's extension it removes that extension's slots together. Example Required="true".</xs:documentation>
+        <xs:documentation>Makes successful placement necessary for the parent to stand. Input — true or false. One placed piece of the slot is enough. An unreadable Required counts as true. If Required is omitted and the named profile is malformed or missing, the slot also counts as required. Omission — Try the slot profile, then false. Invalid input — An invalid optional slot is dropped. A failed required slot removes its owner, including a theme extended by its own mod. In another mod's extension it removes that extension's slots together. Example Required="true".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2105,7 +2105,7 @@
     </xs:attribute>
     <xs:attribute name="Required">
       <xs:annotation>
-        <xs:documentation>Makes successful placement necessary for the parent to stand. Input — true or false. An unreadable Required counts as true. If Required is omitted and the named profile is malformed or missing, the slot also counts as required. Omission — Try the slot profile, then false. Invalid input — An invalid optional slot is dropped. A failed required slot removes its owner, including a theme extended by its own mod. In another mod's extension it removes that extension's slots together. Example Required="true".</xs:documentation>
+        <xs:documentation>Makes successful placement necessary for the parent to stand. Input — true or false. One placed piece of the slot is enough. An unreadable Required counts as true. If Required is omitted and the named profile is malformed or missing, the slot also counts as required. Omission — Try the slot profile, then false. Invalid input — An invalid optional slot is dropped. A failed required slot removes its owner, including a theme extended by its own mod. In another mod's extension it removes that extension's slots together. Example Required="true".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2294,7 +2294,7 @@
     <xs:all>
       <xs:element name="Offset" type="Line_OffsetType" minOccurs="0">
         <xs:annotation>
-          <xs:documentation>Horizontal position of the first piece in the parent's frame. Excludes Distance. Forbidden on anchors. Height is ignored. Omission — Supply Distance unless this is an anchor. Invalid input — The line is invalid. Example &lt;Offset x="6" z="2" /&gt;</xs:documentation>
+          <xs:documentation>Horizontal position of the first piece in the parent's frame. Excludes Distance. Forbidden on anchors. Height is ignored. When the first piece finds no room there, the later ones are still tried at their places. Omission — Supply Distance unless this is an anchor. Invalid input — The line is invalid. Example &lt;Offset x="6" z="2" /&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:all>
@@ -2427,7 +2427,7 @@
     <xs:all>
       <xs:element name="Offset" type="Line_OffsetType" minOccurs="0">
         <xs:annotation>
-          <xs:documentation>Horizontal position of the first piece in the parent's frame. Excludes Distance. Forbidden on anchors. Height is ignored. Omission — Supply Distance unless this is an anchor. Invalid input — The line is invalid. Example &lt;Offset x="6" z="2" /&gt;</xs:documentation>
+          <xs:documentation>Horizontal position of the first piece in the parent's frame. Excludes Distance. Forbidden on anchors. Height is ignored. When the first piece finds no room there, the later ones are still tried at their places. Omission — Supply Distance unless this is an anchor. Invalid input — The line is invalid. Example &lt;Offset x="6" z="2" /&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:all>

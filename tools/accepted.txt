@@ -29,6 +29,7 @@
 
 # Aircraft that stand on a point or an edge, and tip until they lie.
 (NPC-SY) FlyBy Knight #02: moved up to 2 | it stands on an edge and tips over
+(NPC-SY) WRK-2 Rusty Berry #03: turned up to 40 | its skids are narrow and its weight is high, and on a steep slope it can tip over
 (NPC-SY) WRK-6 Rusty Bird #01: turned up to 21 | it stands on an edge and tips over
 (NPC-SY) WRK-6 Rusty Bird #01: still moving up to 2 | it rests on an edge at first, and in some checks is just tipping over when they look
 (NPC-SY) Rusty Beeriev Plane 01: turned up to 45 | it stands on a point and tips over
@@ -44,6 +45,7 @@
 # Vehicles without all of their wheels, which lean to where one is missing.
 (NPC-SY) Construction Scout 01: turned up to 19 | it has wheels at some corners only and leans
 (NPC-SY) Cool Bus #02: turned up to 23 | it has wheels at some corners only and leans
+(NPC-SY) Flatliner #01: turned up to 18 | it has wheels on the right side only and leans
 (NPC-SY) Flatliner #06: turned up to 18 | it has wheels on the right side only and leans
 (NPC-SY) Flatliner #07: turned up to 17 | it has wheels on the right side only and leans
 (NPC-SY) Locust Recon Buggy #01: turned up to 19 | it has wheels at some corners only and leans
@@ -163,14 +165,14 @@
 
 # Pieces that find no room more often than one in five times. The bounds are 5 points over what the check of 25 December 2026 found, as
 # the same content gives the same figures. docs/themes.md has what was tried.
-Theme Trains > slot 1 RailTrack1: no room up to 57 | a line has one try at each place, and none after a first piece that fails
-Theme Trains > slot 1 RailTrack2: no room up to 80 | a line has one try at each place, and none after a first piece that fails
-Theme Trains > slot 1 RailTrack3: no room up to 75 | a line has one try at each place, and none after a first piece that fails
-Theme Trains > slot 1 RailTrack4: no room up to 57 | a line has one try at each place, and none after a first piece that fails
-Theme Trains > slot 1 BridgeTrack1: no room up to 68 | a line has one try at each place, and none after a first piece that fails
-Theme Trains > slot 1 BridgeTrack2: no room up to 61 | a line has one try at each place, and none after a first piece that fails
-Theme Trains > slot 1 BridgeTrack3: no room up to 55 | a line has one try at each place, and none after a first piece that fails
-Theme Pipeline > slot 1 PipeRun: no room up to 43 | a line has one try at each place, and none after a first piece that fails
+Theme Trains > slot 1 RailTrack1: no room up to 55 | a line has one try at each place, and the ground is often too uneven there
+Theme Trains > slot 1 RailTrack2: no room up to 76 | a line has one try at each place, and the ground is often too uneven there
+Theme Trains > slot 1 RailTrack3: no room up to 71 | a line has one try at each place, and the ground is often too uneven there
+Theme Trains > slot 1 RailTrack4: no room up to 53 | a line has one try at each place, and the ground is often too uneven there
+Theme Trains > slot 1 BridgeTrack1: no room up to 65 | a line has one try at each place, and the ground is often too uneven there
+Theme Trains > slot 1 BridgeTrack2: no room up to 56 | a line has one try at each place, and the ground is often too uneven there
+Theme Trains > slot 1 BridgeTrack3: no room up to 50 | a line has one try at each place, and the ground is often too uneven there
+Theme Pipeline > slot 1 PipeRun: no room up to 40 | a line has one try at each place, and the ground is often too uneven there
 Theme PowerLine > anchor Pylons: no room up to 52 | a line has one try at each place, and the ground is often too uneven there
 Theme Industrial > slot 1 Warehouses: no room up to 60 | a warehouse is large and stands on 2 m of height difference at most
 Theme Industrial > slot 3 Pylons: no room up to 42 | only the first of its line has more than one try, and the ground is often too uneven for the others

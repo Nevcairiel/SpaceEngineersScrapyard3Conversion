@@ -109,9 +109,10 @@ where these were larger.
 | Rail Ballast 2C | The buffers of its two wagons are built 0.43 m into each other. In one of 35 spawns they burst: 31 of 1746 blocks were lost, and parts flew 15.4 m | Move one wagon by half a metre |
 | Excavator #02 | Its shovel lies close against its body. In some checks a block or two broke off as it settled | Fine as it is |
 | Flatliner #01, #04 and #07, laid on their side | Now and then roll on over the edge of their narrow side, see above | Fine for a wreck. Otherwise more `Weight` for the pose as built |
-| Construction Scout 01, Cool Bus #02, Flatliner #06 and #07, Locust Recon Buggy #01, Scav #01, Skuda #03, Tom Cruiser #02 and #03, Tractor and Cultivator, Till All Are One #02, Quad Bike 02 | Lean by 15° to 34°, as wheels are missing | Fine for a wreck. Otherwise the missing wheels |
+| Construction Scout 01, Cool Bus #02, Flatliner #01, #06 and #07, Locust Recon Buggy #01, Scav #01, Skuda #03, Tom Cruiser #02 and #03, Tractor and Cultivator, Till All Are One #02, Quad Bike 02 | Lean by 15° to 34°, as wheels are missing | Fine for a wreck. Otherwise the missing wheels |
 | Till All Are One #02 | Also rolls down a steep slope, 12.4 m at most, and was still rolling then | A lower `MaxSlope`, without an edit |
 | Rusty Beeriev Plane 01 to 04, WRK-6 Rusty Bird #01, FlyBy Knight #02 | Stand on a point or an edge and tip over. Broken off parts of the planes slide up to 39 m, Plane 01 can lose 8 of its 1863 blocks and Plane 03 one of its 1345 | Build them lying down |
+| WRK-2 Rusty Berry #03 | Tipped over by 27° in one of three spawns at the same place, on a slope of 12°. Its skids are 2.5 m apart and its weight is 2.7 m up | Fine for a wreck |
 | Warehouse #03a to #03c | Lose 1 to 4 blocks, as their two loose shelves are built 0.13 m into the floor | Raise the shelves |
 | Rail Bridge 1A and 1B | One of the loose wrecks on them slides up to 4.4 m | Fine as it is |
 

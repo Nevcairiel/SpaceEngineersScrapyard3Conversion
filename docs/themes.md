@@ -86,8 +86,8 @@ What didn't help was taken back: warehouses and tower cranes up to 80 m away, an
 
 | Slot | No room | Why | What would help |
 | --- | --- | --- | --- |
-| `Trains`, the track | 50 to 75 % | See the table above. A place without more track is still a bit of railway | *For part 3* |
-| `Pipeline`, `PipeRun` | 38 % | One try for each place in a line, and none after a first that fails | *For part 3* |
+| `Trains`, the track | 50 to 75 %, since part 3 45 to 71 % | See the table above. A place without more track is still a bit of railway | *For part 3* |
+| `Pipeline`, `PipeRun` | 38 %, since part 3 35 % | One try for each place in a line | *For part 3* |
 | `PowerLine`, `Pylons` | 47 % | One try for each place in a line | *For part 3*. Perhaps a shorter `Gap` |
 | `Industrial`, `Pylons` | 37 % | The first has eight tries, and each after it one | *For part 3* |
 | `Silo`, `Fences` | 21 % | The same | *For part 3* |
@@ -134,11 +134,12 @@ warning and every figure over a limit has a reason in `tools/accepted.txt`.
 
 What the engine could do better, to be decided in part 3. Nothing of it was changed in part 2.
 
-- **A line whose first piece fails is dropped whole.** Every later piece that fails only leaves a hole. In the
+- **A line whose first piece failed was dropped whole.** Every later piece that failed only left a hole. In the
   clusters of 25 December 2026 (run `2026-12-25T10:49:33`) 41 pieces of track were missing: 18 had too uneven
-  ground of their own, and 23 were never tried, as the first of their line had failed. A line with an `Offset`
-  could go on to its later places. It would then have a hole right after the piece it starts from. Hendrik put
-  this off to part 3 on 25 December 2026.
+  ground of their own, and 23 were never tried, as the first of their line had failed. Done since, as Hendrik
+  chose: a line with an `Offset` goes on to its later places, with a hole beside the piece it starts from. In the
+  1000 jobs of each theme (run `2026-12-25T21:49:16`) 421 of 966 pieces of track stood instead of 384, and 1950 of
+  2996 pipes instead of 1872. It is not more, as ground that is too uneven for one piece mostly is so for the next.
 - **The site and the direction are chosen by the anchor alone,** without a look at whether a line fits there.
   Several directions could be tried, and the one kept where most of the line stands.
 - **How long a job looks for a site.** On average it tried 6 candidates for a lone wreck, 9 to 14 for most places,
