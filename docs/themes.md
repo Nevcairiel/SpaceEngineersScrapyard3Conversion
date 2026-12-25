@@ -111,3 +111,6 @@ What the engine could do better, to be decided in part 3. Nothing of it is chang
   Several directions could be tried, and the one kept where most of the line stands.
 - **Each piece of a line takes its height from its own ground, and static ones stand upright.** So track on a slope
   goes in steps. The pieces of a line could share one height or slope.
+- **A piece could lie in several ways, and a slot could face several ways.** A car upright or on its side, and a
+  vehicle in a hangar facing either end. Hendrik chose how on 25 December 2026, see the
+  [design](https://github.com/Nevcairiel/SpaceEngineersScrapyard3/blob/master/docs/plans/2026-12-25-poses-design.md).
