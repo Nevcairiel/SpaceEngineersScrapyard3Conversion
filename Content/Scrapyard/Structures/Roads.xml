@@ -42,8 +42,8 @@
     <!--
       Each goes on to its right with two to five more. Offset is where the middle of the next one
       stands: half of this pipe and half of the next, which is 25 m long. The engine never
-      leaves out the first piece of a line, so that one is always a pipe. One in five of the others is a
-      gap, as long as the pipe before it.
+      draws nothing for the first piece of a line, so that one is always a pipe. One in five of the
+      others is a gap, as long as the pipe before it.
     -->
     <Entry Prefab="(NPC-SY) Pipe #01" GroundOffset="-1.22" MaxHeightVariation="4">
       <Slot Ref="PipeRun" Count="2-5">

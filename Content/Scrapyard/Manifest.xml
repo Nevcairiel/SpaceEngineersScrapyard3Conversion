@@ -87,8 +87,8 @@
   -->
   <SlotProfile Id="MaybeShed" Chance="0.2073"><Scatter Distance="10-20" /></SlotProfile>
   <!--
-    A wreck that somebody left there. By the old list one comes in 7.1 % of the places, and the rest
-    stood for none.
+    A wreck that somebody left there. In the old list the vehicles had 23 parts of 323, and the rest
+    stood for none. So one comes in 7.1 % of the places.
   -->
   <SlotProfile Id="RareVehicle" Chance="0.0712"><Scatter Distance="5-15" /></SlotProfile>
   <!--
@@ -100,7 +100,8 @@
   <SlotProfile Id="YardFence" Count="4"><Line Distance="10-40" Direction="90" FaceParent="true" /></SlotProfile>
   <!--
     Two or three pylons that pass the place. A line runs along the forward of its first piece. That one
-    faces the anchor and is turned a quarter from there, so that the line doesn't run into the buildings.
+    faces the anchor and is turned a quarter from there, so that the line goes past the anchor and
+    not into it.
   -->
   <SlotProfile Id="PassingPowerLine" Count="2-3">
     <Line Distance="20-60" FaceParent="true" Yaw="90" Gap="40-60" />
@@ -111,7 +112,7 @@
     lists a piece on ballast was meant to have another in two of three cases and a bridge in one of two,
     and only one. Offset is where the first new piece stands, from middle to middle: far enough that
     its rails begin where those of the other piece end. It is along -z, as -z is forward.
-    Each set has other lengths, so each has a profile.
+    Most sets have other lengths, so each has a profile of its own.
   -->
   <SlotProfile Id="Track1" Chance="0.6667" Count="1-4"><Line Yaw="0"><Offset x="0" z="-21.96" /></Line></SlotProfile>
   <SlotProfile Id="Track2" Chance="0.6667" Count="1-4"><Line Yaw="0"><Offset x="0" z="-29.71" /></Line></SlotProfile>

@@ -7,7 +7,8 @@
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    A silo with a wind tower, a machine or a trough half of the time, and a fence. The old mod threw four
+    A silo with a wind tower, a machine or a trough half of the time, and a fence. Sometimes there is a
+    shed or a wreck too. The old mod threw four
     panels of the fence about. They are one Line now that runs across the view from the silo: the profile
     YardFence in the manifest says how. It is the first slot, as it needs the longest stretch of free
     ground.
@@ -23,7 +24,7 @@
     <Conditions><Atmosphere>Required</Atmosphere></Conditions>
   </Theme>
 
-  <!-- A water tower with up to two things of a farm, each picked by itself. -->
+  <!-- A water tower with a fence, up to two things of a farm, each picked by itself, and sometimes a shed. -->
   <Theme Id="WaterTower">
     <Anchor Ref="WaterTowers" />
     <!-- A Count of its own takes the place of the profile's. The old mod had three panels here. -->
@@ -33,7 +34,10 @@
     <Conditions><Atmosphere>Required</Atmosphere></Conditions>
   </Theme>
 
-  <!-- A wind turbine or a windmill with a fence. Here the fence finds enough room as the second slot. -->
+  <!--
+    A wind turbine or a windmill with a fence, and sometimes a shed. The fence is not the first slot here,
+    as it finds enough room as the second.
+  -->
   <Theme Id="WindTower">
     <Anchor Ref="WindTowers" />
     <Slot Ref="Sheds" Profile="MaybeShed" />
@@ -42,8 +46,9 @@
   </Theme>
 
   <!--
-    A watchtower with its outhouse, which stands a few steps away. The same as in the old mod, on any
-    planet.
+    A watchtower with its outhouse, which stands a few steps away, and sometimes a shed. In three of
+    eight cases it is a cabin, a church or another house instead, as the old mod had these in the same
+    list. The same as there, on any planet.
   -->
   <Theme Id="Watchtower">
     <Anchor Ref="Watchtowers" />

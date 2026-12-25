@@ -34,10 +34,10 @@
   </Theme>
 
   <!--
-    Offices, and sometimes the building site next to them. The old mod had up to five offices at 50 %
-    each, so one place in 32 had none at all. Here the first is the anchor, and always there. The
-    excavators brought a car and a dumpster of their own, at offsets made for a petrol station. That
-    looked like a mistake and is gone.
+    Offices, and sometimes a tower crane or an excavator of a building site, each by its own chance. The
+    old mod had up to five offices at 50 % each, so one place in 32 had none at all. Here the first is
+    the anchor, and always there. The excavators brought a car and a dumpster of their own, at offsets
+    made for a petrol station. That looked like a mistake and is gone.
   -->
   <Theme Id="Office">
     <Anchor Ref="Offices" />
@@ -52,8 +52,8 @@
 
   <!--
     A hangar. The vehicle inside is a slot of the hangar. New is an aircraft on the apron: the old mod
-    named a list for it that it didn't have. It comes in 43.4 % of the places, as often as
-    the old lists of the same kind, those for a second vehicle, were meant to give one.
+    named a list for it that it didn't have. It comes in 43.4 % of the places, which is 23
+    parts of 53: so often the old list for a second vehicle beside the first was meant to give one.
   -->
   <Theme Id="Hangar">
     <Anchor Ref="Hangars" />
@@ -62,7 +62,7 @@
       <!--
         Pinned OnGround puts it on the terrain at an Offset from the middle of the hangar: 33 m ahead, as
         -z is forward, where the hall is open. The hangar reaches 17.5 m that way and the longest aircraft
-        11.8 m, which leaves 3.7 m between them. It faces as the hangar does, ready to leave.
+        11.8 m from its own middle, which leaves 3.7 m between them. It faces as the hangar does, ready to leave.
       -->
       <Pinned OnGround="true"><Offset x="0" z="-33" /></Pinned>
     </Slot>

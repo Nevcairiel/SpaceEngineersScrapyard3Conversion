@@ -2,11 +2,16 @@
 <!--
   What crosses the country in a line. A theme is one kind of place: an anchor, which decides where the
   place is, and slots, which say what stands around it. The pieces are in Structures.
+
+  The slots ask for their pieces in the order they are written. One that finds no even and free ground
+  is left out, and the rest of the place stands. The anchor is always there. The distances are not
+  those of the old mod, which measured from middle to middle, and the engine does from edge to edge.
+  They only keep what was meant: beside it, near or further out.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    A pipeline with gaps in it. Every pipe the place can start with goes on by itself, in a slot of the
+    A pipeline, with a gap here and there. Every pipe the place can start with goes on by itself, in a slot of the
     piece (Structures/Roads.xml). The old mod scattered up to two more pipes, each at 38 %. Further out
     lies a bit of another pipe.
   -->
