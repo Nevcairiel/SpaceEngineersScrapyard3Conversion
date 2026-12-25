@@ -287,6 +287,19 @@ class LineTests(unittest.TestCase):
             deep = {entry.get("GroundOffset") for entry in self.content.pools[pool].findall("Entry")}
             self.assertEqual(deep, {self.content.structures[track].get("GroundOffset")}, track)
 
+    def test_what_passes_a_place_runs_across_the_view_from_it(self):
+        for profile in "YardFence", "PassingPowerLine":
+            line = self.content.slot_profiles[profile].find("Line")
+            self.assertEqual("true", line.get("FaceParent"), profile)
+            # Counted from the way to the anchor: 0 and 180 would run into it or away from it.
+            self.assertEqual(90, (float(line.get("Yaw", 0)) + float(line.get("Direction", 0))) % 180, profile)
+
+        # A fence goes on along the wall of its panels, which is their longer side.
+        self.assertEqual("90", self.content.slot_profiles["YardFence"].find("Line").get("Direction"))
+        for name in self.content.shares("Fences"):
+            measure = self.pieces.measure(name)
+            self.assertGreater(measure.high[0] - measure.low[0], measure.high[2] - measure.low[2], name)
+
     def test_the_pipes_meet(self):
         run = [name for name in self.content.shares("PipeRun") if name]
         for name in self.content.shares("Pipes"):
