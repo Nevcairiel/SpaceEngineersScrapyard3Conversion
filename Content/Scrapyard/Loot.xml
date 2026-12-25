@@ -8,9 +8,14 @@
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
   <LootRules Id="BasicLoot">
-    <!-- Food, tools, money, components, first aid, gas bottles and a pistol in lockers -->
+    <!--
+      Food, tools, money, components, first aid, gas bottles and a pistol in lockers. New are the
+      Datapads: of the structures where this rule fills a locker, 15 % also get one in it, with a text
+      from Stories.xml
+    -->
     <Rule Container="(NPC-SY)Locker-LootContainer" Count="0-8">
       <Block Type="CargoContainer" Subtype="LargeBlockLockers" />
+      <Datapads From="LeftBehind" Chance="0.15" />
     </Rule>
     <!--
       Weapons, ammunition and tools. The old mod misspelled the weapon rack, so it filled none. The

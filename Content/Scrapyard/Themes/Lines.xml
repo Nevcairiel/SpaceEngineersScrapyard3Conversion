@@ -25,6 +25,12 @@
   <Theme Id="PowerLine">
     <Anchor Ref="Pylons" Count="3-5"><Line Gap="60-90" /></Anchor>
     <!--
+      The marker that players see from afar until somebody has been there, if the world has signals switched
+      on. They are off by default. Five themes here have a Label and a Colour of their own. All others show
+      as "Salvage" in amber, which is what the engine takes for a theme without a Signal.
+    -->
+    <Signal Label="Dead power line" Colour="#F2E04B" />
+    <!--
       Scatter picks a spot in a ring. Its Distance is the open ground between the piece and the first
       pylon, edge to edge. Aircraft need air to have flown, so without an atmosphere this slot stays
       empty and the rest of the place comes all the same.

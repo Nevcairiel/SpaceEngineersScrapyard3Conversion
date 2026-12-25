@@ -171,6 +171,18 @@ class ThemesTests(unittest.TestCase):
         # Nor does anything else ask for a planet.
         self.assertEqual(6, sum(1 for root in self.content.roots for _ in root.iter("Conditions")))
 
+    def test_signals(self):
+        # Five have a marker of their own. The others show the engine's, so that both cases are there.
+        signals = {name: theme.find("Signal").attrib for name, theme in self.content.themes.items() if theme.find("Signal") is not None}
+        self.assertEqual({"Trains", "Aircraft", "MilitaryVehicles", "Industrial", "PowerLine"}, set(signals))
+        for name, signal in signals.items():
+            self.assertEqual({"Label", "Colour"}, set(signal), name)
+            self.assertRegex(signal["Colour"], "^#[0-9A-F]{6}$")
+        self.assertEqual(5, len({signal["Label"] for signal in signals.values()}))
+        self.assertEqual(5, len({signal["Colour"] for signal in signals.values()}))
+        # None in the Defaults or elsewhere, which would be the marker of every theme.
+        self.assertEqual(5, sum(1 for root in self.content.roots for _ in root.iter("Signal")))
+
     def test_no_anchor_can_give_nothing(self):
         self.assertEqual([], self.content.anchors_that_give_nothing())
 

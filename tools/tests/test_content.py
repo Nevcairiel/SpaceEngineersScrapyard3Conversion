@@ -437,6 +437,22 @@ class ContentTests(unittest.TestCase):
             old = set(re.findall(r"\[ContainerBlockTypes:MyObjectBuilder_(\w+)/(\w+)\]", file.read().replace("LockerWeaponRack", "WeaponRack")))
         self.assertEqual({key for key in old if there[key]}, filled)
 
+    def test_datapads(self):
+        # The rule for lockers gives one to 15 % of the structures it fills. No other rule has any.
+        self.assertEqual([("(NPC-SY)Locker-LootContainer", {"From": "LeftBehind", "Chance": "0.15"})],
+                         [(rule.get("Container"), pads.attrib) for rule in self.rules for pads in rule.iter("Datapads")])
+        sets = [found for root in self.content.roots for found in root.iter("DatapadSet")]
+        self.assertEqual(["LeftBehind"], [found.get("Id") for found in sets])
+        pads = list(sets[0])
+        self.assertEqual(6, len({pad.get("Title") for pad in pads}))
+        for pad in pads:
+            with self.subTest(pad.get("Title")):
+                text = "\n".join(line.strip() for line in pad.text.strip().splitlines())
+                self.assertTrue(text)
+                # What the game can send to a client. Braces are kept for placeholders that the engine doesn't have yet.
+                self.assertLessEqual(len((pad.get("Title") + text).encode("utf-8")), 900)
+                self.assertNotRegex(pad.get("Title") + text, "[{}]")
+
     def test_container_types(self):
         with open(os.path.join(OLD, "ContainerTypes.sbc"), "rb") as file:
             self.assertTrue(file.read() == content.read("Data", "ContainerTypes.sbc"))

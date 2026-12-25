@@ -19,6 +19,8 @@
     <Slot Ref="Pylons" Profile="PassingPowerLine" />
     <Slot Ref="Dumpsters"><Scatter Distance="5-15" /></Slot>
     <Slot Ref="RoadVehicles" Profile="RareVehicle" />
+    <!-- The PowerLine in Lines.xml says what a Signal is. -->
+    <Signal Label="Derelict works" Colour="#8FB4C9" />
   </Theme>
 
   <!-- A warehouse with two buildings of a works. The old mod had one pylon, here a power line passes. -->

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What people left behind in writing. The old mod had none of this. The rule for lockers in Loot.xml puts
+  one of these texts into a locker now and then, as a datapad that players can read and keep. Each is about
+  a kind of place that this mod has.
+-->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
+  <!--
+    Title is the name of the datapad in the inventory. Each is as likely as the others, as none has a
+    Weight, and none comes twice in one place. The engine takes the indentation out and keeps every line
+    and every blank line. Title and text together may have 900 bytes at most.
+  -->
+  <DatapadSet Id="LeftBehind">
+    <Datapad Title="Track inspection, day 19">
+      The morning train didn't come. Nor did the one after it.
+
+      Walked the line as far as the second gap. The ballast goes on beyond it, the rails don't.
+      Whoever took them had a crane and plenty of time.
+
+      Tell the depot we are leaving the wagons where they stand.
+    </Datapad>
+    <Datapad Title="Night watch">
+      Quiet until three. Then lights below the old highway, two vehicles, moving slowly.
+      They went in under the deck and didn't come out on the other side.
+
+      I'm not going down there to look.
+
+      The outhouse door is banging again. Bring a hinge.
+    </Datapad>
+    <Datapad Title="Line 11 is dead">
+      Three pylons down past the works. One broke off halfway up, the rest just leans on nothing.
+
+      There was an aircraft right beside it. My guess is that the pilot never saw the wire.
+      We cut the power at the far end, so take what copper you like.
+    </Datapad>
+    <Datapad Title="To whoever finds the farm">
+      The silo is dry and the mill still turns, so somebody could make a start here.
+
+      The fence only ever stood on one side. We meant to finish it every spring.
+      Don't trust the harvester. It bites.
+    </Datapad>
+    <Datapad Title="Notice at the pump">
+      NO FUEL. Not today, not tomorrow. Stop asking.
+
+      The car in the lane has been there for two weeks. If it's yours, push it out.
+      If it isn't, help yourself. I took the battery.
+    </Datapad>
+    <Datapad Title="Pipeline, pressure log">
+      Mon: 41 bar. Tue: 40 bar. Wed: 12 bar. Thu: nothing.
+
+      Followed it out to the hills. A whole length of pipe is missing, sawn off clean at both ends.
+      Friday I shall write 41 again. Nobody has read this log for a year.
+    </Datapad>
+  </DatapadSet>
+</ScrapyardContent>

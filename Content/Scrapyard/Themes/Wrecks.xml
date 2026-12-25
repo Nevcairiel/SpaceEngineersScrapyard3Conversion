@@ -8,6 +8,8 @@
   <!-- A crashed aircraft, only where there is air to fly in. The old mod didn't ask. -->
   <Theme Id="Aircraft">
     <Anchor Ref="Aircraft" />
+    <!-- The PowerLine in Lines.xml says what a Signal is. -->
+    <Signal Label="Crash site" Colour="#E8604C" />
     <Conditions><Atmosphere>Required</Atmosphere></Conditions>
   </Theme>
 
@@ -25,5 +27,6 @@
   <!-- A buggy, a pickup or a Flatliner, alone as in the old mod. -->
   <Theme Id="MilitaryVehicles">
     <Anchor Ref="MilitaryVehicles" />
+    <Signal Label="Military wreck" Colour="#8FA85A" />
   </Theme>
 </ScrapyardContent>
