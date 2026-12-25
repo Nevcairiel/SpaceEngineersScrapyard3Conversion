@@ -13,9 +13,9 @@ class CompareMeasuresTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pieces = compare_measures.Pieces(content.Content(), folders.GAME_DATA)
-        for name in list(cls.pieces.structures):
+        for name in list(cls.pieces.forms):
             if name not in (HANGAR, SHED, FENCE):
-                del cls.pieces.structures[name]
+                del cls.pieces.forms[name]
         cls.text = "\n".join(compare_measures.script_text(cls.pieces, name) for name in (HANGAR, SHED, FENCE))
 
     def test_agrees(self):
@@ -70,7 +70,7 @@ class CompareMeasuresTests(unittest.TestCase):
 
     def test_a_second_structure_of_a_prefab(self):
         run = ET.fromstring('<Structure Id="PlainFence" Prefab="%s" Yaw="90"><Footprint><Min x="-1" y="0" z="-4" /><Max x="1" y="3" z="0" /></Footprint></Structure>' % FENCE)
-        with unittest.mock.patch.dict(self.pieces.structures, {"PlainFence": run}):
+        with unittest.mock.patch.dict(self.pieces.forms, {"PlainFence": (run, None)}):
             text = compare_measures.script_text(self.pieces, "PlainFence")
             self.assertIn("Structure Scrapyard/PlainFence\n", text)
             self.assertIn("  box: (-1.000, 0.000, -2.000) to (1.000, 3.000, 2.000)\n", text)
@@ -78,6 +78,30 @@ class CompareMeasuresTests(unittest.TestCase):
             self.assertEqual(["PlainFence: not measured by the engine"], compare_measures.differences(self.pieces, self.text))
             came = "PlainFence, place 1, slope 0.1°, piece 0 PlainFence: moved 0.00 m, turned 0.0°, blocks 9 then 9, parts 2"
             self.assertIn("PlainFence: came into 2 parts, the script counts 1", compare_measures.parts(self.pieces, came))
+
+    def test_a_pose_is_a_piece_of_its_own(self):
+        fence = ET.fromstring('<Structure Prefab="%s" Yaw="90" />' % FENCE)
+        tipped = FENCE + ", pose 2"
+        with unittest.mock.patch.dict(self.pieces.forms, {FENCE: (fence, None), tipped: (fence, (90, 0, 0))}):
+            text = compare_measures.script_text(self.pieces, tipped)
+            self.assertIn("Structure Scrapyard/%s\n" % tipped, text)
+            self.assertEqual([], compare_measures.differences(self.pieces, self.text + "\n" + text))
+            self.assertEqual([tipped + ": not measured by the engine"], compare_measures.differences(self.pieces, self.text))
+            # As built under the name of the pose is not the pose.
+            upright = compare_measures.script_text(self.pieces, FENCE).replace(FENCE, tipped)
+            self.assertTrue(compare_measures.differences(self.pieces, self.text + "\n" + upright))
+
+            line = "%s, place 1, slope 0.1°, %spiece %d %s: moved 0.00 m, turned 0.0°, blocks 9 then 9, parts %d"
+            came = [line % (SHED, "", 0, SHED, 3), line % (HANGAR, "", 0, HANGAR, 1), line % (HANGAR, "yaw 180, ", 1, FENCE, 1)]
+            self.assertEqual([tipped + ": never spawned"], compare_measures.parts(self.pieces, "\n".join(came)))
+            self.assertEqual([], compare_measures.parts(self.pieces, "\n".join(came + [line % (tipped, "", 0, tipped, 1)])))
+            self.assertEqual([tipped + ": came into 2 parts, the script counts 1"], compare_measures.parts(self.pieces, "\n".join(came + [line % (HANGAR, "yaw 180, ", 1, tipped, 2)])))
+
+            # Where no draw gives the piece as built, only its pose has to have come.
+            came[2] = line % (tipped, "", 0, tipped, 1)
+            self.assertEqual([FENCE + ": never spawned"], compare_measures.parts(self.pieces, "\n".join(came)))
+            with unittest.mock.patch.object(self.pieces, "never", {FENCE}):
+                self.assertEqual([], compare_measures.parts(self.pieces, "\n".join(came)))
 
     def test_known_parts(self):
         line = "%s, place 1, slope 0.1°, piece 0 %s: moved 0.00 m, turned 0.0°, blocks 9 then 9, parts %d"

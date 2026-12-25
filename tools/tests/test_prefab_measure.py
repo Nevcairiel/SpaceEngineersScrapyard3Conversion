@@ -164,6 +164,44 @@ class PrefabMeasureTests(unittest.TestCase):
         self.assertEqual(prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, 0, 0)).text("a"),
                          prefab_measure.measure(fence, up=(0, 1, 0), forward=(1, .5, 0)).text("a"))
 
+    def test_a_pose_turns_the_blocks(self):
+        right, up, front = (1, 0, 0), (0, 1, 0), (0, 0, -1)
+        left, down, back = (prefab_measure.times(way, -1) for way in (right, up, front))
+        # Where the right side, the top and the front of the piece as built are then. All three together, step by step: Roll 90 puts
+        # the right side down and the top to the right. Pitch 90 takes the front up, and so the right side, which is down, to the
+        # front. Yaw 90 takes the front to the right and the right to the back.
+        for pose, want in {(90, 0, 0): (down, right, front), (0, 90, 0): (right, back, up), (0, 0, 90): (back, up, right),
+                           (-90, 0, 0): (up, left, front), (0, -90, 0): (right, front, down), (180, 0, 0): (left, down, front),
+                           (360, 0, -360): (right, up, front), (90, 90, 90): (right, back, up)}.items():
+            with self.subTest(pose):
+                self.assertEqual(want, tuple(prefab_measure.turn(way, prefab_measure.pose_turn(*pose)) for way in (right, up, front)))
+        parts = [prefab_measure.pose_turn(*pose) for pose in ((30, 0, 0), (0, 20, 0), (0, 0, 10))]
+        for want, got in zip(prefab_measure.then(prefab_measure.then(*parts[:2]), parts[2]), prefab_measure.pose_turn(30, 20, 10)):
+            for a, b in zip(want, got):
+                self.assertAlmostEqual(a, b)
+
+    def test_a_pose_is_measured_as_it_lies(self):
+        # Its Remote Control lies otherwise than its grid, and it is turned by a Yaw too.
+        track = self.prefabs["(NPC-SY) Rail Ballast 2A"]
+        for how in {}, {"yaw": 90}, {"up": (0, 0, -1), "forward": (0, 1, 0)}:
+            built = prefab_measure.measure(track, **how)
+            for pose in (90, 0, 0), (0, 90, 0), (0, 0, 90), (90, 90, 90), (30, 20, 10):
+                with self.subTest(how=how, pose=pose):
+                    lies = prefab_measure.measure(track, pose=pose, **how)
+                    self.assertEqual(built.source, lies.source)
+                    for was, now in zip(built.grids, lies.grids):
+                        for want, got in zip(prefab_measure.then(was.rotation, prefab_measure.pose_turn(*pose)), now.rotation):
+                            for a, b in zip(want, got):
+                                self.assertAlmostEqual(a, b)
+                    # The frame is level under it: its bottom at 0, its middle over the pivot, but for what its round wheels take off.
+                    for want, got in zip((-lies.high[0], 0, -lies.high[2]), lies.low):
+                        self.assertAlmostEqual(want, got, delta=.01)
+            # On its side it is as high as it was wide, and as wide as it was high.
+            for want, got in zip((built.size[1], built.size[0], built.size[2]), prefab_measure.measure(track, pose=(90, 0, 0), **how).size):
+                self.assertAlmostEqual(want, got)
+        # Clockwise on the map, while the Yaw of a structure says where its front is on the piece as it was.
+        self.assertEqual(prefab_measure.measure(track, yaw=-90).text("a"), prefab_measure.measure(track, pose=(0, 0, 90)).text("a"))
+
     def test_a_footprint_takes_the_place_of_the_box(self):
         # The rails of the track, without the ballast that reaches out under them. The box is 17.5 by 27.5 m.
         track = self.prefab("Rail Ballast 1D")

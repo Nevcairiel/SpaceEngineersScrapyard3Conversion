@@ -115,6 +115,23 @@ def facing(forward, up):
     return (right, cross(back, right), back) if right else UPRIGHT
 
 
+def pose_turn(roll, pitch, yaw):
+    """How a pose turns the blocks in the piece's frame, in degrees: by the roll, then the pitch, then the yaw.
+
+    Roll 90 lays the piece on its right side, Pitch 90 stands it on its tail and Yaw 90 turns it to the right.
+    """
+    def of(degrees):
+        # A quarter turn is exact, as the engine has it.
+        quarter = degrees / 90 % 4
+        if quarter in (0, 1, 2, 3):
+            return ((0, 1), (1, 0), (0, -1), (-1, 0))[int(quarter)]
+        return math.sin(math.radians(degrees)), math.cos(math.radians(degrees))
+
+    (sin_r, cos_r), (sin_p, cos_p), (sin_y, cos_y) = of(roll), of(pitch), of(yaw)
+    return then(then(((cos_r, -sin_r, 0), (sin_r, cos_r, 0), (0, 0, 1)), ((1, 0, 0), (0, cos_p, sin_p), (0, -sin_p, cos_p))),
+                ((cos_y, 0, sin_y), (0, 1, 0), (-sin_y, 0, cos_y)))
+
+
 def corners(low, high):
     return [(x, y, z) for x in (low[0], high[0]) for y in (low[1], high[1]) for z in (low[2], high[2])]
 
@@ -308,13 +325,14 @@ class Measure:
         return "\n".join(lines) + "\n"
 
 
-def measure(prefab, yaw=None, up=None, forward=None, pivot=None, footprint=None):
+def measure(prefab, yaw=None, up=None, forward=None, pivot=None, footprint=None, pose=None):
     """How the engine will stand the piece.
 
     yaw, or up and forward, are what the structure sets. A yaw turns the piece from the way it stands
     without one, up and forward are on the main grid's own axes. footprint is the structure's Footprint,
     two corners from the middle of the bottom of the blocks, and takes the place of their box. pivot is its
-    Pivot, from the middle of the bottom of that box.
+    Pivot, from the middle of the bottom of that box. pose is (roll, pitch, yaw) of one of its poses, which turns
+    the piece from how it stands by the others.
     """
     main = main_grid(prefab)
     if up is not None:
@@ -332,6 +350,9 @@ def measure(prefab, yaw=None, up=None, forward=None, pivot=None, footprint=None)
         if yaw is not None:
             angle = math.radians(yaw)
             rotation = then(facing((math.sin(angle), 0, -math.cos(angle)), (0, 1, 0)), rotation)
+    if pose is not None:
+        # The frame turns against the blocks: they turn in it, and it stays level.
+        rotation = then(inverse(pose_turn(*pose)), rotation)
 
     # First in the piece's own axes, still from the file's origin: the pivot comes out of the box.
     to_piece = inverse(rotation)

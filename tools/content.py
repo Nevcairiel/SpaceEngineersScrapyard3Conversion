@@ -40,6 +40,11 @@ def stands(element):
     return found
 
 
+def yaws(placement):
+    """The yaws a placement sets, of which each piece draws one. Without a Yaw it is the one a pinned piece has then."""
+    return [float(yaw) for yaw in (placement.get("Yaw") or "0").split()]
+
+
 class Content:
     """The files of a mod. files has their texts by path, in place of those in the folder."""
     def __init__(self, folder=CONTENT, files=None):
@@ -53,6 +58,7 @@ class Content:
         self.pools = self._named("Pool")
         self.themes = self._named("Theme")
         self.slot_profiles = self._named("SlotProfile")
+        self.structure_profiles = self._named("StructureProfile")
         # Every element that names a prefab: a structure, or an entry that is one.
         self.defined = [element for root in self.roots for element in root.iter() if element.get("Prefab")]
         self.structures = {key(element): element for element in self.defined}
@@ -60,12 +66,47 @@ class Content:
         for element in self.defined:
             self.prefabs[element.get("Prefab")].append(element)
 
+        # An entry of a pool takes the pool's profile, unless it names one itself.
+        self._pool_of = {entry: pool for pool in self.pools.values() for entry in pool.findall("Entry")}
+
     def _named(self, tag):
         return {element.get("Id"): element for root in self.roots for element in root.iter(tag)}
 
     def prefab_files(self):
         """Prefab id -> its file under Data."""
         return old_mod.prefab_files_in(os.path.join(self.folder, "Data", "Prefabs"))
+
+    # --- Poses ----------------------------------------------------------------------------------
+
+    def poses(self, name):
+        """The ways a structure can lie, as (number, (roll, pitch, yaw), weight): its own, or else its profile's. None: as built.
+
+        The number is the place in the list as written. A pose with the Weight 0 is left out and keeps its number.
+        """
+        element = self.structures[name]
+        written = element.findall("Pose")
+        if not written:
+            pool = self._pool_of.get(element)
+            profile = element.get("Profile") or (pool.get("Profile") if pool is not None else None)
+            written = self.structure_profiles[profile].findall("Pose") if profile else []
+        poses = [(number, tuple(float(pose.get(angle) or 0) for angle in ("Roll", "Pitch", "Yaw")), float(pose.get("Weight") or 1))
+                 for number, pose in enumerate(written, 1)]
+        return [pose for pose in poses if pose[2]]
+
+    def forms(self):
+        """What the engine measures: name -> (element, pose). Each structure as built by its id, with None, and "<id>, pose 2" for a pose that turns it."""
+        forms = {}
+        for name, element in self.structures.items():
+            forms[name] = element, None
+            forms.update({"%s, pose %d" % (name, number): (element, angles) for number, angles, _ in self.poses(name) if turns(angles)})
+        return forms
+
+    def stands_as_built(self, name):
+        """Whether a piece of the structure can stand as built: it has no pose, or one that turns nothing, or a slot that takes no poses gives it."""
+        poses = self.poses(name)
+        return (not poses or any(not turns(angles) for _, angles, _ in poses)
+                or any(self.value(slot, "Poses") == "false" and name in self.drawn(slot)
+                       for root in self.roots for tag in ("Slot", "Anchor") for slot in root.iter(tag)))
 
     # --- Draws ----------------------------------------------------------------------------------
 
@@ -164,6 +205,11 @@ class Content:
         """The themes the engine refuses, as their anchor can come to nothing. A line is fine: its first piece is always one."""
         return [name for name, theme in self.themes.items()
                 if not self.is_line(theme.find("Anchor")) and self.drawn(theme.find("Anchor"))[None]]
+
+
+def turns(angles):
+    """Whether a pose turns the piece at all."""
+    return any(angle % 360 for angle in angles)
 
 
 def _shown(slot):

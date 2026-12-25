@@ -5,6 +5,7 @@
 The files come from SY's tools/Check-Content.ps1. Ends with 1 if anything differs. Pieces that come apart
 in another number of parts than the script counts are told as well, except for those in KNOWN_PARTS. For each
 block that a piece lost it can be in one part more, as what breaks off is one. Every structure has to be in one of the two files with pieces.
+A structure that can lie in several ways is held against the engine in each, as it is there: as built, and as "<id>, pose 2".
 """
 import re
 import sys
@@ -37,19 +38,22 @@ KNOWN_PARTS = {
 
 
 class Pieces:
-    """The structures of a mod with the prefabs they stand for."""
+    """The structures of a mod, as built and in each pose that turns them, with the prefabs they stand for."""
     def __init__(self, mod, game_data):
-        self.structures, self.id = mod.structures, mod.manifest.get("Id")
+        self.forms, self.id = mod.forms(), mod.manifest.get("Id")
+        # Those that no draw gives. Nothing has to have spawned them.
+        self.never = {name for name in mod.structures if not mod.stands_as_built(name)}
         files, blocks = mod.prefab_files(), prefab_measure.read_blocks(game_data)
         self.prefabs = {name: prefab_measure.load(files[name], blocks) for name in mod.prefabs}
 
     def prefab(self, name):
-        return self.prefabs[self.structures[name].get("Prefab")]
+        return self.prefabs[self.forms[name][0].get("Prefab")]
 
 
 def script_text(pieces, name):
     """The structure as the engine's Measures.txt has it."""
-    return prefab_measure.measure(pieces.prefab(name), **content.stands(pieces.structures[name])).text(pieces.id + "/" + name)
+    element, pose = pieces.forms[name]
+    return prefab_measure.measure(pieces.prefab(name), pose=pose, **content.stands(element)).text(pieces.id + "/" + name)
 
 
 def differences(pieces, measures):
@@ -61,8 +65,8 @@ def differences(pieces, measures):
             engine[name] = []
         elif line.strip():
             engine[name].append(line.rstrip())
-    found = [name + ": not a structure of the mod" for name in engine if name not in pieces.structures]
-    for name in pieces.structures:
+    found = [name + ": not a structure of the mod" for name in engine if name not in pieces.forms]
+    for name in pieces.forms:
         if name not in engine:
             found.append(name + ": not measured by the engine")
             continue
@@ -85,11 +89,11 @@ def parts(pieces, lines):
         match = PIECE.match(line)
         if match:
             came.setdefault(match.group(1), set()).add((int(match.group(4)), int(match.group(2)) - int(match.group(3))))
-    found = [name + ": never spawned" for name in pieces.structures if name not in came]
+    found = [name + ": never spawned" for name in pieces.forms if name not in came and name not in pieces.never]
     for name, counts in came.items():
-        if name not in pieces.structures:
+        if name not in pieces.forms:
             continue
-        known = KNOWN_PARTS.get(pieces.structures[name].get("Prefab")[len(content.NPC):])
+        known = KNOWN_PARTS.get(pieces.forms[name][0].get("Prefab")[len(content.NPC):])
         want = known[0] if known else prefab_measure.parts(pieces.prefab(name))
         says = "%d are known" if known else "the script counts %d"
         found += [("%s: came into %d parts, " + says) % (name, count, want) for count in sorted({count for count, lost in counts if not want <= count <= want + lost})]
@@ -114,7 +118,7 @@ def main():
     _, game_data, _ = old_mod.folders()
     pieces = Pieces(content.Content(), game_data)
     found = differences(pieces, _read(files[0])) + (parts(pieces, "\n".join(map(_read, files[1:]))) if len(files) > 1 else [])
-    print("\n".join(found + ["%d structures, %d differences" % (len(pieces.structures), len(found))]))
+    print("\n".join(found + ["%d structures and poses, %d differences" % (len(pieces.forms), len(found))]))
     print("turned by another block than in the old mod: " + ", ".join(name[len(content.NPC):] for name in other_block(pieces)))
     sys.exit(1 if found else 0)
 

@@ -17,6 +17,58 @@ TRACK = tuple("RailBallast%d" % n for n in (1, 2, 3, 4)) + tuple("RailBridge%d" 
 XSD = "{http://www.w3.org/2001/XMLSchema}"
 
 
+class PoseTests(unittest.TestCase):
+    """How the poses of a structure are read, on a small mod."""
+
+    @classmethod
+    def setUpClass(cls):
+        text = """
+<StructureProfile Id="MayTip"><Pose Weight="2" /><Pose Roll="90" /><Pose Roll="-90" /></StructureProfile>
+<StructureProfile Id="Plain" />
+<SlotProfile Id="Garage" Poses="false"><Scatter Distance="5-15" /></SlotProfile>
+<Pool Id="Cars" Profile="MayTip">
+  <Entry Prefab="Car" />
+  <Entry Prefab="Lying"><Pose /></Entry>
+  <Entry Prefab="Van" Profile="Plain" />
+  <Entry Prefab="Bus"><Pose Weight="0" /><Pose Pitch="90" Yaw="-22.5" Weight="0.5" /><Pose Yaw="360" /></Entry>
+</Pool>
+<Pool Id="Tipped"><Entry Prefab="Jeep"><Pose Roll="90" /></Entry><Entry Prefab="Buggy"><Pose Roll="90" /></Entry><Entry Prefab="Quad" Weight="0"><Pose Roll="90" /></Entry></Pool>
+<Structure Prefab="Truck" Profile="MayTip" />
+<Structure Prefab="Tank" Profile="MayTip"><Pose Roll="180" /></Structure>
+<Structure Id="Second" Prefab="Truck"><Slot Ref="Tipped" /></Structure>
+<Theme Id="T"><Anchor Ref="Second" /><Slot Profile="Garage"><Entry Ref="Tipped" /></Slot><Slot Poses="true" Ref="Tank" /></Theme>"""
+        cls.content = content.Content(files={"Scrapyard/Manifest.xml": ('<ScrapyardManifest SchemaVersion="1" Id="Small">%s</ScrapyardManifest>' % text).encode()})
+
+    def test_whose_poses_they_are(self):
+        tips = [(1, (0, 0, 0), 2), (2, (90, 0, 0), 1), (3, (-90, 0, 0), 1)]
+        for name, poses in {
+                "Truck": tips,  # its profile's
+                "Car": tips,  # its pool's profile's
+                "Lying": [(1, (0, 0, 0), 1)],  # its own, in place of the profile's
+                "Tank": [(1, (180, 0, 0), 1)],
+                "Van": [],  # its own profile has none
+                "Second": [],  # shares nothing with the other structure of its prefab
+                "Bus": [(2, (0, 90, -22.5), .5), (3, (0, 0, 360), 1)]}.items():  # the first has the Weight 0
+            with self.subTest(name):
+                self.assertEqual(poses, self.content.poses(name))
+
+    def test_forms(self):
+        forms = self.content.forms()
+        self.assertEqual({"Car": None, "Car, pose 2": (90, 0, 0), "Car, pose 3": (-90, 0, 0), "Lying": None, "Van": None, "Bus": None, "Bus, pose 2": (0, 90, -22.5),
+                          "Jeep": None, "Jeep, pose 1": (90, 0, 0), "Buggy": None, "Buggy, pose 1": (90, 0, 0), "Quad": None, "Quad, pose 1": (90, 0, 0),
+                          "Truck": None, "Truck, pose 2": (90, 0, 0), "Truck, pose 3": (-90, 0, 0), "Tank": None, "Tank, pose 1": (180, 0, 0), "Second": None},
+                         {name: pose for name, (_, pose) in forms.items()})
+        self.assertIs(self.content.structures["Car"], forms["Car, pose 3"][0])
+
+    def test_who_stands_as_built(self):
+        # The garage takes the Jeep and the Buggy as built. The Quad is never drawn, and the slot of the Tank takes its pose.
+        self.assertEqual({"Tank", "Quad"}, {name for name in self.content.structures if not self.content.stands_as_built(name)})
+
+    def test_yaws(self):
+        for text, yaws in {'<Pinned Yaw="0 180" />': [0, 180], '<Pinned Yaw=" 90  -22.5 " />': [90, -22.5], '<Pinned Yaw="90" />': [90], "<Pinned />": [0]}.items():
+            self.assertEqual(yaws, content.yaws(ET.fromstring(text)))
+
+
 class ContentTests(unittest.TestCase):
     """What stands in Content/."""
 
@@ -381,16 +433,17 @@ class ContentTests(unittest.TestCase):
 
     def test_a_vehicle_has_its_place_free(self):
         # Held against the blocks themselves, not against the spot the script found.
-        def box(name, at):
+        def box(name, at, yaw):
             measure = self.measured(name)
-            return prefab_measure.add(measure.low, at), prefab_measure.add(measure.high, at)
+            turned = prefab_measure.pose_turn(0, 0, yaw)
+            return prefab_measure.box_of([prefab_measure.add(prefab_measure.turn(corner, turned), at) for corner in prefab_measure.corners(measure.low, measure.high)])
 
         def overlap(a, b):
             return all(a[0][i] < b[1][i] - .06 and b[0][i] < a[1][i] - .06 for i in range(3))
 
         checked = 0
         for name in self.pieces:
-            vehicles = [[box(piece, at) for piece in pieces] for pieces, at, pinned in self.slots(name[len(NPC):]) if not pinned.get("OnGround")]
+            vehicles = [[box(piece, at, yaw) for piece in pieces for yaw in content.yaws(pinned)] for pieces, at, pinned in self.slots(name[len(NPC):]) if not pinned.get("OnGround")]
             if vehicles:
                 building = list(spots.boxes(self.prefabs[name], prefab_measure.measure(self.prefabs[name])))
                 level = [box for box, block in zip(building, spots.blocks(self.prefabs[name])) if "Slope" not in block.subtype]
