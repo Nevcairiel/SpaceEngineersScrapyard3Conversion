@@ -72,18 +72,15 @@
     <Entry Prefab="(NPC-SY) Antonio Vanderas #02" Yaw="180" />
   </Pool>
 
-  <!--
-    For the roads and for the military, where each is half as common as most others. #02 lies on its
-    side, as its author meant it to.
-  -->
+  <!-- For the roads and for the military. #02 lies on its side, as its author meant it to. -->
   <Pool Id="Flatliners" Profile="Loose">
-    <Entry Prefab="(NPC-SY) Flatliner #01" Weight="0.5" />
-    <Entry Prefab="(NPC-SY) Flatliner #02" Weight="0.5" />
-    <Entry Prefab="(NPC-SY) Flatliner #03" Weight="0.5" />
-    <Entry Prefab="(NPC-SY) Flatliner #04" Weight="0.5" />
-    <Entry Prefab="(NPC-SY) Flatliner #05" Weight="0.5" />
-    <Entry Prefab="(NPC-SY) Flatliner #06" Weight="0.5" />
-    <Entry Prefab="(NPC-SY) Flatliner #07" Weight="0.5" />
+    <Entry Prefab="(NPC-SY) Flatliner #01" />
+    <Entry Prefab="(NPC-SY) Flatliner #02" />
+    <Entry Prefab="(NPC-SY) Flatliner #03" />
+    <Entry Prefab="(NPC-SY) Flatliner #04" />
+    <Entry Prefab="(NPC-SY) Flatliner #05" />
+    <Entry Prefab="(NPC-SY) Flatliner #06" />
+    <Entry Prefab="(NPC-SY) Flatliner #07" />
   </Pool>
 
   <!-- What stands beside a road or a building: those above, and some more. -->
@@ -94,7 +91,8 @@
       Here only the loot is in them.
     -->
     <Entry Prefab="(NPC-SY) Antonio Vanderas #03" Yaw="180" />
-    <Entry Ref="Flatliners" />
+    <!-- The Weight is that of all seven together: each is half as common as most others here. -->
+    <Entry Ref="Flatliners" Weight="3.5" />
   </Pool>
 
   <!--
@@ -136,6 +134,7 @@
       <Up x="0" y="1" z="0" />
       <Forward x="0" y="0" z="-1" />
     </Entry>
-    <Entry Ref="Flatliners" />
+    <!-- The Weight is that of all seven together: each is half as common as most others here. -->
+    <Entry Ref="Flatliners" Weight="3.5" />
   </Pool>
 </ScrapyardContent>

@@ -110,15 +110,14 @@ class ContentTests(unittest.TestCase):
         def summed(pool, inner):
             return next(self.content.weight(entry) for entry in self.pools[pool].findall("Entry") if entry.get("Ref") == inner)
 
-        # The pools share one scale, so none of them needs a Weight in the next.
+        # The pools share one scale, so none of them needs a Weight in the next but the Flatliners, which are rarer.
         self.assertEqual({"DeckVehicles": None, "Antonio Vanderas #01": None, "Antonio Vanderas #02": None}, written("ParkedVehicles"))
         self.assertEqual(16.5, summed("ParkedVehicles", "DeckVehicles"))
         self.assertIsNone(written("DeckVehicles")["SmallDeckVehicles"])
         self.assertEqual(5, summed("DeckVehicles", "SmallDeckVehicles"))
-        self.assertEqual({"ParkedVehicles": None, "Antonio Vanderas #03": None, "Flatliners": None}, written("RoadVehicles"))
-        self.assertIsNone(written("MilitaryVehicles")["Flatliners"])
-        self.assertEqual({"Flatliner #0%d" % n: "0.5" for n in range(1, 8)}, written("Flatliners"))
-        self.assertEqual(3.5, summed("RoadVehicles", "Flatliners"))
+        self.assertEqual({"ParkedVehicles": None, "Antonio Vanderas #03": None, "Flatliners": "3.5"}, written("RoadVehicles"))
+        self.assertEqual("3.5", written("MilitaryVehicles")["Flatliners"])
+        self.assertEqual({"Flatliner #0%d" % n: None for n in range(1, 8)}, written("Flatliners"))
         self.assertEqual(18.5, summed("RoadVehicles", "ParkedVehicles"))
         civilian = written("CivilianVehicles")
         self.assertIsNone(civilian.pop("RoadVehicles"))
