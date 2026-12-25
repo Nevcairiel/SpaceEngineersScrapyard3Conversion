@@ -49,6 +49,14 @@ class CompareMeasuresTests(unittest.TestCase):
         self.assertEqual([FENCE + ": never spawned"], compare_measures.parts(self.pieces, "\n".join(fine[:2])))
         self.assertEqual([], compare_measures.parts(self.pieces, "\n".join(fine + [SHED + ": no place, slope 9° OVER: no place"])))
 
+    def test_a_piece_that_breaks(self):
+        line = "%s, place 1, slope 0.1°, piece 0 %s: moved 0.00 m, turned 0.0°, blocks 9 then %d, parts %d"
+        came = lambda left, count: compare_measures.parts(self.pieces, "\n".join([line % (HANGAR, HANGAR, 9, 1), line % (FENCE, FENCE, 9, 1), line % (SHED, SHED, left, count)]))
+        # What broke off is a part more. Fewer parts than the script counts are told all the same.
+        self.assertEqual([], came(8, 4))
+        self.assertEqual([SHED + ": came into 2 parts, the script counts 3"], came(8, 2))
+        self.assertEqual([SHED + ": came into 4 parts, the script counts 3"], came(9, 4))
+
     def test_parts_in_clusters(self):
         line = "%s, theme Farm seed 6, place 59, slope 0.0°, piece %d %s: moved 0.50 m, turned 0.0°, blocks 509 then 509, parts %d"
         fine = [line % (HANGAR, 0, HANGAR, 1), line % (HANGAR, 3, FENCE, 1)]
