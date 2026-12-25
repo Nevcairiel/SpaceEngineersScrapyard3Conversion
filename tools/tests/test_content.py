@@ -124,7 +124,7 @@ class ContentTests(unittest.TestCase):
         self.assertEqual("SCRAP", ET.fromstring(content.read("Data", "Factions.sbc")).find(".//Faction").get("Tag"))
         self.assertEqual([("RemoveBlocks", {"Name": "DeleteThisBlock"}), ("RemoveBlocks", {"Type": "RemoteControl"}), ("ClearInventories", {"Type": "CargoContainer"})],
                          [(rule.tag, rule.attrib) for rule in self.manifest.find("ProcessingRules")])
-        self.assertEqual([{"Id": "Building", "MaxSlope": "8", "MaxHeightVariation": "2"}, {"Id": "Loose", "MaxSlope": "12"}],
+        self.assertEqual([{"Id": "Building", "MaxSlope": "8", "MaxHeightVariation": "2"}, {"Id": "Loose", "MaxSlope": "12"}, {"Id": "MayTip", "MaxSlope": "12"}],
                          [found.attrib for found in self.manifest.iter("StructureProfile")])
 
     def test_every_file_is_listed(self):
@@ -195,7 +195,20 @@ class ContentTests(unittest.TestCase):
     def test_profiles(self):
         for name, piece in self.pieces.items():
             profile = piece.get("Profile") or next((pool.get("Profile") for pool in self.pools.values() if piece in list(pool)), None)
-            self.assertEqual("Building" if self.prefabs[name].has_static else "Loose", profile, name)
+            self.assertEqual("Building" if self.prefabs[name].has_static else "MayTip" if "Flatliner" in name else "Loose", profile, name)
+
+    def test_what_can_lie_on_its_side(self):
+        # Half of the Flatliners stand as built, and none lies on its roof. #02 was built lying down.
+        tips = [(1, (0, 0, 0), 2), (2, (90, 0, 0), 1), (3, (-90, 0, 0), 1)]
+        want = {NPC + "Flatliner #0%d" % number: tips for number in range(1, 8)}
+        want[NPC + "Flatliner #02"] = [(1, (0, 0, 0), 1)]
+        self.assertEqual(want, {name: self.content.poses(name) for name in self.content.structures if self.content.poses(name)})
+        # #02 as it was built is as wide and as high as #01 is on its side, not as #01 is on its wheels.
+        lying, tipped, upright = (prefab_measure.measure(self.prefabs[NPC + "Flatliner #0%d" % number], pose=pose).size
+                                  for number, pose in ((2, None), (1, (90, 0, 0)), (1, None)))
+        for want, got, other in zip(tipped[:2], lying, upright):
+            self.assertAlmostEqual(want, got, delta=.01)
+            self.assertNotAlmostEqual(other, got, delta=.3)
 
     # --- How they stand -------------------------------------------------------------------------
 
@@ -423,7 +436,11 @@ class ContentTests(unittest.TestCase):
         for piece in self.defined:
             for slot in self.pinned(piece):
                 # Always one, as in the old mod. The vehicles of the station were all as common.
-                self.assertEqual(set(), set(slot.attrib) - {"Ref"})
+                self.assertEqual(set(), set(slot.attrib) - {"Ref", "Poses"})
+                # A vehicle faces either way. Under a roof it stands on its wheels, whatever poses it may get.
+                dumpster, highway = slot.get("Ref") == "Dumpsters", "Highway" in content.key(piece)
+                self.assertEqual("90" if dumpster else "0 180", slot.find("Pinned").get("Yaw"))
+                self.assertEqual(None if dumpster or highway else "false", slot.get("Poses"))
                 self.assertEqual([], [entry.get("Weight") for entry in slot.findall("Entry") if entry.get("Weight")])
 
     def test_deck_vehicles(self):
@@ -456,7 +473,7 @@ class ContentTests(unittest.TestCase):
                     checked += 1
                 for first, second in zip(vehicles, vehicles[1:]):
                     self.assertFalse(any(overlap(a, b) for a in first for b in second), name)
-        self.assertEqual(7 * 20 + 2 * 2 * 18 + 5 + 2, checked)
+        self.assertEqual(2 * (7 * 20 + 2 * 2 * 18 + 5 + 2), checked)
 
     def test_where_they_are(self):
         for short, places in {"Hangar #01": [(-1.25, 2.5, 1.25)], "Hangar #02": [(7.5, 2.5, 0)], "Highway #01": [(-2.5, 10, 2), (2.5, 10, 11.25)], "Highway #02": [(0, 10, -8.75), (-2.5, 10, 6.25)],

@@ -72,10 +72,17 @@
     <Entry Prefab="(NPC-SY) Antonio Vanderas #02" Yaw="180" />
   </Pool>
 
-  <!-- For the roads and for the military. #02 lies on its side, as its author meant it to. -->
-  <Pool Id="Flatliners" Profile="Loose">
+  <!--
+    For the roads and for the military. The profile has the ways they can lie: one of two stands on its
+    wheels, and the other lies on its right or left side.
+  -->
+  <Pool Id="Flatliners" Profile="MayTip">
     <Entry Prefab="(NPC-SY) Flatliner #01" />
-    <Entry Prefab="(NPC-SY) Flatliner #02" />
+    <!--
+      Built lying on its side, as its author meant it to. A Pose of its own takes the place of all
+      those of the profile, and one without a turn leaves the piece as it was built.
+    -->
+    <Entry Prefab="(NPC-SY) Flatliner #02"><Pose /></Entry>
     <Entry Prefab="(NPC-SY) Flatliner #03" />
     <Entry Prefab="(NPC-SY) Flatliner #04" />
     <Entry Prefab="(NPC-SY) Flatliner #05" />

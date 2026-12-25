@@ -33,6 +33,7 @@ is written, and the third where to look.
 | A mod of several files | `<ScrapyardManifest Id SchemaVersion>`, `<File>`, `<ScrapyardContent>` | `Manifest.xml` and any other file |
 | What holds for the whole mod | `<Defaults Owner Loot Processing Spacing>` | `Manifest.xml` |
 | Limits that structures share | `<StructureProfile Id MaxSlope MaxHeightVariation>` | `Building` and `Loose` in `Manifest.xml` |
+| Several ways to lie, some more likely | `<Pose Roll Weight>` | `MayTip` in `Manifest.xml`. `Flatliner #02` in `Structures/Vehicles.xml` has one of its own |
 | Slots that themes share | `<SlotProfile Id Count Chance>` | `MaybeShed` and the others in `Manifest.xml` |
 | Taking blocks out of a prefab | `<ProcessingRules Id>`, `<RemoveBlocks Name Type>`, `<ClearInventories Type>` | `StripLegacyHelpers` in `Manifest.xml` |
 | A prefab as a piece | `<Structure Id Prefab Profile>` | `Structures/Trains.xml` |
@@ -47,6 +48,8 @@ is written, and the third where to look.
 | A place that comes more often | `<Theme Weight>` | `CivilianVehicles` in `Themes/Wrecks.xml` |
 | What stands around it | `<Slot Ref Count Chance Profile Spacing>`, `<Scatter Distance>` | `Industrial` in `Themes/Works.xml` |
 | Something at a fixed spot of a piece | `<Pinned>`, `<Offset x y z>` | `Highways` in `Structures/Roads.xml` |
+| Facing one way or the other | `<Pinned Yaw>` with several numbers, as in `Yaw="0 180"` | `Hangars` in `Structures/Buildings.xml` |
+| Only pieces as they were built | `<Slot Poses>` | `Hangars` in `Structures/Buildings.xml` |
 | The same on the ground beside it | `<Pinned OnGround Yaw>` | `ServiceStations` in `Structures/Buildings.xml` |
 | A row somewhere near | `<Line Distance Direction FaceParent Yaw Gap>` | `YardFence` and `PassingPowerLine` in `Manifest.xml` |
 | A row that joins the piece it starts from | `<Line>` with `<Offset x z>` | `Track1` in `Manifest.xml` |
@@ -74,6 +77,8 @@ These have no honest use in this mod:
 | `<Slot Required>`, `<SlotProfile Required>`, `<Anchor Required>` | What the slot belongs to doesn't stand without this piece: the whole place, or only the piece whose slot it is | A place here is still one without any of its pieces |
 | `<SlotProfile Spacing>`, `<Anchor Spacing Profile Chance>` | What a slot has, on a profile and on an anchor | Only single slots need their own `Spacing`, and an anchor always comes |
 | `<Scatter Yaw FaceParent>` | Turns a scattered piece to the anchor | A wreck lies as it fell |
+| `<SlotProfile Poses>`, `<Anchor Poses>` | Takes no poses, on a profile and on an anchor | Only what is parked inside has to stand upright |
+| `<Pose Pitch Yaw>` | Stands a piece on its nose or tail, or turns it on the map | None of the wrecks fell that way, and a scattered one faces anywhere already |
 | `<Rule Fraction>` | Fills a share of the blocks, not a number | The old mod had numbers |
 | `<Datapads Count>`, `<Datapad Weight>` | Several datapads, and some more likely | One is enough, and none is rarer |
 | `<Signal Enabled>` | Keeps a theme without a marker | Every place may have one |

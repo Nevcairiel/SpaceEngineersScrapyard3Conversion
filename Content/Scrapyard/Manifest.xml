@@ -76,6 +76,17 @@
     they settle by themselves. The ground may differ by the 3 m that the engine takes without a value.
   -->
   <StructureProfile Id="Loose" MaxSlope="12" />
+  <!--
+    For vehicles that are found on their side too. Each piece draws one Pose. The first has no angle
+    and is the vehicle as it was built, as often as both others together. Roll 90 lays it on its right
+    side and -90 on its left. The engine measures each way by itself, so it lies on the ground and not
+    in it. A profile takes nothing from another one, so the slope of Loose is here again.
+  -->
+  <StructureProfile Id="MayTip" MaxSlope="12">
+    <Pose Weight="2" />
+    <Pose Roll="90" />
+    <Pose Roll="-90" />
+  </StructureProfile>
 
   <!--
     Slots that several themes have in common. A profile holds how often and where, and the slot that

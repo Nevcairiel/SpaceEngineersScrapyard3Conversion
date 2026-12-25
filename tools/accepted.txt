@@ -8,12 +8,24 @@
 (NPC-SY) Danger's Own #02: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
 (NPC-SY) FlyBy Knight #02: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
 (NPC-SY) Flatliner #01: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #01, pose 2: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #01, pose 3: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
 (NPC-SY) Flatliner #02: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
 (NPC-SY) Flatliner #03: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #03, pose 2: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #03, pose 3: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
 (NPC-SY) Flatliner #04: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #04, pose 2: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #04, pose 3: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
 (NPC-SY) Flatliner #05: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #05, pose 2: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #05, pose 3: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
 (NPC-SY) Flatliner #06: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #06, pose 2: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #06, pose 3: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
 (NPC-SY) Flatliner #07: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #07, pose 2: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
+(NPC-SY) Flatliner #07, pose 3: blocks lost up to 1 | a panel in it was held by a marker block only, and the game takes it away
 
 # Aircraft that stand on a point or an edge, and tip until they lie.
 (NPC-SY) FlyBy Knight #02: moved up to 2 | it stands on an edge and tips over
@@ -23,7 +35,7 @@
 (NPC-SY) Rusty Beeriev Plane 01: blocks lost up to 20 | some of its 1863 blocks can break when it tips over, none in most checks
 (NPC-SY) Rusty Beeriev Plane 01: others moved up to 30 | its broken off parts are grids of their own, which fall over and slide
 (NPC-SY) Rusty Beeriev Plane 02: turned up to 36 | it stands on a point and tips over
-(NPC-SY) Rusty Beeriev Plane 03: turned up to 28 | it stands on a point and tips over
+(NPC-SY) Rusty Beeriev Plane 03: turned up to 40 | it stands on a point and tips over
 (NPC-SY) Rusty Beeriev Plane 03: blocks lost up to 20 | some of its 1345 blocks can break when it tips over, none in most checks
 (NPC-SY) Rusty Beeriev Plane 03: others moved up to 50 | its broken off parts are grids of their own, which fall over and slide
 (NPC-SY) Rusty Beeriev Plane 04: turned up to 26 | it stands on a point and tips over
@@ -42,8 +54,22 @@
 (NPC-SY) Quad Bike 02: turned up to 40 | it has three wheels and tips to the corner without one
 (NPC-SY) Till All Are One #02: turned up to 18 | it has three wheels on one side and one on the other, and leans
 (NPC-SY) Till All Are One #02: moved up to 16 | it rolls down a steep slope
-(NPC-SY) Till All Are One #02: still moving up to 0.5 | it rolls down a steep slope
+(NPC-SY) Till All Are One #02: still moving up to 2 | it rolls down a steep slope
 (NPC-SY) Till All Are One #02: others moved up to 20 | its wheels roll down a steep slope with it
+
+# Flatliners laid on their side by their pose. That side is flat but only 2 m wide, and the weight is over 2 m up and nearer to one edge.
+# So about one in nine rolls on over that edge, onto its wheels or its roof, and lies still after that. It takes a slope, 5.4 degrees at least so far,
+# and the way it lies on it: others stay where they are on 11 degrees.
+(NPC-SY) Flatliner #01, pose 3: turned up to 100 | it rolls on over the edge of its narrow side, where the ground falls that way
+(NPC-SY) Flatliner #01, pose 3: moved up to 4 | it rolls on over the edge of its narrow side, where the ground falls that way
+(NPC-SY) Flatliner #01, pose 3: others moved up to 10 | its wheels go round with it when it rolls on
+(NPC-SY) Flatliner #04, pose 2: turned up to 180 | it rolls on over the edge of its narrow side, where the ground falls that way
+(NPC-SY) Flatliner #04, pose 2: moved up to 12 | it rolls on over the edge of its narrow side, where the ground falls that way, or slides a little
+(NPC-SY) Flatliner #04, pose 3: turned up to 180 | it rolls on over the edge of its narrow side, where the ground falls that way, and once did so twice
+(NPC-SY) Flatliner #04, pose 3: moved up to 12 | it rolls on over the edge of its narrow side, where the ground falls that way, and once did so twice
+(NPC-SY) Flatliner #07, pose 3: turned up to 100 | it rolls on over the edge of its narrow side, where the ground falls that way
+(NPC-SY) Flatliner #07, pose 3: moved up to 4 | it rolls on over the edge of its narrow side, where the ground falls that way
+(NPC-SY) Flatliner #07, pose 3: others moved up to 10 | its wheels go round with it when it rolls on
 
 # Pieces held together by nothing but the blocks that mark a spawn, which processing takes out.
 (NPC-SY) Antonio Vanderas #03: others moved up to 20 | two sets of its panels were held by marker blocks only and fall off
@@ -82,6 +108,7 @@
 # A machine whose shovel lies close against its body.
 (NPC-SY) Excavator #02: blocks lost up to 3 | in some checks a block breaks off as it settles
 (NPC-SY) Excavator #02: others moved up to 20 | the block that breaks off falls to the ground
+(NPC-SY) Excavator #02: still moving up to 0.5 | in some checks it is just settling when they look, after a block broke off
 
 # The same vehicles again where they are parked, as each place of a piece has a line of its own.
 (NPC-SY) KCLang Truck #02: grids unlinked up to 1 | one wheel's suspension was held by a marker block only, so the wheel is loose

@@ -57,6 +57,17 @@ corrected.
 Flatliner #02 lies on its side, unlike the other six. It was set upright too at first, but its author meant it to
 lie, so since 25 December 2026 it does again.
 
+**Lying on their side by chance.** Since 25 December 2026 the other six Flatliners have three poses, from the
+profile `MayTip`: half of them stand on their wheels, a quarter lie on the right side and a quarter on the left.
+Hendrik chose the odds. They find a place as often as before, at 59 of the 200. The side they lie on is flat but
+only 2 m wide, and their weight is over 2 m up and nearer to one edge. So some roll on over that edge, onto their
+wheels or their roof: 4 of the 36 that a whole check spawns lying down, on slopes of 5.4° to 10.7°. Others lie
+still on 11°. Nothing breaks, and they come to rest.
+
+**Facing either way.** On the same day the vehicles in the hangars, service stations and on the highways got two
+facings, `Yaw="0 180"`. There is room for both everywhere. In the hangars and service stations the slots have
+`Poses="false"` as well, so nothing lies on its side in there, whatever gets poses later.
+
 Where a vehicle has no driver's seat, headlights, steered wheels or a twin that has one say where its nose is, and
 the shape of the helicopters shows it as well. The four dumpsters have no front. The Wheelbarrow stands sideways by
 its wheel, as in the old mod. WRK-2 Rusty Berry #01 lies on its side, unlike #02 and #03, which suits a crashed
@@ -88,7 +99,7 @@ where these were larger.
 
 | Pieces | What happens | What would help |
 | --- | --- | --- |
-| Danger's Own #02, FlyBy Knight #02, Flatliner #01 to #07 | Lose one panel that only a marker block held | Take the panel out |
+| Danger's Own #02, FlyBy Knight #02, Flatliner #01 to #07 in every pose | Lose one panel that only a marker block held | Take the panel out |
 | FlyBy Knight #01, Skuda #02, Locust Recon Buggy #02, WRK-2 Rusty Berry #02, WRK-6 Rusty Bird #02, WRK-64 Rusty Crane #02 | Fall in two, as only marker blocks held them together | A block in place of the marker |
 | Antonio Vanderas #03 | Two sets of panels fall off, for the same reason | The same |
 | Shed Long #03 | Its cargo container falls to the floor, for the same reason | The same |
@@ -97,6 +108,7 @@ where these were larger.
 | KCLang Truck #02 | A wheel rolls away, 18.5 m at most, for the same reason | The same |
 | Rail Ballast 2C | The buffers of its two wagons are built 0.43 m into each other. In one of 35 spawns they burst: 31 of 1746 blocks were lost, and parts flew 15.4 m | Move one wagon by half a metre |
 | Excavator #02 | Its shovel lies close against its body. In some checks a block or two broke off as it settled | Fine as it is |
+| Flatliner #01, #04 and #07, laid on their side | Now and then roll on over the edge of their narrow side, see above | Fine for a wreck. Otherwise more `Weight` for the pose as built |
 | Construction Scout 01, Cool Bus #02, Flatliner #06 and #07, Locust Recon Buggy #01, Scav #01, Skuda #03, Tom Cruiser #02 and #03, Tractor and Cultivator, Till All Are One #02, Quad Bike 02 | Lean by 15° to 34°, as wheels are missing | Fine for a wreck. Otherwise the missing wheels |
 | Till All Are One #02 | Also rolls down a steep slope, 12.4 m at most, and was still rolling then | A lower `MaxSlope`, without an edit |
 | Rusty Beeriev Plane 01 to 04, WRK-6 Rusty Bird #01, FlyBy Knight #02 | Stand on a point or an edge and tip over. Broken off parts of the planes slide up to 39 m, Plane 01 can lose 8 of its 1863 blocks and Plane 03 one of its 1345 | Build them lying down |

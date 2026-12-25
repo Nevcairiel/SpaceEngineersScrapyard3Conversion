@@ -10,50 +10,54 @@
     parent's bottom: x is to the right, y up and z to the back. The floor is 2.5 m over the bottom.
     Each vehicle stands in the middle of the largest rectangle of level floor with nothing within
     7.5 m over it. The old mod dropped them at one offset from the Remote Control in all seven.
+
+    A vehicle was driven in or backed in: with two numbers in Yaw each one draws one of them, both as
+    likely. 0 faces as the hangar does and 180 the other way. Poses="false" has them stand as built.
+    None of them has a Pose now, but one that gets some must not lie on its side in here.
   -->
   <Pool Id="Hangars" Profile="Building">
     <Entry Prefab="(NPC-SY) Hangar #01" GroundOffset="-1.25">
       <!-- Free: 12.5 by 22.5 m, 7.5 m high. -->
-      <Slot Ref="ParkedVehicles">
-        <Pinned><Offset x="-1.25" y="2.5" z="1.25" /></Pinned>
+      <Slot Ref="ParkedVehicles" Poses="false">
+        <Pinned Yaw="0 180"><Offset x="-1.25" y="2.5" z="1.25" /></Pinned>
       </Slot>
     </Entry>
     <Entry Prefab="(NPC-SY) Hangar #02" GroundOffset="-1.12">
       <!-- Free: 5 by 15 m, 7.5 m high. -->
-      <Slot Ref="ParkedVehicles">
-        <Pinned><Offset x="7.5" y="2.5" z="0" /></Pinned>
+      <Slot Ref="ParkedVehicles" Poses="false">
+        <Pinned Yaw="0 180"><Offset x="7.5" y="2.5" z="0" /></Pinned>
       </Slot>
     </Entry>
     <Entry Prefab="(NPC-SY) Hangar #03" GroundOffset="-1.25">
       <!-- Free: 5 by 10 m, 7.5 m high. -->
-      <Slot Ref="ParkedVehicles">
-        <Pinned><Offset x="0" y="2.5" z="-2.5" /></Pinned>
+      <Slot Ref="ParkedVehicles" Poses="false">
+        <Pinned Yaw="0 180"><Offset x="0" y="2.5" z="-2.5" /></Pinned>
       </Slot>
     </Entry>
     <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
     <Entry Prefab="(NPC-SY) Hangar #04" GroundOffset="-1.92">
       <!-- Free: 10 by 25 m, 7.5 m high. -->
-      <Slot Ref="ParkedVehicles">
-        <Pinned><Offset x="-2.5" y="2.5" z="0" /></Pinned>
+      <Slot Ref="ParkedVehicles" Poses="false">
+        <Pinned Yaw="0 180"><Offset x="-2.5" y="2.5" z="0" /></Pinned>
       </Slot>
     </Entry>
     <Entry Prefab="(NPC-SY) Hangar #05" GroundOffset="-1.57">
       <!-- Free: 12.5 by 15 m, 7.5 m high. -->
-      <Slot Ref="ParkedVehicles">
-        <Pinned><Offset x="-1.25" y="2.5" z="-2.5" /></Pinned>
+      <Slot Ref="ParkedVehicles" Poses="false">
+        <Pinned Yaw="0 180"><Offset x="-1.25" y="2.5" z="-2.5" /></Pinned>
       </Slot>
     </Entry>
     <Entry Prefab="(NPC-SY) Hangar #06" GroundOffset="-2.27">
       <!-- Free: 15 by 10 m, 7.5 m high. -->
-      <Slot Ref="ParkedVehicles">
-        <Pinned><Offset x="-2.5" y="2.5" z="7.5" /></Pinned>
+      <Slot Ref="ParkedVehicles" Poses="false">
+        <Pinned Yaw="0 180"><Offset x="-2.5" y="2.5" z="7.5" /></Pinned>
       </Slot>
     </Entry>
     <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
     <Entry Prefab="(NPC-SY) Hangar #07" GroundOffset="-1.93">
       <!-- Free: 10 by 25 m, 7.5 m high. -->
-      <Slot Ref="ParkedVehicles">
-        <Pinned><Offset x="-2.5" y="2.5" z="0" /></Pinned>
+      <Slot Ref="ParkedVehicles" Poses="false">
+        <Pinned Yaw="0 180"><Offset x="-2.5" y="2.5" z="0" /></Pinned>
       </Slot>
     </Entry>
   </Pool>
@@ -124,15 +128,15 @@
   </Pool>
 
   <!--
-    Each has a vehicle under its canopy and a dumpster outside. A pinned piece without a turn of its
-    own faces as the building does. In the old mod the vehicle stood 6 m outside the wall and the
-    dumpster in the building.
+    Each has a vehicle under its canopy and a dumpster outside. The vehicle came from one side or the
+    other and stands on its wheels, as in the hangars. In the old mod it stood 6 m outside the wall
+    and the dumpster in the building.
   -->
   <Pool Id="ServiceStations" Profile="Building">
     <Entry Prefab="(NPC-SY) Service Station #01" GroundOffset="-1.8">
       <!-- Free: 5 by 7.5 m, 2.5 m high. Only the vehicles of this pool are small enough. -->
-      <Slot Ref="SmallDeckVehicles">
-        <Pinned><Offset x="-6.25" y="2.5" z="-1.25" /></Pinned>
+      <Slot Ref="SmallDeckVehicles" Poses="false">
+        <Pinned Yaw="0 180"><Offset x="-6.25" y="2.5" z="-1.25" /></Pinned>
       </Slot>
       <!--
         OnGround sets it on the terrain, on the side away from the lane, so it needs no height.
@@ -147,10 +151,10 @@
         is more free floor in the shop, but no car belongs there. Only these two are narrow enough, so the
         slot lists them itself.
       -->
-      <Slot>
+      <Slot Poses="false">
         <Entry Ref="(NPC-SY) Rust and Ready #02" />
         <Entry Ref="(NPC-SY) Rust and Ready #03" />
-        <Pinned><Offset x="-5" y="2.5" z="0" /></Pinned>
+        <Pinned Yaw="0 180"><Offset x="-5" y="2.5" z="0" /></Pinned>
       </Slot>
       <!--
         OnGround sets it on the terrain, on the side away from the lane, so it needs no height.

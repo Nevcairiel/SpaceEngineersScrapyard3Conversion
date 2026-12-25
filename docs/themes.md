@@ -132,7 +132,7 @@ warning and every figure over a limit has a reason in `tools/accepted.txt`.
 
 ## For part 3
 
-What the engine could do better, to be decided in part 3. Nothing of it is changed in this part.
+What the engine could do better, to be decided in part 3. Nothing of it was changed in part 2.
 
 - **A line whose first piece fails is dropped whole.** Every later piece that fails only leaves a hole. In the
   clusters of 25 December 2026 (run `2026-12-25T10:49:33`) 41 pieces of track were missing: 18 had too uneven
@@ -147,5 +147,6 @@ What the engine could do better, to be decided in part 3. Nothing of it is chang
 - **Each piece of a line takes its height from its own ground, and static ones stand upright.** So track on a slope
   goes in steps. The pieces of a line could share one height or slope.
 - **A piece could lie in several ways, and a slot could face several ways.** A car upright or on its side, and a
-  vehicle in a hangar facing either end. Hendrik chose how on 25 December 2026, see the
+  vehicle in a hangar facing either end. Done since: the Flatliners and the parked vehicles use it, see
+  [the pieces](pieces.md) and the
   [design](https://github.com/Nevcairiel/SpaceEngineersScrapyard3/blob/master/docs/plans/2026-12-25-poses-design.md).
