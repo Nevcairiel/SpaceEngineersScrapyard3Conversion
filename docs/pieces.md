@@ -35,7 +35,7 @@ These are in [corrections.py](../tools/corrections.py), and as comments in the X
 | Pieces | What | Why |
 | --- | --- | --- |
 | Fence #01 to #03 | Turned by 90° | Built with the wall along their forward. Now a line to the right joins them end to end |
-| 25 vehicles and aircraft, see below | Their nose is in front | Hendrik's flight. The old mod turned them by a Remote Control that looks another way |
+| 24 vehicles and aircraft, see below | Their nose is in front | Hendrik's flight. The old mod turned them by a Remote Control that looks another way |
 | Ballast 2 and 3, bridge 1, station benches | Turned by 90° | Hendrik's flight. The rails now run along the forward of all track |
 | Scav #01 | Faces as its first Remote Control | It has two that look opposite ways. The cockpit looks this way too |
 | Highway #01 and #02 | Two spots for vehicles each | The deck is dented. The spots are where it is mostly flat |
