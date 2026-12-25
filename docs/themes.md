@@ -145,7 +145,8 @@ What the engine could do better, to be decided in part 3. Nothing of it was chan
   Several directions could be tried, and the one kept where most of the line stands.
 - **How long a job looks for a site.** On average it tried 6 candidates for a lone wreck, 9 to 14 for most places,
   18 for `ServiceStation`, 22 for `Warehouse` and 23 for `Hangar`. With 96 candidates 19 % of the jobs of the last two
-  found none.
+  found none. Hendrik decided to leave it: more than 2 m of height difference would bring the ground through their
+  floors. A theme that is too rare in play gets more weight.
 - **Each piece of a line takes its height from its own ground, and static ones stand upright.** So track on a slope
   goes in steps. The pieces of a line could share one height or slope.
 - **A piece could lie in several ways, and a slot could face several ways.** A car upright or on its side, and a

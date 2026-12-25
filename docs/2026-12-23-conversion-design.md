@@ -315,11 +315,12 @@ With the converted mod they can be measured. Each ends in a decision by Hendrik 
 recommendation, or in a small fix in SY. The roadmap has the details under *phase 12*.
 
 - Does anything break without spawn protection?
-- Does freeing a prefab give memory back? If not, the unloading is dropped.
-- How long does planning take, and does it need a thread of its own, or a cheap look at the
-  ground before a plan is tried?
-- How often does a job find no site, and how much height variation may wide
-  buildings have?
+- ~~Does freeing a prefab give memory back? If not, the unloading is dropped.~~ It does, so the
+  unloading stays.
+- ~~How long does planning take, and does it need a thread of its own, or a cheap look at the
+  ground before a plan is tried?~~ 0.4 ms for an average job. Neither is built.
+- ~~How often does a job find no site, and how much height variation may wide
+  buildings have?~~ 3 in 100. It stays at 2 m, as more would bring the ground through the floors.
 - How many buildings keep a tree?
 - What happens to loose pieces that fall apart when their helper blocks go?
 - Which saved scripts, timers and warheads do the prefabs carry, and what should
