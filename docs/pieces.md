@@ -137,8 +137,8 @@ from the prefabs. No player was near, so none was seen to go off.
 - Harmless: the four warheads of Tower Crane #03 are not armed. The turrets of Hangar #01, #02 and #04 are broken, as
   are the beacons that are switched on. The only script, in M8 Collie Pickup #02, is in a broken block. The two timers of
   Shed Long #06 start each other and make a light blink.
-- To take one out, give the piece a `Processing` of its own with, for example, `<RemoveBlocks Type="Warhead" />` beside
-  the rules of `StripLegacyHelpers`.
+- To take one out, write a set of rules with, for example, `<RemoveBlocks Type="Warhead" />` and name it in the piece's
+  `Processing`, together with `StripLegacyHelpers`.
 
 ## For part 2
 
