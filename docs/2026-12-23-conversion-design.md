@@ -314,7 +314,8 @@ looks wrong.
 With the converted mod they can be measured. Each ends in a decision by Hendrik with a
 recommendation, or in a small fix in SY. The roadmap has the details under *phase 12*.
 
-- Does anything break without spawn protection?
+- ~~Does anything break without spawn protection?~~ 8 of 7735 pieces lost blocks that it might
+  have saved, all of them wrecks. It is not built.
 - ~~Does freeing a prefab give memory back? If not, the unloading is dropped.~~ It does, so the
   unloading stays.
 - ~~How long does planning take, and does it need a thread of its own, or a cheap look at the
