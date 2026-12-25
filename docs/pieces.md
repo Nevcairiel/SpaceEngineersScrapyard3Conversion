@@ -61,8 +61,8 @@ lie, so since 25 December 2026 it does again.
 profile `MayTip`: half of them stand on their wheels, a quarter lie on the right side and a quarter on the left.
 Hendrik chose the odds. They find a place as often as before, at 59 of the 200. The side they lie on is flat but
 only 2 m wide, and their weight is over 2 m up and nearer to one edge. So some roll on over that edge, onto their
-wheels or their roof: 4 of the 36 that a whole check spawns lying down, on slopes of 5.4° to 10.7°. Others lie
-still on 11°. Nothing breaks, and they come to rest.
+wheels: 4 of the 36 that a whole check spawns lying down, on slopes of 5.4° to 10.4°. Others lie still on 11°.
+Nothing breaks, and they come to rest.
 
 **Facing either way.** On the same day the vehicles in the hangars, service stations and on the highways got two
 facings, `Yaw="0 180"`. There is room for both everywhere. In the hangars and service stations the slots have
@@ -105,7 +105,7 @@ where these were larger.
 | Shed Long #03 | Its cargo container falls to the floor, for the same reason | The same |
 | Shed Small #03 and #04 | The workbench falls 0.5 m to the floor, for the same reason. Now and then it tips over and falls out, 4.95 m at most | The same |
 | Tower Crane #01 | Its jib falls down and loses 3 blocks, for the same reason | The same |
-| KCLang Truck #02 | A wheel rolls away, 18.5 m at most, for the same reason | The same |
+| KCLang Truck #02 | A wheel rolls away, 20.2 m at most, for the same reason | The same |
 | Rail Ballast 2C | The buffers of its two wagons are built 0.43 m into each other. In one of 35 spawns they burst: 31 of 1746 blocks were lost, and parts flew 15.4 m | Move one wagon by half a metre |
 | Excavator #02 | Its shovel lies close against its body. In some checks a block or two broke off as it settled | Fine as it is |
 | Flatliner #01, #04 and #07, laid on their side | Now and then roll on over the edge of their narrow side, see above | Fine for a wreck. Otherwise more `Weight` for the pose as built |
