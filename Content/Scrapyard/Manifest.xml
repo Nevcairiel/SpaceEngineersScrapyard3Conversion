@@ -33,9 +33,9 @@
   <!--
     Set once for the whole mod: whose the wrecks are (Data/Factions.sbc), what is in them, and what
     is taken out of the prefabs. A theme can have another Owner and other Loot, a structure other
-    Loot and other Processing. Spacing is the open ground in metres that a piece keeps to all others,
-    unless its slot has a Spacing of its own: 2 m, so that a wreck doesn't touch the next wall. The
-    pieces of one line and those pinned at a fixed height are not held to it.
+    Loot and other Processing. Spacing is the open ground in metres between two pieces: 2 m, so
+    that a wreck doesn't touch the next wall. A slot can have its own, and of two pieces the larger
+    one counts. The pieces of one line and those that are pinned are placed without it.
   -->
   <Defaults Owner="SCRAP" Loot="BasicLoot" Processing="StripLegacyHelpers" Spacing="2" />
 

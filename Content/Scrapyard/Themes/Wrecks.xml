@@ -12,16 +12,17 @@
   </Theme>
 
   <!--
-    A civilian vehicle, sometimes with another beside it. The old mod had three themes for this: a second
-    vehicle came never in the first, in 7.1 % of the second and in 43.4 % of the third. That is 16.8 % of
-    all three. Each theme was as likely as any other, so this one has the Weight of three.
+    A civilian vehicle, sometimes with another beside it. The old mod had three themes for this. By its
+    lists a second vehicle was meant to come never in the first, in 7.1 % of the second and in 43.4 % of
+    the third. That is 16.8 % of all three. Each theme was as likely as any other, so this one has the
+    Weight of three.
   -->
   <Theme Id="CivilianVehicles" Weight="3">
     <Anchor Ref="CivilianVehicles" />
     <Slot Ref="RoadVehicles" Chance="0.1684"><Scatter Distance="5-15" /></Slot>
   </Theme>
 
-  <!-- A tank, a truck or what is left of it, alone as in the old mod. -->
+  <!-- A buggy, a pickup or a Flatliner, alone as in the old mod. -->
   <Theme Id="MilitaryVehicles">
     <Anchor Ref="MilitaryVehicles" />
   </Theme>
