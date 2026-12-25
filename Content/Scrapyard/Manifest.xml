@@ -21,14 +21,23 @@
   <File>Scrapyard/Structures/Machines.xml</File>
   <File>Scrapyard/Structures/Vehicles.xml</File>
   <File>Scrapyard/Structures/Aircraft.xml</File>
+  <!-- The places they make up -->
+  <File>Scrapyard/Themes/Lines.xml</File>
+  <File>Scrapyard/Themes/Roads.xml</File>
+  <File>Scrapyard/Themes/Works.xml</File>
+  <File>Scrapyard/Themes/Farm.xml</File>
+  <File>Scrapyard/Themes/Wrecks.xml</File>
+  <!-- What is in the wrecks -->
   <File>Scrapyard/Loot.xml</File>
 
   <!--
     Set once for the whole mod: whose the wrecks are (Data/Factions.sbc), what is in them, and what
     is taken out of the prefabs. A theme can have another Owner and other Loot, a structure other
-    Loot and other Processing.
+    Loot and other Processing. Spacing is the open ground in metres that a piece keeps to all others,
+    unless its slot has a Spacing of its own: 2 m, so that a wreck doesn't touch the next wall. The
+    pieces of one line and those pinned at a fixed height are not held to it.
   -->
-  <Defaults Owner="SCRAP" Loot="BasicLoot" Processing="StripLegacyHelpers" />
+  <Defaults Owner="SCRAP" Loot="BasicLoot" Processing="StripLegacyHelpers" Spacing="2" />
 
   <!--
     The prefabs were built for the old spawner, which needed a Remote Control in each of them. The
@@ -60,4 +69,28 @@
   <StructureProfile Id="Building" MaxSlope="8" MaxHeightVariation="2" />
   <!-- Loose is for vehicles and other things that settle by themselves -->
   <StructureProfile Id="Loose" MaxSlope="12" />
+
+  <!--
+    Slots that several themes have in common. A profile holds how often and where, and the slot that
+    names it says what comes. What a slot sets itself takes the place of the profile's.
+  -->
+  <!--
+    A shed nearby. In the old list the sheds had 34 parts of 164, and the rest stood for none. So one
+    comes in 20.7 % of the places.
+  -->
+  <SlotProfile Id="MaybeShed" Chance="0.2073"><Scatter Distance="10-20" /></SlotProfile>
+  <!-- A wreck that somebody left there. By the old list one comes in 7.1 % of the places. -->
+  <SlotProfile Id="RareVehicle" Chance="0.0712"><Scatter Distance="5-15" /></SlotProfile>
+  <!--
+    A run of fence. FaceParent turns the first panel to the anchor, and Direction, clockwise from there,
+    lets the line go on to its right. So the wall stands across the view from the anchor.
+  -->
+  <SlotProfile Id="YardFence" Count="4"><Line Distance="10-25" Direction="90" FaceParent="true" /></SlotProfile>
+  <!--
+    Two or three pylons that pass the place. A line runs along the forward of its first piece. That one
+    faces the anchor and is turned a quarter from there, so that the line doesn't run into the buildings.
+  -->
+  <SlotProfile Id="PassingPowerLine" Count="2-3">
+    <Line Distance="20-60" FaceParent="true" Yaw="90" Gap="40-60" />
+  </SlotProfile>
 </ScrapyardManifest>

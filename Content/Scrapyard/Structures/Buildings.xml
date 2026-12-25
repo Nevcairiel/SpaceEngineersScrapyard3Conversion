@@ -104,15 +104,23 @@
     <Entry Prefab="(NPC-SY) Warehouse #04" GroundOffset="-0.94" />
   </Pool>
 
-  <!--
-    Half of the old list stood for no office. That chance belongs to the slot that uses the pool.
-  -->
+  <!-- Half of the old list stood for no office. That is in the pool below, as an anchor can't be nothing. -->
   <Pool Id="Offices" Profile="Building">
     <Entry Prefab="(NPC-SY) Office #01" GroundOffset="-1.62" />
     <Entry Prefab="(NPC-SY) Office #02" GroundOffset="-1.44" />
     <Entry Prefab="(NPC-SY) Office #03" GroundOffset="-1.51" />
     <Entry Prefab="(NPC-SY) Office #04" GroundOffset="-0.91" />
     <Entry Prefab="(NPC-SY) Office #05" GroundOffset="-0.56" />
+  </Pool>
+
+  <!--
+    An office or nothing, one as likely as the other. A slot with a Count of 4 picks from it four times,
+    so each of the four has a chance of its own. A Chance on the slot would be asked once for all four,
+    and a Count of 0-4 would make every number of offices as likely.
+  -->
+  <Pool Id="MoreOffices" NothingWeight="1">
+    <!-- Without a Weight the pool would weigh as much as its five offices. -->
+    <Entry Ref="Offices" Weight="1" />
   </Pool>
 
   <!--

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Places with large buildings. The slots of a theme are filled in the order they are written, and each
+  piece takes ground from those after it. So the largest come first here. One that finds no room is left
+  out, and the rest of the place stands. The head of Lines.xml says what a theme is.
+-->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
+  <!--
+    A works: a building with five more around it. The pylons are a Line that passes by, where the old mod
+    scattered two of them. New is the warehouse. The old mod named a list for it that it didn't have, so
+    none ever came.
+  -->
+  <Theme Id="Industrial">
+    <Anchor Ref="Industrial" />
+    <Slot Ref="Warehouses" Chance="0.5"><Scatter Distance="15-40" /></Slot>
+    <!-- Spacing is the open ground to every other piece. 5 m leave a way between the buildings. -->
+    <Slot Ref="Industrial" Count="5" Spacing="5"><Scatter Distance="10-60" /></Slot>
+    <Slot Ref="Pylons" Profile="PassingPowerLine" />
+    <Slot Ref="Dumpsters"><Scatter Distance="5-15" /></Slot>
+    <Slot Ref="RoadVehicles" Profile="RareVehicle" />
+  </Theme>
+
+  <!-- A warehouse with two buildings of a works. The old mod had one pylon, here a power line passes. -->
+  <Theme Id="Warehouse">
+    <Anchor Ref="Warehouses" />
+    <Slot Ref="Industrial" Count="2" Spacing="5"><Scatter Distance="10-50" /></Slot>
+    <Slot Ref="Pylons" Profile="PassingPowerLine" />
+  </Theme>
+
+  <!--
+    Offices, and sometimes the building site next to them. The old mod had up to five offices at 50 %
+    each, so one place in 32 had none at all. Here the first is the anchor, and always there. The
+    excavators brought a car and a dumpster of their own, at offsets made for a petrol station. That
+    looked like a mistake and is gone.
+  -->
+  <Theme Id="Office">
+    <Anchor Ref="Offices" />
+    <!-- In the old lists the cranes had 7 parts of 47 and the excavators 6 of 26. The rest stood for none. -->
+    <Slot Ref="TowerCranes" Chance="0.1489"><Scatter Distance="10-40" /></Slot>
+    <!-- Four picks, and each can come to nothing: see the pool MoreOffices. -->
+    <Slot Ref="MoreOffices" Count="4" Spacing="5"><Scatter Distance="10-50" /></Slot>
+    <Slot Ref="Excavators" Chance="0.2308"><Scatter Distance="5-20" /></Slot>
+    <Slot Ref="Dumpsters"><Scatter Distance="5-15" /></Slot>
+    <Slot Ref="RoadVehicles" Profile="RareVehicle" />
+  </Theme>
+
+  <!--
+    A hangar. The vehicle inside is a slot of the hangar. New is an aircraft on the apron: the old mod
+    named a list for it that it didn't have. It comes as often as a second vehicle did elsewhere.
+  -->
+  <Theme Id="Hangar">
+    <Anchor Ref="Hangars" />
+    <Slot Ref="Aircraft" Chance="0.434">
+      <Conditions><Atmosphere>Required</Atmosphere></Conditions>
+      <!--
+        Pinned OnGround puts it on the terrain at an Offset from the middle of the hangar: 33 m ahead, as
+        -z is forward, where the hall is open. The hangar reaches 17.5 m that way and the longest aircraft
+        11.8 m, which leaves 3.7 m between them. It faces as the hangar does, ready to leave.
+      -->
+      <Pinned OnGround="true"><Offset x="0" z="-33" /></Pinned>
+    </Slot>
+  </Theme>
+</ScrapyardContent>

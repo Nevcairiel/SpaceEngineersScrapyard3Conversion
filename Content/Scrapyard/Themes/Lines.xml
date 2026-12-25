@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What crosses the country in a line. A theme is one kind of place: an anchor, which decides where the
+  place is, and slots, which say what stands around it. The pieces are in Structures.
+-->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
+  <!--
+    A power line with an aircraft that came down beside it. The old mod scattered three pylons. Here
+    they stand in a row, three to five of them, as the anchor itself is a Line: the first pylon stands
+    where the place is, facing any way, and the others follow straight ahead of it. Gap is the open
+    ground from one pylon to the next.
+  -->
+  <Theme Id="PowerLine">
+    <Anchor Ref="Pylons" Count="3-5"><Line Gap="60-90" /></Anchor>
+    <!--
+      Scatter picks a spot in a ring. Its Distance is the open ground between the piece and the first
+      pylon, edge to edge. Aircraft need air to have flown, so without an atmosphere this slot stays
+      empty and the rest of the place comes all the same.
+    -->
+    <Slot Ref="Aircraft">
+      <Conditions><Atmosphere>Required</Atmosphere></Conditions>
+      <Scatter Distance="20-60" />
+    </Slot>
+    <Slot Ref="RoadVehicles" Profile="RareVehicle" />
+  </Theme>
+</ScrapyardContent>

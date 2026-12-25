@@ -9,7 +9,7 @@ import content
 import old_mod
 import prefab_measure
 import spots
-from tests import folders
+from tests import folders, odds
 
 OLD = folders.OLD
 NPC = content.NPC
@@ -30,7 +30,6 @@ class ContentTests(unittest.TestCase):
         cls.blocks = prefab_measure.read_blocks(folders.GAME_DATA)
         cls.prefabs = {name: prefab_measure.load(path, cls.blocks) for name, path in cls.files.items()}
         cls.groups = old_mod.read_groups(OLD)
-        cls.spawners = old_mod.read_spawners(OLD)
 
     def offset(self, short):
         return self.pieces[NPC + short].get("GroundOffset")
@@ -38,15 +37,6 @@ class ContentTests(unittest.TestCase):
     def measured(self, name):
         """The piece as its element in the XML turns it."""
         return prefab_measure.measure(self.prefabs[name], **content.stands(self.pieces[name]))
-
-    def meant(self, spawner):
-        """The same of an old spawner: a repeated name counts each time, and the prefabs of a group share evenly."""
-        shares, total = collections.Counter(), sum(self.groups[name].frequency for name in self.spawners[spawner])
-        for name in self.spawners[spawner]:
-            group = self.groups[name]
-            for prefab in [None] if name in old_mod.DUMMIES else [prefab for prefab, _ in group.prefabs]:
-                shares[prefab] += group.frequency / total / (1 if name in old_mod.DUMMIES else len(group.prefabs))
-        return shares
 
     def assertShares(self, want, got):
         self.assertEqual(set(want), set(got))
@@ -76,7 +66,7 @@ class ContentTests(unittest.TestCase):
         self.assertEqual({"SchemaVersion": "1", "Id": "Scrapyard"},
                          {name: value for name, value in self.manifest.attrib.items() if not name.startswith("{")})
         defaults = self.manifest.find("Defaults")
-        self.assertEqual({"Owner": "SCRAP", "Loot": "BasicLoot", "Processing": "StripLegacyHelpers"}, defaults.attrib)
+        self.assertEqual({"Owner": "SCRAP", "Loot": "BasicLoot", "Processing": "StripLegacyHelpers", "Spacing": "2"}, defaults.attrib)
         self.assertEqual([], list(defaults))
         self.assertEqual("SCRAP", ET.fromstring(content.read("Data", "Factions.sbc")).find(".//Faction").get("Tag"))
         self.assertEqual([("RemoveBlocks", {"Name": "DeleteThisBlock"}), ("RemoveBlocks", {"Type": "RemoteControl"}), ("ClearInventories", {"Type": "CargoContainer"})],
@@ -109,7 +99,7 @@ class ContentTests(unittest.TestCase):
                 "Highways": "Highway", "Industrial": "Industrial", "Warehouses": "Warehouse", "Pylons": "Powerline", "Dumpsters": "Dumpster",
                 "ServiceStations": "Service Station"}.items():
             with self.subTest(pool):
-                self.assertShares(self.meant(spawner), self.content.shares(pool))
+                self.assertShares(odds.meant(spawner), self.content.shares(pool))
         self.assertAlmostEqual(4 / 11, sum(share for name, share in self.content.shares("Trains").items() if "Benches" in name))
 
     def test_a_pool_in_a_pool_weighs_what_is_in_it(self):
@@ -137,10 +127,12 @@ class ContentTests(unittest.TestCase):
         for pool, spawner in {"Pipes": "Pipeline", "Offices": "Office", "TowerCranes": "TowerCrane", "Excavators": "Excavator",
                               "Sheds": "ShedSecondary", "RoadVehicles": "VehicleCivRare"}.items():
             with self.subTest(pool):
-                meant = self.meant(spawner)
+                meant = odds.meant(spawner)
                 nothing = meant.pop(None)
                 self.assertShares({name: share / (1 - nothing) for name, share in meant.items()}, self.content.shares(pool))
-        self.assertEqual(["FarmThings"], [name for name, pool in self.pools.items() if pool.get("NothingWeight")])
+        # The offices beside the first one can be nothing, each by itself. So a second pool holds that chance.
+        self.assertShares(odds.meant("Office"), self.content.shares("MoreOffices"))
+        self.assertEqual(["FarmThings", "MoreOffices"], sorted(name for name, pool in self.pools.items() if pool.get("NothingWeight")))
 
     def test_profiles(self):
         for name, piece in self.pieces.items():

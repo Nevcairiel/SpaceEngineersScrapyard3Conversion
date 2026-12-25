@@ -1,30 +1,9 @@
 # Findings of SY's tools/Check-Content.ps1 on this mod that are explained: give it this file with -Accepted.
 
-# There are no themes yet, and each of these pools waits for one. Part 2 takes these lines out again.
-WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Pool 'Hangars': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Pool 'Industrial': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Pool 'Warehouses': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Pool 'Offices': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Pool 'ServiceStations': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Pool 'Watchtowers': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Farm.xml: Pool 'Silos': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Farm.xml: Pool 'WaterTowers': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Farm.xml: Pool 'WindTowers': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Farm.xml: Pool 'FarmThings': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Farm.xml: Pool 'Fences': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Sheds.xml: Pool 'Sheds': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Sheds.xml: Pool 'Outhouses': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Trains.xml: Pool 'Trains': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Roads.xml: Pool 'Highways': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Roads.xml: Pool 'Pipes': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Roads.xml: Pool 'PipesB': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Roads.xml: Pool 'Pylons': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Roads.xml: Pool 'Billboards': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Machines.xml: Pool 'TowerCranes': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Machines.xml: Pool 'Excavators': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Vehicles.xml: Pool 'CivilianVehicles': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Vehicles.xml: Pool 'MilitaryVehicles': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
-WARNING Scrapyard: Scrapyard/Structures/Aircraft.xml: Pool 'Aircraft': no pool, slot or anchor refers to this pool, so it is never used | no themes yet
+# The themes for these pools are not written yet.
+WARNING Scrapyard: Scrapyard/Structures/Trains.xml: Pool 'Trains': no pool, slot or anchor refers to this pool, so it is never used | its theme is not written yet
+WARNING Scrapyard: Scrapyard/Structures/Roads.xml: Pool 'Pipes': no pool, slot or anchor refers to this pool, so it is never used | its theme is not written yet
+WARNING Scrapyard: Scrapyard/Structures/Roads.xml: Pool 'PipesB': no pool, slot or anchor refers to this pool, so it is never used | its theme is not written yet
 
 # What follows are faults of the prefabs, which are left as they are for now (docs/2026-12-23-conversion-design.md). The bounds are
 # a little over the largest figure of several checks, and wider where something loose rolls or slides, as that goes another way each time.

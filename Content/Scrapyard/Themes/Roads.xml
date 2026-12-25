@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Places at a road that is long gone. What is always at the same spot of a building is not here but in
+  the building's own slots, in Structures/Buildings.xml and Roads.xml: it then comes with it wherever it
+  stands. The head of Lines.xml says what a theme is.
+-->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
+  <!--
+    A broken bit of a raised road. The two vehicles on its deck are slots of the segment, as in the old
+    mod. It is no Line, as no two ends of the segments match.
+  -->
+  <Theme Id="Highway">
+    <Anchor Ref="Highways" />
+  </Theme>
+
+  <!--
+    A petrol station. The vehicle under its canopy and the dumpster beside it are slots of the station.
+    A shed is all the theme adds, as in the old mod, and only sometimes.
+  -->
+  <Theme Id="ServiceStation">
+    <Anchor Ref="ServiceStations" />
+    <Slot Ref="Sheds" Profile="MaybeShed" />
+  </Theme>
+
+  <!-- A lone billboard, rarely with a wreck beside it. The same as in the old mod. -->
+  <Theme Id="Billboard">
+    <Anchor Ref="Billboards" />
+    <Slot Ref="RoadVehicles" Profile="RareVehicle" />
+  </Theme>
+</ScrapyardContent>
