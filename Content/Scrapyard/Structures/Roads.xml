@@ -38,9 +38,36 @@
     #02 at 0.72 m.
   -->
   <Pool Id="Pipes" Profile="Building">
-    <Entry Prefab="(NPC-SY) Pipe #01" GroundOffset="-1.22" />
-    <Entry Prefab="(NPC-SY) Pipe #02" GroundOffset="-1.22" />
-    <Entry Prefab="(NPC-SY) Pipe #03" GroundOffset="-1.22" />
+    <!--
+      Each goes on to its right with two to five more. Offset is where the middle of the next one
+      stands: half of this pipe and half of the next, which is 25 m long. The first of them is always
+      there, and one in five of the others is a gap.
+    -->
+    <Entry Prefab="(NPC-SY) Pipe #01" GroundOffset="-1.22">
+      <Slot Ref="PipeRun" Count="2-5">
+        <Line Direction="90" Yaw="0"><Offset x="26.25" z="0" /></Line>
+      </Slot>
+    </Entry>
+    <Entry Prefab="(NPC-SY) Pipe #02" GroundOffset="-1.22">
+      <Slot Ref="PipeRun" Count="2-5">
+        <Line Direction="90" Yaw="0"><Offset x="25" z="0" /></Line>
+      </Slot>
+    </Entry>
+    <Entry Prefab="(NPC-SY) Pipe #03" GroundOffset="-1.22">
+      <Slot Ref="PipeRun" Count="2-5">
+        <Line Direction="90" Yaw="0"><Offset x="25" z="0" /></Line>
+      </Slot>
+    </Entry>
+  </Pool>
+
+  <!--
+    The pipes that go on from those above. They are the same prefabs under an Id of their own and
+    without a slot, as a line that led back to itself would never end. Two parts of these and half a
+    part of nothing: 20 % are gaps, for a stretch that is gone.
+  -->
+  <Pool Id="PipeRun" Profile="Building" NothingWeight="0.5">
+    <Entry Id="PipeRun02" Prefab="(NPC-SY) Pipe #02" GroundOffset="-1.22" />
+    <Entry Id="PipeRun03" Prefab="(NPC-SY) Pipe #03" GroundOffset="-1.22" />
   </Pool>
 
   <!-- Bits of pipe that lie apart from the pipeline. -->

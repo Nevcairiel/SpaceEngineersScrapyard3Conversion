@@ -14,8 +14,7 @@ old version for Modular Encounters Systems to the
 ## What the mod holds
 
 All 206 prefabs of the old mod as structures, sorted into pools, with the
-old loot and the faction `SCRAP`. 15 themes put them together as places. The last
-two, trains and pipelines, come next.
+old loot and the faction `SCRAP`. 17 themes put them together as places.
 
 It shares prefab ids with the engine's example mod, `ScrapyardExample`. Don't
 load the two together.

@@ -22,6 +22,7 @@
   <File>Scrapyard/Structures/Vehicles.xml</File>
   <File>Scrapyard/Structures/Aircraft.xml</File>
   <!-- The places they make up -->
+  <File>Scrapyard/Themes/Railway.xml</File>
   <File>Scrapyard/Themes/Lines.xml</File>
   <File>Scrapyard/Themes/Roads.xml</File>
   <File>Scrapyard/Themes/Works.xml</File>
@@ -93,4 +94,20 @@
   <SlotProfile Id="PassingPowerLine" Count="2-3">
     <Line Distance="20-60" FaceParent="true" Yaw="90" Gap="40-60" />
   </SlotProfile>
+  <!--
+    How a set of track goes on: one to four more pieces straight ahead, which is where a line goes
+    without a Direction. Yaw 0 has them face as the piece they go on from, and not any way. By the old
+    lists a piece on ballast was meant to have another in two of three cases and a bridge in one of two,
+    and only one. Offset is where the middle of the first stands, counted from the middle of the piece
+    it goes on from. There the rails of the one end where those of the other begin. That is along -z, as
+    -z is forward.
+    Each set has other lengths, so each has a profile.
+  -->
+  <SlotProfile Id="Track1" Chance="0.6667" Count="1-4"><Line Yaw="0"><Offset x="0" z="-21.96" /></Line></SlotProfile>
+  <SlotProfile Id="Track2" Chance="0.6667" Count="1-4"><Line Yaw="0"><Offset x="0" z="-29.71" /></Line></SlotProfile>
+  <SlotProfile Id="Track3" Chance="0.6667" Count="1-4"><Line Yaw="0"><Offset x="0" z="-24.91" /></Line></SlotProfile>
+  <SlotProfile Id="Track4" Chance="0.6667" Count="1-4"><Line Yaw="0"><Offset x="0" z="-40" /></Line></SlotProfile>
+  <SlotProfile Id="Span1" Chance="0.5" Count="1-4"><Line Yaw="0"><Offset x="0" z="-60" /></Line></SlotProfile>
+  <SlotProfile Id="Span2" Chance="0.5" Count="1-4"><Line Yaw="0"><Offset x="0" z="-60" /></Line></SlotProfile>
+  <SlotProfile Id="Span3" Chance="0.5" Count="1-4"><Line Yaw="0"><Offset x="0" z="-40" /></Line></SlotProfile>
 </ScrapyardManifest>

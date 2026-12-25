@@ -132,7 +132,8 @@ class ContentTests(unittest.TestCase):
                 self.assertShares({name: share / (1 - nothing) for name, share in meant.items()}, self.content.shares(pool))
         # The offices beside the first one can be nothing, each by itself. So a second pool holds that chance.
         self.assertShares(odds.meant("Office"), self.content.shares("MoreOffices"))
-        self.assertEqual(["FarmThings", "MoreOffices"], sorted(name for name, pool in self.pools.items() if pool.get("NothingWeight")))
+        self.assertEqual({"PipeRun02": .4, "PipeRun03": .4, None: .2}, self.content.shares("PipeRun"))
+        self.assertEqual(["FarmThings", "MoreOffices", "PipeRun"], sorted(name for name, pool in self.pools.items() if pool.get("NothingWeight")))
 
     def test_profiles(self):
         for name, piece in self.pieces.items():
@@ -213,8 +214,8 @@ class ContentTests(unittest.TestCase):
                 self.assertGreater(blocks, .9 * len(plain), name)
                 if shift != (0, 0, 0):
                     apart[name] = shift
-        # Their trains hang over one side, so their middle is not that of the track.
-        self.assertEqual({NPC + "Rail Bridge 1A": (.3, 0, 0), NPC + "Rail Bridge 1B": (-.19, 0, 0)}, apart)
+        # The trains on Rail Bridge 1A and 1B hang over one side. A Pivot has the middle of the track in the middle all the same.
+        self.assertEqual({}, apart)
 
     def test_facing(self):
         turned = {name[len(NPC):] for name, piece in self.pieces.items() if piece.get("Yaw") or piece.find("Up") is not None}
@@ -331,24 +332,29 @@ class ContentTests(unittest.TestCase):
 
     # --- What is pinned to them -----------------------------------------------------------------
 
+    @staticmethod
+    def pinned(piece):
+        """Its slots but for those that start a line: test_themes.py has them."""
+        return [slot for slot in piece.findall("Slot") if slot.find("Pinned") is not None]
+
     def slots(self, short):
-        """(what it can give, where it goes, its Pinned element), of every slot of a piece."""
+        """(what it can give, where it goes, its Pinned element), of every pinned slot of a piece."""
         found = []
-        for slot in self.pieces[NPC + short].findall("Slot"):
+        for slot in self.pinned(self.pieces[NPC + short]):
             pinned = slot.find("Pinned")
             found.append((set(self.content.drawn(slot)), tuple(float(pinned.find("Offset").get(axis) or 0) for axis in "xyz"), pinned))
         return found
 
     def test_who_has_slots(self):
-        slots = {name[len(NPC):]: [slot.get("Ref") or [entry.get("Ref")[len(NPC):] for entry in slot.findall("Entry")] for slot in piece.findall("Slot")]
-                 for name, piece in self.pieces.items() if piece.find("Slot") is not None}
+        slots = {name[len(NPC):]: [slot.get("Ref") or [entry.get("Ref")[len(NPC):] for entry in slot.findall("Entry")] for slot in self.pinned(piece)]
+                 for name, piece in self.pieces.items() if self.pinned(piece)}
         want = {"Hangar #0%d" % number: ["ParkedVehicles"] for number in range(1, 8)}
         want.update({"Highway #0%d" % number: ["DeckVehicles", "DeckVehicles"] for number in (1, 2)})
         want["Service Station #01"] = [["Rust and Ready #01", "Rust and Ready #02", "Rust and Ready #03", "Rust and Ready #04", "Tom Cruiser #01"], "Dumpsters"]
         want["Service Station #02"] = [["Rust and Ready #02", "Rust and Ready #03"], "Dumpsters"]
         self.assertEqual(want, slots)
         for piece in self.defined:
-            for slot in piece.findall("Slot"):
+            for slot in self.pinned(piece):
                 # Always one, as in the old mod. The vehicles of the station were all as common.
                 self.assertEqual(set(), set(slot.attrib) - {"Ref"})
                 self.assertEqual([], [entry.get("Weight") for entry in slot.findall("Entry") if entry.get("Weight")])

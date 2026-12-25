@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What is left of the railway. The head of Lines.xml says what a theme is. -->
+<ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
+  <!--
+    A bit of track with parts of a train on it, or a station with benches. The theme only picks the piece.
+    How the track goes on is a slot of the piece, in Structures/Trains.xml: each set has its own, so a
+    slot here could not tell which one it needs. The old mod added one more piece of track at most. Here
+    it is a Line of one to four.
+  -->
+  <Theme Id="Trains">
+    <Anchor Ref="Trains" />
+  </Theme>
+</ScrapyardContent>

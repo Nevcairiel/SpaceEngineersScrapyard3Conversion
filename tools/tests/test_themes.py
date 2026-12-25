@@ -121,7 +121,12 @@ class ThemesTests(unittest.TestCase):
 
     def test_what_the_themes_roll(self):
         vehicle, shed = chance("VehicleCivRare"), chance("ShedSecondary")
+        # A set is picked in 1 of 11 cases, and the benches in the other 4, which have no track.
+        ballast, bridge = 2.5 * 2 / 3 / 11, 2.5 / 2 / 11
         want = {
+            "Trains": {**{"slot 1 RailTrack%d" % number: ballast for number in (1, 2, 3, 4)}, **{"slot 1 BridgeTrack%d" % number: bridge for number in (1, 2, 3)}},
+            # Each pipe starts a run of 2 to 5 more. The first of them is always there, one in five of the others is a gap.
+            "Pipeline": {"slot 1 PipeRun": 1 + 2.5 * .8, "slot 1 PipesB": 1, "slot 2 RoadVehicles": vehicle},
             "PowerLine": {"anchor Pylons": 3, "slot 1 Aircraft": 1, "slot 2 RoadVehicles": vehicle},
             "Highway": {"slot 1 DeckVehicles": 1, "slot 2 DeckVehicles": 1},
             "ServiceStation": {"slot 1 entries": 1, "slot 2 Dumpsters": 1, "slot 1 Sheds": shed},
@@ -172,19 +177,118 @@ class ThemesTests(unittest.TestCase):
     def test_nothing_is_left_unused(self):
         named = {element.get(attribute) for root in self.content.roots for element in root.iter() for attribute in ("Ref", "Profile")}
         self.assertEqual(set(), set(self.content.slot_profiles) - named)
-        # These wait for the track and the pipes.
-        self.assertEqual({"Trains", "Pipes", "PipesB"}, set(self.content.pools) - named)
+        self.assertEqual(set(), set(self.content.pools) - named)
 
     def test_the_aircraft_stands_clear_of_the_hangar(self):
-        files, blocks = self.content.prefab_files(), prefab_measure.read_blocks(folders.GAME_DATA)
+        pieces = Pieces(self.content)
 
-        def lengths(pool):
-            return [prefab_measure.measure(prefab_measure.load(files[name], blocks), **content.stands(self.content.structures[name])).size[2]
-                    for name in self.content.shares(pool)]
+        def longest(pool):
+            return max(pieces.measure(name).size[2] for name in self.content.shares(pool))
 
         slot = next(slot for slot in self.content.themes["Hangar"].findall("Slot") if slot.get("Ref") == "Aircraft")
         ahead = -content.vector(slot.find("Pinned").find("Offset"))[2]
-        self.assertLess((max(lengths("Hangars")) + max(lengths("Aircraft"))) / 2, ahead - float(self.content.manifest.find("Defaults").get("Spacing")))
+        self.assertLess((longest("Hangars") + longest("Aircraft")) / 2, ahead - float(self.content.manifest.find("Defaults").get("Spacing")))
+
+
+class Pieces:
+    """How the structures of the mod stand, from the files of their prefabs."""
+    def __init__(self, mod):
+        self.content, self.files, self.blocks = mod, mod.prefab_files(), prefab_measure.read_blocks(folders.GAME_DATA)
+
+    def measure(self, name):
+        structure = self.content.structures[name]
+        return prefab_measure.measure(prefab_measure.load(self.files[structure.get("Prefab")], self.blocks), **content.stands(structure))
+
+
+class LineTests(unittest.TestCase):
+    """The track and the pipes, which go on from the piece a place starts with."""
+
+    # The pool of a set, its plain piece, the structure that continues it, and the profile of the slot.
+    SETS = [("RailBallast1", "Rail Ballast 1D", "RailTrack1", "Track1"), ("RailBallast2", "Rail Ballast 2D", "RailTrack2", "Track2"),
+            ("RailBallast3", "Rail Ballast 3D", "RailTrack3", "Track3"), ("RailBallast4", "Rail Ballast 4C", "RailTrack4", "Track4"),
+            ("RailBridge1", "Rail Bridge 1C", "BridgeTrack1", "Span1"), ("RailBridge2", "Rail Bridge 2C", "BridgeTrack2", "Span2"),
+            ("RailBridge3", "Rail Bridge 3C", "BridgeTrack3", "Span3")]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.content = content.Content()
+        cls.pieces = Pieces(cls.content)
+
+    def line(self, slot):
+        line = self.content.placement(slot)
+        self.assertEqual("Line", line.tag)
+        # Without a Yaw the first piece would face anywhere, and with a Gap the ends wouldn't meet.
+        self.assertEqual("0", line.get("Yaw"))
+        self.assertEqual((None, None), (line.get("Gap"), line.get("FaceParent")))
+        return line
+
+    def rails(self, name):
+        """Where the rails start and end along the track. They are the lowest loose grid of ballast 1 to 3, else as long as the whole piece."""
+        measure = self.pieces.measure(name)
+        loose = [grid for grid in measure.grids if grid.blocks and not grid.static]
+        rails = min(loose, key=lambda grid: grid.low[1]) if any(number in name for number in ("Ballast 1", "Ballast 2", "Ballast 3", "RailTrack1", "RailTrack2", "RailTrack3")) \
+            else next(grid for grid in measure.grids if grid.static)
+        return rails.low[2], rails.high[2]
+
+    def test_each_set_goes_on_with_its_own_track(self):
+        for pool, plain, track, profile in self.SETS:
+            with self.subTest(pool):
+                slots = [entry.findall("Slot") for entry in self.content.pools[pool].findall("Entry")]
+                self.assertEqual([[(track, profile)]] * len(slots), [[(slot.get("Ref"), slot.get("Profile")) for slot in own] for own in slots])
+                self.assertEqual(content.NPC + plain, self.content.structures[track].get("Prefab"))
+                self.assertEqual([], self.content.structures[track].findall("Slot"))
+        self.assertEqual([], list(self.content.pools["RailBenches"].iter("Slot")))
+
+    def test_the_rails_meet(self):
+        for pool, _, track, profile in self.SETS:
+            line = self.line(self.content.slot_profiles[profile])
+            self.assertEqual("0", line.get("Direction", "0"))
+            along = content.vector(line.find("Offset"))
+            self.assertEqual(0, along[0])
+            front, back = self.rails(track)
+            for name in self.content.shares(pool):
+                with self.subTest(name):
+                    # Ahead is -z: the back end of the track's rails is where those of the set end in front.
+                    self.assertAlmostEqual(self.rails(name)[0], along[2] + back, delta=.01)
+            # The engine stands the next piece where the footprint of this one ends.
+            measure = self.pieces.measure(track)
+            self.assertAlmostEqual(front, measure.low[2], delta=.01)
+            self.assertAlmostEqual(back, measure.high[2], delta=.01)
+
+    def test_the_track_lies_in_line(self):
+        for pool, _, track, _ in self.SETS:
+            for name in [track, *self.content.shares(pool)]:
+                with self.subTest(name):
+                    static = next(grid for grid in self.pieces.measure(name).grids if grid.static)
+                    self.assertAlmostEqual(0, (static.low[0] + static.high[0]) / 2, delta=.01)
+
+    def test_the_footprint_of_the_track_is_as_wide_as_the_piece(self):
+        # Two pieces of track may overlap, but nothing else may stand on the ballast.
+        for _, plain, track, _ in self.SETS:
+            whole, own = self.pieces.measure(content.NPC + plain), self.pieces.measure(track)
+            for axis in 0, 1:
+                self.assertAlmostEqual(whole.low[axis], own.low[axis], delta=.01, msg=track)
+                self.assertAlmostEqual(whole.high[axis], own.high[axis], delta=.01, msg=track)
+
+    def test_the_track_stands_as_deep_as_its_set(self):
+        for pool, _, track, _ in self.SETS:
+            deep = {entry.get("GroundOffset") for entry in self.content.pools[pool].findall("Entry")}
+            self.assertEqual(deep, {self.content.structures[track].get("GroundOffset")}, track)
+
+    def test_the_pipes_meet(self):
+        run = [name for name in self.content.shares("PipeRun") if name]
+        for name in self.content.shares("Pipes"):
+            slot, = self.content.structures[name].findall("Slot")
+            self.assertEqual(("PipeRun", "2-5"), (slot.get("Ref"), slot.get("Count")))
+            line = self.line(slot)
+            self.assertEqual("90", line.get("Direction"))
+            along, own = content.vector(line.find("Offset")), self.pieces.measure(name)
+            self.assertEqual(0, along[2])
+            for other in run:
+                measure = self.pieces.measure(other)
+                self.assertAlmostEqual(own.high[0], along[0] + measure.low[0], delta=.01, msg=name + " > " + other)
+                self.assertEqual([], self.content.structures[other].findall("Slot"))
+                self.assertEqual(self.content.structures[name].get("GroundOffset"), self.content.structures[other].get("GroundOffset"))
 
 
 if __name__ == "__main__":
