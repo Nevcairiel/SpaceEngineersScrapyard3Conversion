@@ -12,8 +12,8 @@
     <!--
       Food, tools, money, components, first aid, gas bottles and a pistol in lockers. New are the
       Datapads: of the structures where this rule fills a locker, 15 % also get one in it, with a text
-      from Stories.xml. 14 structures have lockers: offices, petrol stations, watchtowers, a hangar
-      and a warehouse
+      from Stories.xml. 14 structures have lockers: offices, petrol stations, a hangar, a
+      warehouse, and watchtowers with the houses among them
     -->
     <Rule Container="(NPC-SY)Locker-LootContainer" Count="0-8">
       <Block Type="CargoContainer" Subtype="LargeBlockLockers" />

@@ -40,7 +40,7 @@ is written, and the third where to look.
 | Which way it faces | `<Structure Yaw>`, `<Up x y z>`, `<Forward x y z>` | `Yaw` in `Structures/Trains.xml`, the axes in `Structures/Vehicles.xml` |
 | Where its middle and its edges are | `<Pivot x y z>`, `<Footprint>`, `<Min x y z>`, `<Max x y z>` | `Structures/Trains.xml` |
 | A choice of pieces, some more likely | `<Pool Id Profile>`, `<Entry Prefab Weight>` | Any file in `Structures` |
-| The same settings on an entry | `<Entry Id Profile GroundOffset MaxHeightVariation Yaw>` | `Structures/Roads.xml` |
+| The same settings on an entry | `<Entry Id Profile GroundOffset MaxHeightVariation Yaw>` | `Structures/Roads.xml`, `Structures/Farm.xml` |
 | A pool in a pool, or a piece in several | `<Entry Ref>` | `MoreOffices` in `Structures/Buildings.xml` |
 | A choice that can give nothing | `<Pool NothingWeight>` | `FarmThings` in `Structures/Farm.xml` |
 | A place | `<Theme Id>`, `<Anchor Ref>` | Any file in `Themes` |
@@ -71,7 +71,7 @@ These have no honest use in this mod:
 | `<Theme Owner Loot>`, `<StructureProfile Loot Processing>`, `<Structure Loot Processing>`, `<Entry Loot Processing>` | Another owner, loot or processing than that of `Defaults` | One faction owns it all, and the old mod had one set of each |
 | `<Defaults GroundOffset MaxSlope MaxHeightVariation>`, `<StructureProfile GroundOffset>`, `<Structure MaxSlope>`, `<Entry MaxSlope>` | The same limits in other places | The two profiles have the limits, and every piece its own depth |
 | `<Structure ForceStatic>`, `<Entry ForceStatic>` | Turns a loose piece into a static one | All that should be static was built so |
-| `<Slot Required>`, `<SlotProfile Required>`, `<Anchor Required>` | No place at all where this piece finds no room | A place here is still one without any of its pieces |
+| `<Slot Required>`, `<SlotProfile Required>`, `<Anchor Required>` | What the slot belongs to doesn't stand without this piece: the whole place, or only the piece whose slot it is | A place here is still one without any of its pieces |
 | `<SlotProfile Spacing>`, `<Anchor Spacing Profile Chance>` | What a slot has, on a profile and on an anchor | Only single slots need their own `Spacing`, and an anchor always comes |
 | `<Scatter Yaw FaceParent>` | Turns a scattered piece to the anchor | A wreck lies as it fell |
 | `<Rule Fraction>` | Fills a share of the blocks, not a number | The old mod had numbers |
