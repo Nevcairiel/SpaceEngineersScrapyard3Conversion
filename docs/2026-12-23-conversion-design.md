@@ -322,7 +322,8 @@ recommendation, or in a small fix in SY. The roadmap has the details under *phas
   ground before a plan is tried?~~ 0.4 ms for an average job. Neither is built.
 - ~~How often does a job find no site, and how much height variation may wide
   buildings have?~~ 3 in 100. It stays at 2 m, as more would bring the ground through the floors.
-- How many buildings keep a tree?
+- ~~How many buildings keep a tree?~~ About 1 cluster in 150 has a tree in a piece and nothing that
+  clears it. It is left so.
 - What happens to loose pieces that fall apart when their helper blocks go?
 - ~~Which saved scripts, timers and warheads do the prefabs carry, and what should
   processing clear by default?~~ Nothing is cleared, it is left to the author. What works is in
