@@ -62,10 +62,9 @@
 
     These stood less deep and come a little lower now (the old depth in metres, below 0 over the
     ground): Farm Crush (0.46), Water Tower #02 (0.06), Industrial Tower #01 (-0.71), Industrial
-    Tower #05 (0.41), Industrial Tower #06 (-0.02), Small Junkpile #01 (0.23), Small Junkpile #02
-    (0.37), Workshop #01 (0.43), Workshop #02 (0.44), High Tension #02 (-0.09), Tower Crane #03
-    (0.34), Tower Crane #05 (0.33), Tower Crane #08 (0.09), Wind Turbine #01 (0.43) and Windmill #01
-    (0.09).
+    Tower #05 (0.41), Industrial Tower #06 (-0.02), Small Junkpile #01 (0.23), Small Junkpile
+    #02 (0.37), Workshop #01 (0.43), Workshop #02 (0.44), Tower Crane #03 (0.34), Tower Crane
+    #05 (0.33), Tower Crane #08 (0.09), Wind Turbine #01 (0.43) and Windmill #01 (0.09).
   -->
   <StructureProfile Id="Building" MaxSlope="8" MaxHeightVariation="2" />
   <!-- Loose is for vehicles and other things that settle by themselves -->
@@ -85,8 +84,9 @@
   <!--
     A run of fence. FaceParent turns the first panel to the anchor, and Direction, clockwise from there,
     lets the line go on to its right. So the wall stands across the view from the anchor.
+    It may stand up to 40 m away, as a line needs more even ground than a piece alone.
   -->
-  <SlotProfile Id="YardFence" Count="4"><Line Distance="10-25" Direction="90" FaceParent="true" /></SlotProfile>
+  <SlotProfile Id="YardFence" Count="4"><Line Distance="10-40" Direction="90" FaceParent="true" /></SlotProfile>
   <!--
     Two or three pylons that pass the place. A line runs along the forward of its first piece. That one
     faces the anchor and is turned a quarter from there, so that the line doesn't run into the buildings.

@@ -60,3 +60,54 @@ so it can be some points off.
   2 to 4 stay at 2 m, as nothing higher was tried with them.
 - **What stands joins.** In the clusters that were spawned no two touching pieces of track had a step higher than
   their limit, and most had a few centimetres.
+
+## What finds no room
+
+**25 December 2026.** The step `themes` planned 1000 jobs of every theme. Each theme found a site for at least 80 %
+of its jobs: 811 for `Hangar`, 814 for `Warehouse` and 914 for `ServiceStation`, all others over 960. Every one of
+the 206 prefabs stood in a cluster that was spawned.
+
+These slots were corrected first, as they were over the limit of 20 %:
+
+| Slot | What changed | No room before | After |
+| --- | --- | --- | --- |
+| `Industrial`, `Industrial` | Up to 80 m away instead of 60 | 21 % | 19 % |
+| `Industrial`, `Pylons` | 4 m of height difference under the standing pylon | 42 % | 37 % |
+| `PowerLine`, `Pylons` | The same | 52 % | 47 % |
+| `Pipeline`, `PipeRun` | 4 m of height difference under the pipes | 50 % | 38 % |
+| `Silo`, `Fences` | Up to 40 m away instead of 25, and the first slot | 30 % | 21 % |
+| `WaterTower`, `Fences` | The same | 23 % | 19 % |
+| `WindTower`, `Fences` | Up to 40 m away instead of 25 | 21 % | 19 % |
+
+What didn't help was taken back: warehouses and tower cranes up to 80 m away. With the pylons before the buildings of
+`Industrial` they came to 29 %, but the buildings to 22 %.
+
+**The list for Hendrik.** These stay over 20 %. The anchor of a place always stands, so a place is never empty.
+
+| Slot | No room | Why | What would help |
+| --- | --- | --- | --- |
+| `Trains`, the track | 50 to 75 % | See the table above. A place without more track is still a bit of railway | *For part 3* |
+| `Pipeline`, `PipeRun` | 38 % | One try for each place in a line, and none after a first that fails | *For part 3* |
+| `PowerLine`, `Pylons` | 47 % | One try for each place in a line | *For part 3*. Perhaps a shorter `Gap` |
+| `Industrial`, `Pylons` | 37 % | As with the pipes | *For part 3* |
+| `Silo`, `Fences` | 21 % | As with the pipes | *For part 3* |
+| `Industrial`, `Warehouses` | 55 % | They are large and take 2 m of height difference at most | A deeper foundation |
+| `Office`, `TowerCranes` | 32 % | The ground differs by more than the 4 m they take | Nothing simple |
+
+**The fallen pylon.** The broken off top of High Tension #02 is held by nothing and hung 2.5 m over the bottom. On
+level ground it fell 4.3 m and could lose three blocks. The piece stands 3.5 m deep now, and the top stayed where it
+was, 13 times out of 13.
+
+## For part 3
+
+What the engine could do better, to be decided in part 3. Nothing of it is changed in this part.
+
+- **A line whose first piece fails is dropped whole.** Every later piece that fails only leaves a hole. In the
+  clusters of 25 December 2026 (run `2026-12-25T10:49:33`) 41 pieces of track were missing: 18 had too uneven
+  ground of their own, and 23 were never tried, as the first of their line had failed. A line with an `Offset`
+  could go on to its later places. It would then have a hole right after the piece it starts from. Hendrik put
+  this off to part 3 on 25 December 2026.
+- **The site and the direction are chosen by the anchor alone,** without a look at whether a line fits there.
+  Several directions could be tried, and the one kept where most of the line stands.
+- **Each piece of a line takes its height from its own ground, and static ones stand upright.** So track on a slope
+  goes in steps. The pieces of a line could share one height or slope.

@@ -9,15 +9,16 @@
   <!--
     A silo with a wind tower, a machine or a trough half of the time, and a fence. The old mod threw four
     panels of the fence about. They are one Line now that runs across the view from the silo: the profile
-    YardFence in the manifest says how.
+    YardFence in the manifest says how. It is the first slot, as it needs the longest stretch of free
+    ground.
   -->
   <Theme Id="Silo">
     <Anchor Ref="Silos" />
+    <Slot Ref="Fences" Profile="YardFence" />
     <Slot Ref="WindTowers"><Scatter Distance="10-25" /></Slot>
     <!-- No Chance here: the pool itself gives nothing in 45 % of the picks. -->
     <Slot Ref="FarmThings"><Scatter Distance="10-50" /></Slot>
     <Slot Ref="Sheds" Profile="MaybeShed" />
-    <Slot Ref="Fences" Profile="YardFence" />
     <Slot Ref="RoadVehicles" Profile="RareVehicle" />
     <Conditions><Atmosphere>Required</Atmosphere></Conditions>
   </Theme>
@@ -25,10 +26,10 @@
   <!-- A water tower with up to two things of a farm, each picked by itself. -->
   <Theme Id="WaterTower">
     <Anchor Ref="WaterTowers" />
-    <Slot Ref="FarmThings" Count="2"><Scatter Distance="10-50" /></Slot>
-    <Slot Ref="Sheds" Profile="MaybeShed" />
     <!-- A Count of its own takes the place of the profile's. The old mod had three panels here. -->
     <Slot Ref="Fences" Profile="YardFence" Count="3" />
+    <Slot Ref="FarmThings" Count="2"><Scatter Distance="10-50" /></Slot>
+    <Slot Ref="Sheds" Profile="MaybeShed" />
     <Conditions><Atmosphere>Required</Atmosphere></Conditions>
   </Theme>
 

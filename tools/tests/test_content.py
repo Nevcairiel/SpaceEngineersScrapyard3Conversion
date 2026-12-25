@@ -144,7 +144,7 @@ class ContentTests(unittest.TestCase):
 
     def test_heights(self):
         for shorts, offset in {
-                ("Silo #03",): "-6.62", ("Hangar #01",): "-1.25", ("Warehouse #01",): "-2", ("Industrial Tower #01", "Farm Crush", "High Tension #02"): None,
+                ("Silo #03",): "-6.62", ("Hangar #01",): "-1.25", ("Warehouse #01",): "-2", ("Industrial Tower #01", "Farm Crush"): None, ("High Tension #02",): "-3.5",
                 ("Rail Ballast 1A", "Rail Ballast 1D"): "-3.68", ("Rail Ballast 2A", "Rail Ballast 2D"): "-3.82",
                 ("Rail Ballast 3A", "Rail Ballast 3B", "Rail Ballast 3D"): "-3.73", ("Rail Ballast 4A", "Rail Ballast 4C"): "-10.38",
                 ("Rail Bridge 1A", "Rail Bridge 1C"): "-8.94", ("Rail Bridge 2A", "Rail Bridge 2C"): "-8.9",
@@ -318,7 +318,7 @@ class ContentTests(unittest.TestCase):
     def test_rougher_ground(self):
         # The ground comes up to half a metre over MaxHeightVariation, and must stay below what stands or lies on the piece.
         rough = {name: float(piece.get("MaxHeightVariation")) for name, piece in self.pieces.items() if piece.get("MaxHeightVariation")}
-        self.assertEqual(30, len(rough))
+        self.assertEqual(34, len(rough))
         self.assertEqual({4}, set(rough.values()))
         for name, variation in rough.items():
             with self.subTest(name):

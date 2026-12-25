@@ -40,9 +40,11 @@ These are in [corrections.py](../tools/corrections.py), and as comments in the X
 | Scav #01 | Faces as its first Remote Control | It has two that look opposite ways. The cockpit looks this way too |
 | Highway #01 and #02 | Two spots for vehicles each | The deck is dented. The spots are where it is mostly flat |
 | Service Station #02 | One spot, 2.5 m wide | Freight and planters stand in the lane, and the largest free floor is inside the shop |
-| 30 pieces: Garage 01, Industrial Tower #04, both highways, ballast 2 and 3, bridges 1 and 2, the station benches and the tower cranes | The ground may differ by 4 m instead of 2 m | What it must not reach is 4.5 to 22 m over their bottom |
+| 34 pieces: Garage 01, Industrial Tower #04, both highways, ballast 2 and 3, bridges 1 and 2, the station benches, the tower cranes, Pipe #01 to #03 and High Tension #01 | The ground may differ by 4 m instead of 2 m | What it must not reach is 4.5 to 22 m over their bottom |
 
-No depth of the old mod had to be corrected.
+Pipe #01 to #03 and High Tension #01 came with [the themes](themes.md), as did the depth of High Tension #02, 3.5 m
+instead of 0.5: its broken off top lies 2.5 m over its bottom and fell to the ground. No other depth had to be
+corrected.
 
 **The 25 that were turned:**
 
@@ -78,8 +80,9 @@ through it. Each metre of foundation added below allows one more metre of differ
 
 ### Faults of the prefabs
 
-They came with the old mod and only show when a piece is watched for a while. Unless the table says
-otherwise, they need an edit of the prefab. The figures are the largest of the three checks.
+They came with the old mod and only show when a piece is watched for a while. Unless the table says otherwise,
+they need an edit of the prefab. The figures are the largest of the three checks, and of those of the themes
+where these were larger.
 
 | Pieces | What happens | What would help |
 | --- | --- | --- |
@@ -87,14 +90,16 @@ otherwise, they need an edit of the prefab. The figures are the largest of the t
 | FlyBy Knight #01, Skuda #02, Locust Recon Buggy #02, WRK-2 Rusty Berry #02, WRK-6 Rusty Bird #02, WRK-64 Rusty Crane #02 | Fall in two, as only marker blocks held them together | A block in place of the marker |
 | Antonio Vanderas #03 | Two sets of panels fall off, for the same reason | The same |
 | Shed Long #03 | Its cargo container falls to the floor, for the same reason | The same |
-| Shed Small #03 | Its workbench falls 0.5 m to the floor, for the same reason. In 2 of 14 runs it tipped over and fell out, 4.95 m at most | The same |
+| Shed Small #03 and #04 | The workbench falls 0.5 m to the floor, for the same reason. Now and then it tips over and falls out, 4.95 m at most | The same |
 | Tower Crane #01 | Its jib falls down and loses 3 blocks, for the same reason | The same |
 | KCLang Truck #02 | A wheel rolls away, 18.5 m at most, for the same reason | The same |
-| Construction Scout 01, Cool Bus #02, Flatliner #06 and #07, Locust Recon Buggy #01, Scav #01, Skuda #03, Tom Cruiser #02 and #03, Tractor and Cultivator, Till All Are One #02 | Lean by 15° to 28°, as wheels are missing | Fine for a wreck. Otherwise the missing wheels |
-| Till All Are One #02 | Also rolls down a steep slope | A lower `MaxSlope`, without an edit |
-| Rusty Beeriev Plane 01 to 04, WRK-6 Rusty Bird #01, FlyBy Knight #02 | Stand on a point or an edge and tip over. Broken off parts of the planes slide up to 30 m, and Plane 01 can lose 8 of its 1863 blocks | Build them lying down |
+| Rail Ballast 2C | The buffers of its two wagons are built 0.43 m into each other. In one of 35 spawns they burst: 31 of 1746 blocks were lost, and parts flew 15.4 m | Move one wagon by half a metre |
+| Excavator #02 | Its shovel lies close against its body. In some checks a block or two broke off as it settled | Fine as it is |
+| Construction Scout 01, Cool Bus #02, Flatliner #06 and #07, Locust Recon Buggy #01, Scav #01, Skuda #03, Tom Cruiser #02 and #03, Tractor and Cultivator, Till All Are One #02, Quad Bike 02 | Lean by 15° to 34°, as wheels are missing | Fine for a wreck. Otherwise the missing wheels |
+| Till All Are One #02 | Also rolls down a steep slope, 12.2 m at most, and was still rolling then | A lower `MaxSlope`, without an edit |
+| Rusty Beeriev Plane 01 to 04, WRK-6 Rusty Bird #01, FlyBy Knight #02 | Stand on a point or an edge and tip over. Broken off parts of the planes slide up to 30 m, Plane 01 can lose 8 of its 1863 blocks and Plane 03 one of its 1345 | Build them lying down |
 | Warehouse #03a to #03c | Lose 1 to 4 blocks, as their two loose shelves are built 0.13 m into the floor | Raise the shelves |
-| Rail Bridge 1A and 1B | One of the loose wrecks on them slides up to 3 m | Fine as it is |
+| Rail Bridge 1A and 1B | One of the loose wrecks on them slides up to 4.4 m | Fine as it is |
 
 ## For part 2
 

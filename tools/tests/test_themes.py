@@ -137,8 +137,8 @@ class ThemesTests(unittest.TestCase):
                        "slot 4 Dumpsters": 1, "slot 5 RoadVehicles": vehicle},
             # The list of the old mod for the aircraft was missing. It has the odds of a second vehicle.
             "Hangar": {"slot 1 ParkedVehicles": 1, "slot 1 Aircraft": chance("VehicleCivSecondary")},
-            "Silo": {"slot 1 WindTowers": 1, "slot 2 FarmThings": chance("Farm"), "slot 3 Sheds": shed, "slot 4 Fences": 4, "slot 5 RoadVehicles": vehicle},
-            "WaterTower": {"slot 1 FarmThings": 2 * chance("Farm"), "slot 2 Sheds": shed, "slot 3 Fences": 3},
+            "Silo": {"slot 1 Fences": 4, "slot 2 WindTowers": 1, "slot 3 FarmThings": chance("Farm"), "slot 4 Sheds": shed, "slot 5 RoadVehicles": vehicle},
+            "WaterTower": {"slot 1 Fences": 3, "slot 2 FarmThings": 2 * chance("Farm"), "slot 3 Sheds": shed},
             "WindTower": {"slot 1 Sheds": shed, "slot 2 Fences": 4},
             "Watchtower": {"slot 1 Outhouses": 1, "slot 2 Sheds": shed},
             "Aircraft": {},
