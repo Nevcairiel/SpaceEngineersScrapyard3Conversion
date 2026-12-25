@@ -6,9 +6,9 @@
 
   Which way a piece faces: left alone, the engine takes it from the cockpit or Remote Control in the
   prefab, as the old mod did. Where that looks another way than the vehicle drives, a Yaw turns the
-  piece from there, in degrees, clockwise from above: 180 turns it round. Where the piece would lie
-  on its side, or its Remote Controls disagree, Up and Forward name the two directions on the main
-  grid's own axes instead.
+  piece from there, in degrees, clockwise from above: 180 turns it round. Where the Remote
+  Controls of a piece disagree, Up and Forward name the two directions on the main grid's own axes
+  instead.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
@@ -73,15 +73,12 @@
   </Pool>
 
   <!--
-    For the roads and for the military, where each is half as common as most others.
+    For the roads and for the military, where each is half as common as most others. #02 lies on its
+    side, as its author meant it to.
   -->
   <Pool Id="Flatliners" Profile="Loose">
     <Entry Prefab="(NPC-SY) Flatliner #01" Weight="0.5" />
-    <!-- The old mod had it lying on its side, unlike the other six. -->
-    <Entry Prefab="(NPC-SY) Flatliner #02" Weight="0.5">
-      <Up x="-1" y="0" z="0" />
-      <Forward x="0" y="0" z="-1" />
-    </Entry>
+    <Entry Prefab="(NPC-SY) Flatliner #02" Weight="0.5" />
     <Entry Prefab="(NPC-SY) Flatliner #03" Weight="0.5" />
     <Entry Prefab="(NPC-SY) Flatliner #04" Weight="0.5" />
     <Entry Prefab="(NPC-SY) Flatliner #05" Weight="0.5" />

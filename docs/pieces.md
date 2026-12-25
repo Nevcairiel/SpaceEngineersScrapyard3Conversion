@@ -46,14 +46,16 @@ Pipe #01 to #03 and High Tension #01 came with [the themes](themes.md), as did t
 instead of 0.5: its broken off top lies 2.5 m over its bottom and fell to the ground. No other depth had to be
 corrected.
 
-**The 25 that were turned:**
+**The 24 that were turned:**
 
 - **Sideways before:** Rust and Ready #01 and #02, Tractor and Cultivator, FlyBy Knight #01, WRK-64 Rusty
   Crane #02.
 - **Backwards before:** Rust and Ready #03, Tom Cruiser #01 and #02, Combine Harvester 02, Rush Jeep #01, Skuda
   #01 to #03, Antonio Vanderas #01 to #03, M8 Collie Pickup #01 and #03, KCLang Truck #01 to #03, Beetle #01,
   Locust Recon Buggy #02, Combine Harvester 03, which is only the cutter of a harvester.
-- **On its side before:** Flatliner #02. The other six stood upright in the old mod too.
+
+Flatliner #02 lies on its side, unlike the other six. It was set upright too at first, but its author meant it to
+lie, so since 25 December 2026 it does again.
 
 Where a vehicle has no driver's seat, headlights, steered wheels or a twin that has one say where its nose is, and
 the shape of the helicopters shows it as well. The four dumpsters have no front. The Wheelbarrow stands sideways by

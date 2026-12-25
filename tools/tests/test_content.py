@@ -227,10 +227,12 @@ class ContentTests(unittest.TestCase):
         turned = {name[len(NPC):] for name, piece in self.pieces.items() if piece.get("Yaw") or piece.find("Up") is not None}
         for name in "Fence #01", "Fence #02", "Fence #03":
             self.assertEqual("90", self.pieces[NPC + name].get("Yaw"))
-        # The first lies on its side, and the controls of the second disagree, which a Yaw doesn't settle.
-        written = {"Flatliner #02", "Scav #01"}
+        # Its controls disagree, which a Yaw doesn't settle.
+        written = {"Scav #01"}
         self.assertEqual(written, {name for name in turned if self.pieces[NPC + name].get("Yaw") is None})
         self.assertLessEqual({self.pieces[NPC + name].get("Yaw") for name in turned - written}, {"90", "-90", "180"})
+        # It lies on its side, unlike the other six. Its author meant it to, so nothing sets it upright.
+        self.assertNotIn("Flatliner #02", turned)
         # Written out, it stands as the engine would stand it anyway.
         want = prefab_measure.measure(self.prefabs[NPC + "Scav #01"]).text("a").splitlines()[2:]
         self.assertEqual(want, self.measured(NPC + "Scav #01").text("a").splitlines()[2:])
@@ -296,7 +298,7 @@ class ContentTests(unittest.TestCase):
                     found.append((turned(prefab_measure.add(prefab_measure.turn(middle, placed.rotation), placed.position)), (block.subtype, *ways)))
             return found
 
-        for one, others in {"Flatliner #01": ["Flatliner #02"], "Skuda #01": ["Skuda #02"], "Locust Recon Buggy #01": ["Locust Recon Buggy #02"],
+        for one, others in {"Skuda #01": ["Skuda #02"], "Locust Recon Buggy #01": ["Locust Recon Buggy #02"],
                             "Rust and Ready #01": ["Rust and Ready #02", "Rust and Ready #03"], "Combine Harvester 01": ["Combine Harvester 03"],
                             "Antonio Vanderas #02": ["Antonio Vanderas #01", "Antonio Vanderas #03"],
                             "KCLang Truck #01": ["KCLang Truck #02", "KCLang Truck #03"], "WRK-64 Rusty Crane #01": ["WRK-64 Rusty Crane #02"]}.items():
