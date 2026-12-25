@@ -9,15 +9,76 @@ old version for Modular Encounters Systems to the
 - `tools/` has the scripts that hold the mod to what was decided, their tests, and
   the one that converted the pieces.
 - `docs/` has the [design](docs/2026-12-23-conversion-design.md), the plans and
-  [what the check found](docs/pieces.md) about the pieces.
+  what the check found about [the pieces](docs/pieces.md) and
+  [the themes](docs/themes.md).
 
 ## What the mod holds
 
 All 206 prefabs of the old mod as structures, sorted into pools, with the
-old loot and the faction `SCRAP`. 17 themes put them together as places.
+old loot and the faction `SCRAP`. 17 themes put them together as places, and
+with the engine's core mod in the world these places now spawn: track and
+pipelines, works, farms, petrol stations and lone wrecks.
 
 It shares prefab ids with the engine's example mod, `ScrapyardExample`. Don't
 load the two together.
+
+## What it shows of the engine
+
+The mod is also an example of how to write content. Comments in the files say why
+something is as it is. The first column is what the engine can do, the second how it
+is written, and the third where to look.
+
+| Feature | In the XML | Where |
+| --- | --- | --- |
+| A mod of several files | `<ScrapyardManifest Id SchemaVersion>`, `<File>`, `<ScrapyardContent>` | `Manifest.xml` and any other file |
+| What holds for the whole mod | `<Defaults Owner Loot Processing Spacing>` | `Manifest.xml` |
+| Limits that structures share | `<StructureProfile Id MaxSlope MaxHeightVariation>` | `Building` and `Loose` in `Manifest.xml` |
+| Slots that themes share | `<SlotProfile Id Count Chance>` | `MaybeShed` and the others in `Manifest.xml` |
+| Taking blocks out of a prefab | `<ProcessingRules Id>`, `<RemoveBlocks Name Type>`, `<ClearInventories Type>` | `StripLegacyHelpers` in `Manifest.xml` |
+| A prefab as a piece | `<Structure Id Prefab Profile>` | `Structures/Trains.xml` |
+| How deep it stands and on what ground | `<Structure GroundOffset MaxHeightVariation>` | `Structures/Trains.xml` |
+| Which way it faces | `<Structure Yaw>`, `<Up x y z>`, `<Forward x y z>` | `Yaw` in `Structures/Trains.xml`, the axes in `Structures/Vehicles.xml` |
+| Where its middle and its edges are | `<Pivot x y z>`, `<Footprint>`, `<Min x y z>`, `<Max x y z>` | `Structures/Trains.xml` |
+| A choice of pieces, some more likely | `<Pool Id Profile>`, `<Entry Prefab Weight>` | Any file in `Structures` |
+| The same settings on an entry | `<Entry Id Profile GroundOffset MaxHeightVariation Yaw>` | `Structures/Roads.xml` |
+| A pool in a pool, or a piece in several | `<Entry Ref>` | `MoreOffices` in `Structures/Buildings.xml` |
+| A choice that can give nothing | `<Pool NothingWeight>` | `FarmThings` in `Structures/Farm.xml` |
+| A place | `<Theme Id>`, `<Anchor Ref>` | Any file in `Themes` |
+| A place that comes more often | `<Theme Weight>` | `CivilianVehicles` in `Themes/Wrecks.xml` |
+| What stands around it | `<Slot Ref Count Chance Profile Spacing>`, `<Scatter Distance>` | `Industrial` in `Themes/Works.xml` |
+| Something at a fixed spot of a piece | `<Pinned>`, `<Offset x y z>` | `Highways` in `Structures/Roads.xml` |
+| The same on the ground beside it | `<Pinned OnGround Yaw>` | `ServiceStations` in `Structures/Buildings.xml` |
+| A row somewhere near | `<Line Distance Direction FaceParent Yaw Gap>` | `YardFence` and `PassingPowerLine` in `Manifest.xml` |
+| A row that joins the piece it starts from | `<Line>` with `<Offset x z>` | `Track1` in `Manifest.xml` |
+| A place that is a row itself | `<Anchor Count>` with `<Line Gap>` | `PowerLine` in `Themes/Lines.xml` |
+| Only where there is air | `<Conditions>`, `<Atmosphere>` | `Themes/Farm.xml` for a place, `Hangar` in `Themes/Works.xml` for a slot |
+| Loot | `<LootRules Id>`, `<Rule Container Count>`, `<Block Type Subtype>` | `Loot.xml` |
+| Texts to find | `<DatapadSet Id>`, `<Datapad Title>`, `<Datapads From Chance>` | `Stories.xml`, and the lockers in `Loot.xml` |
+| A marker on the players' screens | `<Signal Label Colour>` | `PowerLine` in `Themes/Lines.xml` |
+
+### Not used here
+
+One mod alone can't show how a mod adds to another one. The engine's
+[example add-on](https://github.com/Nevcairiel/SpaceEngineersScrapyard3/blob/master/mods/ScrapyardExampleAddOn/Scrapyard/Manifest.xml)
+does:
+
+- `<Pool Mode>` and `<Theme Mode>`: `Mode="Extend"` adds to a pool or a theme of another mod.
+
+These have no honest use in this mod:
+
+| In the XML | What it does | Why not |
+| --- | --- | --- |
+| `<Theme Owner Loot>`, `<StructureProfile Loot Processing>`, `<Structure Loot Processing>`, `<Entry Loot Processing>` | Another owner, loot or processing than that of `Defaults` | One faction owns it all, and the old mod had one set of each |
+| `<Defaults GroundOffset MaxSlope MaxHeightVariation>`, `<StructureProfile GroundOffset>`, `<Structure MaxSlope>`, `<Entry MaxSlope>` | The same limits in other places | The two profiles have the limits, and every piece its own depth |
+| `<Structure ForceStatic>`, `<Entry ForceStatic>` | Turns a loose piece into a static one | All that should be static was built so |
+| `<Slot Required>`, `<SlotProfile Required>`, `<Anchor Required>` | No place at all where this piece finds no room | A place here is still one without any of its pieces |
+| `<SlotProfile Spacing>`, `<Anchor Spacing Profile Chance>` | What a slot has, on a profile and on an anchor | Only single slots need their own `Spacing`, and an anchor always comes |
+| `<Scatter Yaw FaceParent>` | Turns a scattered piece to the anchor | A wreck lies as it fell |
+| `<Rule Fraction>` | Fills a share of the blocks, not a number | The old mod had numbers |
+| `<Datapads Count>`, `<Datapad Weight>` | Several datapads, and some more likely | One is enough, and none is rarer |
+| `<Signal Enabled>` | Keeps a theme without a marker | Every place may have one |
+| `<Planets Allowed Blocked>` | Only on some planets, or not on some | The old mod came on all of them |
+| `<RemoveBlocks Subtype>`, `<ClearInventories Name Subtype>` | More ways to pick blocks | Name and type were enough |
 
 ## The scripts
 

@@ -14,6 +14,7 @@ from tests import folders, odds
 OLD = folders.OLD
 NPC = content.NPC
 TRACK = tuple("RailBallast%d" % n for n in (1, 2, 3, 4)) + tuple("RailBridge%d" % n for n in (1, 2, 3))
+XSD = "{http://www.w3.org/2001/XMLSchema}"
 
 
 class ContentTests(unittest.TestCase):
@@ -452,6 +453,31 @@ class ContentTests(unittest.TestCase):
                 # What the game can send to a client. Braces are kept for placeholders that the engine doesn't have yet.
                 self.assertLessEqual(len((pad.get("Title") + text).encode("utf-8")), 900)
                 self.assertNotRegex(pad.get("Title") + text, "[{}]")
+
+    # --- The readme -----------------------------------------------------------------------------
+
+    def test_the_readme_lists_the_features(self):
+        """Every element and attribute of the format is in the table of what the mod shows, or in what it doesn't use."""
+        schema, uses = collections.defaultdict(set), set()
+        xsd = ET.fromstring(content.read("Scrapyard", "Scrapyard.xsd"))
+        types = {found.get("name"): found for found in xsd.iter(XSD + "complexType")}
+        for element in xsd.iter(XSD + "element"):
+            schema[element.get("name")] |= {found.get("name") for found in types[element.get("type")].iter(XSD + "attribute")}
+        format = {(tag, name) for tag, names in schema.items() for name in {None} | names}
+        for root in self.content.roots:
+            for element in root.iter():
+                uses |= {(element.tag, None)} | {(element.tag, name) for name in element.attrib if not name.startswith("{")}
+        self.assertLess(100, len(format))
+        self.assertEqual(set(), uses - format)
+        with open(os.path.join(os.path.dirname(content.CONTENT), "README.md"), encoding="utf-8") as file:
+            shown, unused = file.read().split("## What it shows of the engine")[1].split("\n## ")[0].split("### Not used here")
+        def named(text):
+            """<Slot Ref Count> stands for the element and two of its attributes."""
+            found = [match.split() for match in re.findall(r"`<([^<>]+)>`", text)]
+            return {(words[0], name) for words in found for name in [None] + words[1:]}
+        self.assertEqual(uses, named(shown))
+        # An element is named again there with an attribute that isn't used.
+        self.assertEqual(format - uses, named(unused) - {(tag, None) for tag, name in uses if name is None})
 
     def test_container_types(self):
         with open(os.path.join(OLD, "ContainerTypes.sbc"), "rb") as file:
