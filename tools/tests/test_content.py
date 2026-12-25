@@ -313,7 +313,7 @@ class ContentTests(unittest.TestCase):
                 notes[name] = " ".join(note.split())
         self.assertEqual({"Workshop #01", "Scav #01", "Shed Long #08", "Warehouse #01"}, {name for name in notes if "more than one Remote Control" in notes[name]})
         self.assertEqual({"Danger's Own #01", "Danger's Own #02", "FlyBy Knight #01", "Antonio Vanderas #03", "Red Jalopy #02", "Red Jalopy #04",
-                          "Rust and Ready #01", "Hangar #04", "Hangar #07"}, {name for name in notes if "start empty" in notes[name]})
+                          "Rust and Ready #01", "Hangar #04", "Hangar #07"}, {name for name in notes if "only the loot is in them" in notes[name]})
         self.assertIn("in place of the old 2.41 m", notes["Warehouse #01"])
 
     def test_rougher_ground(self):

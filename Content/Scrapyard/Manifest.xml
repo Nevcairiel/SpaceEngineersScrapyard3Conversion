@@ -5,10 +5,12 @@
   file and those it lists. The mod shares its prefab ids with the engine's own example mod, so load
   only one of the two.
 
-  The weights in the pools are the odds the old lists of spawn groups meant: the frequency of a
-  group, times how often a list names it, on a scale where the most common value in a pool is 1. A
-  pool in a pool shares its scale with the one that holds it. The old spawner only asked whether a
-  list names a group at all, so some pieces came more often than meant, and some less.
+  How often things come. A theme has the Weight 1 unless it says otherwise, and competes with those
+  that may come on the same planet. The weights in the pools are the odds the old lists of spawn
+  groups meant: the frequency of a group, times how often a list names it. Most pieces of a pool have
+  the same, which is written as 1 or left out, and a piece with 0.5 comes half as often. The old
+  spawner only asked whether a list names a group at all, so some pieces came more often than meant,
+  and some less. Where a comment gives a chance as parts of a list, it is worked out the same way.
 -->
 <ScrapyardManifest SchemaVersion="1" Id="Scrapyard" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
@@ -59,16 +61,20 @@
     The engine sets a static piece 0.5 m under the lowest ground below it, so that no edge hangs in
     the air (the world's settings can change that figure). A GroundOffset sinks it by that much
     under the highest ground, if that is deeper. Those in the pools are what the old mod came to on
-    level ground, worked out from its files.
+    level ground, worked out from its files. Where one is different, a comment there says why.
 
-    These stood less deep and come a little lower now (the old depth in metres, below 0 over the
-    ground): Farm Crush (0.46), Water Tower #02 (0.06), Industrial Tower #01 (-0.71), Industrial
-    Tower #05 (0.41), Industrial Tower #06 (-0.02), Small Junkpile #01 (0.23), Small Junkpile
-    #02 (0.37), Workshop #01 (0.43), Workshop #02 (0.44), Tower Crane #03 (0.34), Tower Crane
-    #05 (0.33), Tower Crane #08 (0.09), Wind Turbine #01 (0.43) and Windmill #01 (0.09).
+    These stood less deep than 0.5 m in the old mod and come lower now. The number is how deep they
+    stood, and one below 0 hung in the air: Farm Crush (0.46), Water Tower #02 (0.06), Industrial
+    Tower #01 (-0.71), Industrial Tower #05 (0.41), Industrial Tower #06 (-0.02), Small Junkpile
+    #01 (0.23), Small Junkpile #02 (0.37), Workshop #01 (0.43), Workshop #02 (0.44), Tower Crane #03
+    (0.34), Tower Crane #05 (0.33), Tower Crane #08 (0.09), Wind Turbine #01 (0.43) and Windmill #01
+    (0.09).
   -->
   <StructureProfile Id="Building" MaxSlope="8" MaxHeightVariation="2" />
-  <!-- Loose is for vehicles and other things that settle by themselves -->
+  <!--
+    Loose is for vehicles and other things that are not static. The engine lays them on the slope and
+    they settle by themselves. The ground may differ by the 3 m that the engine takes without a value.
+  -->
   <StructureProfile Id="Loose" MaxSlope="12" />
 
   <!--
@@ -80,12 +86,16 @@
     comes in 20.7 % of the places.
   -->
   <SlotProfile Id="MaybeShed" Chance="0.2073"><Scatter Distance="10-20" /></SlotProfile>
-  <!-- A wreck that somebody left there. By the old list one comes in 7.1 % of the places. -->
+  <!--
+    A wreck that somebody left there. By the old list one comes in 7.1 % of the places, and the rest
+    stood for none.
+  -->
   <SlotProfile Id="RareVehicle" Chance="0.0712"><Scatter Distance="5-15" /></SlotProfile>
   <!--
     A run of fence. FaceParent turns the first panel to the anchor, and Direction, clockwise from there,
     lets the line go on to its right. So the wall stands across the view from the anchor.
-    It may stand up to 40 m away, as a line needs more even ground than a piece alone.
+    A line needs more even ground than a piece alone. So the ring is wide, up to 40 m, which gives it
+    more places to try.
   -->
   <SlotProfile Id="YardFence" Count="4"><Line Distance="10-40" Direction="90" FaceParent="true" /></SlotProfile>
   <!--
@@ -99,9 +109,8 @@
     How a set of track goes on: one to four more pieces straight ahead, which is where a line goes
     without a Direction. Yaw 0 has them face as the piece they go on from, and not any way. By the old
     lists a piece on ballast was meant to have another in two of three cases and a bridge in one of two,
-    and only one. Offset is where the middle of the first stands, counted from the middle of the piece
-    it goes on from. There the rails of the one end where those of the other begin. That is along -z, as
-    -z is forward.
+    and only one. Offset is where the first new piece stands, from middle to middle: far enough that
+    its rails begin where those of the other piece end. It is along -z, as -z is forward.
     Each set has other lengths, so each has a profile.
   -->
   <SlotProfile Id="Track1" Chance="0.6667" Count="1-4"><Line Yaw="0"><Offset x="0" z="-21.96" /></Line></SlotProfile>

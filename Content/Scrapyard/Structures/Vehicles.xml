@@ -15,7 +15,7 @@
   <!-- In more than one pool or slot, so they stand here and those refer to them. -->
   <!--
     The old mod had it facing sideways. Its cargo containers held a few items in the old mod. Here
-    they start empty.
+    only the loot is in them.
   -->
   <Structure Prefab="(NPC-SY) Rust and Ready #01" Yaw="-90" Profile="Loose" />
   <!-- The old mod had it facing sideways. -->
@@ -43,10 +43,10 @@
   -->
   <Pool Id="DeckVehicles" Profile="Loose">
     <Entry Prefab="(NPC-SY) Red Jalopy #01" />
-    <!-- Its cargo containers held a few items in the old mod. Here they start empty. -->
+    <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
     <Entry Prefab="(NPC-SY) Red Jalopy #02" />
     <Entry Prefab="(NPC-SY) Red Jalopy #03" />
-    <!-- Its cargo containers held a few items in the old mod. Here they start empty. -->
+    <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
     <Entry Prefab="(NPC-SY) Red Jalopy #04" />
     <Entry Ref="(NPC-SY) Rust and Ready #01" />
     <Entry Ref="(NPC-SY) Rust and Ready #02" />
@@ -73,9 +73,9 @@
   </Pool>
 
   <!--
-    Those the old mod put inside hangars, on highways and at service stations. A pool in a pool has
-    no Weight here. It then weighs what its entries weigh together, so each piece comes as often as
-    if it stood in this list.
+    For the hangars: those above, and two that are too large for the deck of a highway. A pool in a
+    pool has no Weight here. It then weighs what its entries weigh together, so each piece comes as
+    often as if it stood in this list.
   -->
   <Pool Id="ParkedVehicles" Profile="Loose">
     <Entry Ref="DeckVehicles" />
@@ -92,7 +92,7 @@
     <Entry Ref="ParkedVehicles" />
     <!--
       The old mod had it facing backwards. Its cargo containers held a few items in the old mod.
-      Here they start empty.
+      Here only the loot is in them.
     -->
     <Entry Prefab="(NPC-SY) Antonio Vanderas #03" Yaw="180" />
     <Entry Ref="(NPC-SY) Flatliner #01" Weight="0.5" />
@@ -124,8 +124,8 @@
   </Pool>
 
   <!--
-    The Flatliners are in here too. A structure in two pools is written once, above, and the pools
-    refer to it.
+    Buggies, pickups and other military cars. The Flatliners are in here too. A structure in two pools
+    is written once, above, and the pools refer to it.
   -->
   <Pool Id="MilitaryVehicles" Profile="Loose">
     <!-- The old mod had it facing backwards. -->

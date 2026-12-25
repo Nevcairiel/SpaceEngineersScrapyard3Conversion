@@ -30,7 +30,7 @@
         <Pinned><Offset x="0" y="2.5" z="-2.5" /></Pinned>
       </Slot>
     </Entry>
-    <!-- Its cargo containers held a few items in the old mod. Here they start empty. -->
+    <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
     <Entry Prefab="(NPC-SY) Hangar #04" GroundOffset="-1.92">
       <!-- Free: 10 by 25 m, 7.5 m high. -->
       <Slot Ref="ParkedVehicles">
@@ -49,7 +49,7 @@
         <Pinned><Offset x="-2.5" y="2.5" z="7.5" /></Pinned>
       </Slot>
     </Entry>
-    <!-- Its cargo containers held a few items in the old mod. Here they start empty. -->
+    <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
     <Entry Prefab="(NPC-SY) Hangar #07" GroundOffset="-1.93">
       <!-- Free: 10 by 25 m, 7.5 m high. -->
       <Slot Ref="ParkedVehicles">
@@ -124,8 +124,9 @@
   </Pool>
 
   <!--
-    Each has a vehicle under its canopy and a dumpster outside. In the old mod the vehicle stood 6 m
-    outside the wall and the dumpster in the building.
+    Each has a vehicle under its canopy and a dumpster outside. A pinned piece without a turn of its
+    own faces as the building does. In the old mod the vehicle stood 6 m outside the wall and the
+    dumpster in the building.
   -->
   <Pool Id="ServiceStations" Profile="Building">
     <Entry Prefab="(NPC-SY) Service Station #01" GroundOffset="-1.8">
@@ -150,9 +151,9 @@
     </Entry>
     <Entry Prefab="(NPC-SY) Service Station #02" GroundOffset="-1.7">
       <!--
-        Free: 2.5 by 15 m, 2.5 m high. Freight and planters stand in the lane, which leaves one
-        column of 2.5 m. The largest free floor is inside the shop. Only these vehicles are small
-        enough, so the slot lists them itself.
+        Free in the lane: 2.5 by 15 m, 2.5 m high. Freight and planters take the rest of its width. There
+        is more free floor in the shop, but no car belongs there. Only these vehicles are small enough,
+        so the slot lists them itself.
       -->
       <Slot>
         <Entry Ref="(NPC-SY) Rust and Ready #02" />

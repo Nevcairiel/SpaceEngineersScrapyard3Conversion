@@ -6,7 +6,8 @@
   The head of Vehicles.xml says how a Yaw turns a piece.
 
   Every piece of a set has a slot that goes on with more of its plain track. The slot belongs to the
-  piece and not to the theme, as each set has to go on with its own.
+  piece and not to the theme, as each set has to go on with its own. Only the station with benches, at
+  the end of this file, has none, as in the old mod.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
@@ -20,16 +21,19 @@
     pieces that touch is no larger than that. The first step can be higher, as the piece the line goes
     on from has a limit of its own. A piece that finds rougher ground is left out and leaves a gap.
 
-    0.5 m would look best, but then only one piece in six finds ground. The content check tried more and
-    more until half of them did, or as far as it goes. The rails of sets 1 to 3 lie loose on the ballast,
-    and a high step pushes them. Those of set 1 broke at 2 m, so it stays at 1 m. Sets 2 to 4 were tried
-    with no more than 2 m, and all was well. The bridges have nothing loose on them, so they go to 4 m,
-    the most that any piece here has.
+    0.5 m would look best, but then only one piece in six finds ground. So each set has as much as it
+    was seen to bear, and still at least half of these pieces find none. The rails of ballast 1 to 3 lie
+    loose on it, and a high step pushes them. Those of ballast 1 broke at 2 m, so it stays at 1 m.
+    Ballast 2 to 4 were tried with 2 m at most, and all was well. The bridges have nothing loose on
+    them, so they go to 4 m, the most that any piece here has. All this is for the pieces that a line
+    goes on with. The one it starts from has no track before it, and stands in the pools below with a
+    limit of its own: 4 m, or the 2 m of the profile for the sets that found enough places with it,
+    ballast 1, ballast 4 and bridge 3.
 
     A line stands its pieces footprint to footprint. The Footprint is the box around all blocks unless a
-    structure has its own. The ballast of these three sticks out beyond the ends of the rails, so theirs
-    is as long as the rails, from z in front to z at the back. Then the rails meet, and the ballast of
-    one piece lies in that of the next.
+    structure has its own. On ballast 1 to 3 the ballast sticks out beyond the ends of the rails.
+    So these three have a Footprint that is only as long as the rails, which is its z. Then the rails
+    meet, and the ballast of one piece lies in that of the next.
   -->
   <Structure Id="RailTrack1" Prefab="(NPC-SY) Rail Ballast 1D" GroundOffset="-3.68"
              Profile="Building" MaxHeightVariation="1">

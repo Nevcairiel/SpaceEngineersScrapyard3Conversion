@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   What is in the wrecks. A rule fills some of the blocks it names in a piece, as many as its Count
-  rolls, each with what the container type gives (Data/ContainerTypes.sbc). These are the rules of
-  the old mod with its container types. Blocks it named that stand in none of the prefabs are left
-  out.
+  rolls, or all of them if there are fewer. Each gets what the container type gives, in the game's own
+  format (Data/ContainerTypes.sbc, a copy of the old mod's file). These are the rules of the old mod.
+  Blocks it named that stand in none of the prefabs are left out.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
@@ -11,7 +11,8 @@
     <!--
       Food, tools, money, components, first aid, gas bottles and a pistol in lockers. New are the
       Datapads: of the structures where this rule fills a locker, 15 % also get one in it, with a text
-      from Stories.xml
+      from Stories.xml. 14 structures have lockers: offices, petrol stations, watchtowers, a hangar
+      and a warehouse
     -->
     <Rule Container="(NPC-SY)Locker-LootContainer" Count="0-8">
       <Block Type="CargoContainer" Subtype="LargeBlockLockers" />
@@ -28,7 +29,7 @@
     <!--
       Components, food and ammunition. The Freight blocks look like decoration but hold something.
       For ClearInventories in the manifest they are no cargo containers, so what a prefab has in
-      them stays
+      them stays. The same goes for the generators and cockpits below
     -->
     <Rule Container="(NPC-SY)CargoContainer-LootContainer" Count="0-6">
       <Block Type="CargoContainer" Subtype="LargeBlockLargeIndustrialContainer" />

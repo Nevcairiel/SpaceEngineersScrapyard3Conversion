@@ -41,8 +41,9 @@
   <Pool Id="Pipes" Profile="Building">
     <!--
       Each goes on to its right with two to five more. Offset is where the middle of the next one
-      stands: half of this pipe and half of the next, which is 25 m long. The first of them is always
-      there, and one in five of the others is a gap.
+      stands: half of this pipe and half of the next, which is 25 m long. The engine never
+      leaves out the first piece of a line, so that one is always a pipe. One in five of the others is a
+      gap, as long as the pipe before it.
     -->
     <Entry Prefab="(NPC-SY) Pipe #01" GroundOffset="-1.22" MaxHeightVariation="4">
       <Slot Ref="PipeRun" Count="2-5">
@@ -79,9 +80,10 @@
 
   <!--
     High Tension #01 has nothing but its legs below 17.5 m, so the ground under it may differ by more
-    than the 2 m of the profile. High Tension #02 has broken off, which is rare. Its top lies beside the
-    stump, held by nothing and 2.5 m over the bottom. So it stands 3.5 m deep, which brings the top onto
-    the ground. In the old mod it stood 0.09 m over the ground.
+    than the 2 m of the profile. High Tension #02, one pylon in five, has broken off. Its top lies
+    beside the stump, held by nothing and 2.5 m over the bottom. So it stands 3.5 m deep, which brings
+    the top onto the ground, and 1 m into it where the ground is level. In the old mod it stood 0.09 m
+    over the ground.
   -->
   <Pool Id="Pylons" Profile="Building">
     <Entry Prefab="(NPC-SY) High Tension #01" GroundOffset="-0.86" MaxHeightVariation="4" />

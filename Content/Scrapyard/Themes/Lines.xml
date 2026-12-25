@@ -7,8 +7,8 @@
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
     A pipeline with gaps in it. Every pipe the place can start with goes on by itself, in a slot of the
-    piece (Structures/Roads.xml). The old mod scattered up to two of them, each at 38 %. Further out lies
-    a bit of another pipe.
+    piece (Structures/Roads.xml). The old mod scattered up to two more pipes, each at 38 %. Further out
+    lies a bit of another pipe.
   -->
   <Theme Id="Pipeline">
     <Anchor Ref="Pipes" />
@@ -26,8 +26,8 @@
     <Anchor Ref="Pylons" Count="3-5"><Line Gap="60-90" /></Anchor>
     <!--
       The marker that players see from afar until somebody has been there, if the world has signals switched
-      on. They are off by default. Five themes here have a Label and a Colour of their own. All others show
-      as "Salvage" in amber, which is what the engine takes for a theme without a Signal.
+      on. They are off by default. Five themes of this mod have a Label and a Colour of their own. All
+      others show as "Salvage" in amber, which is what the engine takes for a theme without a Signal.
     -->
     <Signal Label="Dead power line" Colour="#F2E04B" />
     <!--

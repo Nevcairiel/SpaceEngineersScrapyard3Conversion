@@ -7,9 +7,9 @@
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    A works: a building with five more around it. The pylons are a Line that passes by, where the old mod
-    scattered two of them. New is the warehouse. The old mod named a list for it that it didn't have, so
-    none ever came.
+    A works: a building with five more around it, a dumpster and sometimes a wreck, as in the old mod.
+    The pylons are a Line that passes by, where the old mod scattered two of them. New is the warehouse.
+    The old mod named a list for it that it didn't have, so none ever came. Its 50 % are chosen anew.
   -->
   <Theme Id="Industrial">
     <Anchor Ref="Industrial" />
@@ -23,7 +23,10 @@
     <Signal Label="Derelict works" Colour="#8FB4C9" />
   </Theme>
 
-  <!-- A warehouse with two buildings of a works. The old mod had one pylon, here a power line passes. -->
+  <!--
+    A warehouse with two buildings of a works, as in the old mod. That had one pylon, here a power line
+    passes.
+  -->
   <Theme Id="Warehouse">
     <Anchor Ref="Warehouses" />
     <Slot Ref="Industrial" Count="2" Spacing="5"><Scatter Distance="10-50" /></Slot>
@@ -49,8 +52,8 @@
 
   <!--
     A hangar. The vehicle inside is a slot of the hangar. New is an aircraft on the apron: the old mod
-    named a list for it that it didn't have. It comes as often as the lists of the same kind, those for a
-    second vehicle, were meant to give one.
+    named a list for it that it didn't have. It comes in 43.4 % of the places, as often as
+    the old lists of the same kind, those for a second vehicle, were meant to give one.
   -->
   <Theme Id="Hangar">
     <Anchor Ref="Hangars" />
