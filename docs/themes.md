@@ -29,9 +29,11 @@ and with no hole between them.
 | Bridge 3 | −2.33 to 1.97 m | static | 0.00 m | Joins |
 
 - **Every kind joins as the design has it,** rail to rail, and none needed its full box.
-- **Ballast 1 is the one with a limit.** Up to 1.64 m its rails lie as they do alone. A track 2 m higher pushes
-  them and can break two blocks: on the plain piece in one of two runs, and under the car of 1B in one of two. So
-  `MaxHeightVariation` of its track stays at 1 m or less, as the step between two pieces of track is no larger
-  than that. The first join also depends on the limit of the piece that starts the line.
+- **Ballast 1 is the one with a limit.** Up to 1.64 m its rails stay within what the check allows, and from about
+  1.5 m on they move a little more than alone. A track 2 m higher pushes them and can break two blocks: on the
+  plain piece in one of two runs, and under the car of 1B in one of two. So `MaxHeightVariation` of its track
+  stays at 1 m or less, as the step between two pieces of track is no larger than that.
+- **The first join of a line can still be higher.** It counts the limit of the piece that starts it too, which is
+  2 m for ballast 1. So on the roughest ground the piece takes, its rails can still be pushed.
 - 1B, 3A and 3B move more than the plain pieces, but they do so without a neighbour too.
 - Rail Bridge 1C always comes in two parts, as it did in the old mod.
