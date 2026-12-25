@@ -116,6 +116,30 @@ where these were larger.
 | Warehouse #03a to #03c | Lose 1 to 4 blocks, as their two loose shelves are built 0.13 m into the floor | Raise the shelves |
 | Rail Bridge 1A and 1B | One of the loose wrecks on them slides up to 4.4 m | Fine as it is |
 
+### Devices that still work
+
+Some pieces carry traps and turrets that work once they are spawned. Hendrik decided on 26 December 2026 to leave them
+as their author built them. The wrecks belong to SCRAP, which is hostile to every player.
+
+The 60 pieces with such devices were spawned on the dev server, and these have power and work. What they do is read
+from the prefabs. No player was near, so none was seen to go off.
+
+| Piece | When a player comes close |
+| --- | --- |
+| Shed Long #03 | Plays a sound |
+| Shed Long #07 | An alarm and a rotating light. Its armed warhead is triggered by nothing, but goes off when hit |
+| Shed Long #09 | The same alarm, and its warhead goes off after about 15 s |
+| Tower Crane #04 | Four warheads go off after 2.8 s, and two rotors let go |
+| Tower Crane #05 | A sensor starts a rotor and then detaches it |
+| Tower Crane #06 | A sensor starts a rotor. A second one, which reaches about 14 m, sets off four warheads after 1.5 s |
+| Hangar #05, #06 and #07 | A loaded turret that shoots at players within 28, 150 and 200 m |
+
+- Harmless: the four warheads of Tower Crane #03 are not armed. The turrets of Hangar #01, #02 and #04 are broken, as
+  are the beacons that are switched on. The only script, in M8 Collie Pickup #02, is in a broken block. The two timers of
+  Shed Long #06 start each other and make a light blink.
+- To take one out, give the piece a `Processing` of its own with, for example, `<RemoveBlocks Type="Warhead" />` beside
+  the rules of `StripLegacyHelpers`.
+
 ## For part 2
 
 - Rail Bridge 1A and 1B need a `Pivot`, as the middle of their box is 0.30 and 0.19 m beside the middle of the

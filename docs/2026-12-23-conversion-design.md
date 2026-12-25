@@ -324,9 +324,9 @@ recommendation, or in a small fix in SY. The roadmap has the details under *phas
   buildings have?~~ 3 in 100. It stays at 2 m, as more would bring the ground through the floors.
 - How many buildings keep a tree?
 - What happens to loose pieces that fall apart when their helper blocks go?
-- Which saved scripts, timers and warheads do the prefabs carry, and what should
-  processing clear by default? By a first count there are 14 warheads, a script, two
-  running timers and some loaded guns, all under a hostile faction.
+- ~~Which saved scripts, timers and warheads do the prefabs carry, and what should
+  processing clear by default?~~ Nothing is cleared, it is left to the author. What works is in
+  [the pieces](pieces.md#devices-that-still-work).
 - Which of the proposed validator warnings would have helped here? Those are
   built. One is new: a large loose grid close to the bottom of a static piece, which the engine
   does not check. Warehouse #02 has one.
