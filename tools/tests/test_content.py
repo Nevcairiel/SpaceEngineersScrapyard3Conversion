@@ -530,6 +530,11 @@ class ContentTests(unittest.TestCase):
                 self.assertLessEqual(len((pad.get("Title") + text).encode("utf-8")), 900)
                 self.assertNotRegex(pad.get("Title") + text, "[{}]")
 
+    def test_the_schema_is_the_engines(self):
+        """Editors read the copy beside the content, so an old one would describe a format that no longer holds."""
+        with open(os.path.join(folders.SY, "mods", "ScrapyardCore", "Scrapyard", "Scrapyard.xsd"), "rb") as file:
+            self.assertTrue(file.read() == content.read("Scrapyard", "Scrapyard.xsd"), "Copy Scrapyard.xsd over from the core mod")
+
     # --- The readme -----------------------------------------------------------------------------
 
     def test_the_readme_lists_the_features(self):

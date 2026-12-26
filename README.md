@@ -122,8 +122,8 @@ schema under *Not used here*. The test finds the two parts by their headings, an
 by the form it is written in. So keep both.
 
 **`Content/Scrapyard/Scrapyard.xsd` is a copy** of the one in the engine's core mod. Copy it
-over by hand when the engine's format changes, as nothing reports an old one: the content
-check takes the engine's own. After that the test names the features that this readme lacks.
+over by hand when the engine's changes: `test_the_schema_is_the_engines` fails until then.
+After that the test above names the features that this readme lacks.
 
 ## The scripts
 
