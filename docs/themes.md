@@ -150,7 +150,8 @@ What the engine could do better, to be decided in part 3. Nothing of it was chan
   it stands. Of the pieces of all lines 7 % find no room instead of 28 %. Several directions at the same site
   were measured too and gained less, 12 %.
 - **How long a job looks for a site.** On average it tried 6 candidates for a lone wreck, 9 to 14 for most places,
-  18 for `ServiceStation`, 22 for `Warehouse` and 23 for `Hangar`. With 96 candidates 19 % of the jobs of the last two
+  18 for `ServiceStation`, 22 for `Warehouse` and 23 for `Hangar`. At the best of four sites it is 15 to 20 for most, 25
+  for `PowerLine`, 28 for `Warehouse` and 32 for `Industrial`. With 96 candidates 19 % of the jobs of the last two
   found none. Hendrik decided to leave it: more than 2 m of height difference would bring the ground through their
   floors. A theme that is too rare in play gets more weight.
 - **Each piece of a line takes its height from its own ground, and static ones stand upright.** So track on a slope
