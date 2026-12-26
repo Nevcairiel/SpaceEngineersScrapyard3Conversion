@@ -150,5 +150,6 @@ from the prefabs. No player was near, so none was seen to go off.
 ## For part 3
 
 - **Pieces that fall apart when their helper blocks go:** the 30 under *Figures*. Most parts stay where they are.
-  Those that move are in the table of faults.
-- **How often a place is found:** the figures above are for a piece alone. The themes will need more room.
+  Those that move are in the table of faults. Nothing is built for them.
+- **How often a place is found:** the figures above are for a piece alone. The themes need more room: 3 of 100 jobs find no site,
+  see [the themes](themes.md#for-part-3).

@@ -137,7 +137,7 @@ warning and every figure over a limit has a reason in `tools/accepted.txt`.
 
 ## For part 3
 
-What the engine could do better, to be decided in part 3. Nothing of it was changed in part 2.
+What the engine could do better, as part 2 found it. Part 3 answered all of it, as each point says.
 
 - **A line whose first piece failed was dropped whole.** Every later piece that failed only left a hole. In the
   clusters of 25 December 2026 (run `2026-12-25T10:49:33`) 41 pieces of track were missing: 18 had too uneven
