@@ -110,8 +110,9 @@ These have no honest use in this mod:
   at its top, a piece only what is special about it.
 
 The test for it is a fresh reader. Give an agent without any other context a copy of
-`Content` without the prefabs, and the engine's
-[author guide](https://github.com/Nevcairiel/SpaceEngineersScrapyard3/blob/master/docs/Content-XML.md).
+`Content` without the prefabs, and the pages for authors in the engine's
+[wiki](https://github.com/Nevcairiel/SpaceEngineersScrapyard3/blob/master/wiki/Home.md), with
+[Content elements](https://github.com/Nevcairiel/SpaceEngineersScrapyard3/blob/master/wiki/Content-elements.md).
 It writes for each theme what comes, how often, where and why. What it gets wrong or can't
 tell is a fault of the comments. Correct them and take another reader, until one gets all
 themes right. Repeat it after larger changes.
