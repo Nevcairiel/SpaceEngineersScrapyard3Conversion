@@ -49,12 +49,12 @@
       </xs:element>
       <xs:element name="StructureProfile" type="ScrapyardManifest_StructureProfileType">
         <xs:annotation>
-          <xs:documentation>A named set of values that several structures share. Can be there several times. If left out: structures have their own values and those from Defaults. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;StructureProfile Id="Building" GroundOffset="-1.5" MaxSlope="8" MaxHeightVariation="2" Processing="Harmless" Loot="BasicLoot" /&gt;</xs:documentation>
+          <xs:documentation>A named set of values that several structures share. Can be there several times. If left out: structures have their own values and those from Defaults. If wrong: the profile is lost, with every structure that uses it. Example &lt;StructureProfile Id="Building" GroundOffset="-1.5" MaxSlope="8" MaxHeightVariation="2" Processing="Harmless" Loot="BasicLoot" /&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="SlotProfile" type="ScrapyardManifest_SlotProfileType">
         <xs:annotation>
-          <xs:documentation>A named set of values that several slots share, with one placement at most. Can be there several times. If left out: slots have their own values. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;SlotProfile Id="NearAnchor" Count="1-2" Chance="0.7" Spacing="4" Required="true" Poses="false"&gt;&lt;Scatter Distance="5-10" /&gt;&lt;/SlotProfile&gt;</xs:documentation>
+          <xs:documentation>A named set of values that several slots share, with one placement at most. Can be there several times. If left out: slots have their own values. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example &lt;SlotProfile Id="NearAnchor" Count="1-2" Chance="0.7" Spacing="4" Required="true" Poses="false"&gt;&lt;Scatter Distance="5-10" /&gt;&lt;/SlotProfile&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Structure" type="ScrapyardManifest_StructureType">
@@ -114,12 +114,12 @@
     <xs:choice minOccurs="0" maxOccurs="unbounded">
       <xs:element name="StructureProfile" type="ScrapyardContent_StructureProfileType">
         <xs:annotation>
-          <xs:documentation>A named set of values that several structures share. Can be there several times. If left out: structures have their own values and those from Defaults. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;StructureProfile Id="Building" GroundOffset="-1.5" MaxSlope="8" MaxHeightVariation="2" Processing="Harmless" Loot="BasicLoot" /&gt;</xs:documentation>
+          <xs:documentation>A named set of values that several structures share. Can be there several times. If left out: structures have their own values and those from Defaults. If wrong: the profile is lost, with every structure that uses it. Example &lt;StructureProfile Id="Building" GroundOffset="-1.5" MaxSlope="8" MaxHeightVariation="2" Processing="Harmless" Loot="BasicLoot" /&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="SlotProfile" type="ScrapyardContent_SlotProfileType">
         <xs:annotation>
-          <xs:documentation>A named set of values that several slots share, with one placement at most. Can be there several times. If left out: slots have their own values. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;SlotProfile Id="NearAnchor" Count="1-2" Chance="0.7" Spacing="4" Required="true" Poses="false"&gt;&lt;Scatter Distance="5-10" /&gt;&lt;/SlotProfile&gt;</xs:documentation>
+          <xs:documentation>A named set of values that several slots share, with one placement at most. Can be there several times. If left out: slots have their own values. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example &lt;SlotProfile Id="NearAnchor" Count="1-2" Chance="0.7" Spacing="4" Required="true" Poses="false"&gt;&lt;Scatter Distance="5-10" /&gt;&lt;/SlotProfile&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Structure" type="ScrapyardContent_StructureType">
@@ -243,13 +243,13 @@
     <xs:sequence>
       <xs:element name="Pose" type="StructureProfile_PoseType" minOccurs="0" maxOccurs="unbounded">
         <xs:annotation>
-          <xs:documentation>One way the grid can lie, such as on its side. Each grid draws one of them. Angles count from how the grid stands without a pose. The poses of a structure replace all of its profile's. A single Pose without attributes is the grid as built. Poses that turn the grid can't go together with a Footprint, a Pivot, a pinned slot or a Line with an Offset on it. Can be there several times. If left out: structures stand as built, or have their own poses. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;Pose Roll="90" /&gt;</xs:documentation>
+          <xs:documentation>One way the grid can lie, such as on its side. Each grid draws one of them. Angles count from how the grid stands without a pose. The poses of a structure replace all of its profile's. A single Pose without attributes is the grid as built. Poses that turn the grid can't go together with a Footprint, a Pivot, a pinned slot or a Line with an Offset on it. Can be there several times. If left out: structures stand as built, or have their own poses. If wrong: the profile is lost, with every structure that uses it. Example &lt;Pose Roll="90" /&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:sequence>
     <xs:attribute name="Id" use="required">
       <xs:annotation>
-        <xs:documentation>The name by which others refer to it. If two of a kind have the same Id in this mod, both are lost. Takes an id without '/' or ',' and without spaces around it. Required. If wrong: the profile can't be used, and gives no values to what names it. Example Id="Building".</xs:documentation>
+        <xs:documentation>The name by which others refer to it. If two of a kind have the same Id in this mod, both are lost. Takes an id without '/' or ',' and without spaces around it. Required. If wrong: the profile is lost, with every structure that uses it. Example Id="Building".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -259,7 +259,7 @@
     </xs:attribute>
     <xs:attribute name="GroundOffset">
       <xs:annotation>
-        <xs:documentation>Sinks a building or lifts a dynamic grid, counted from the highest ground below its box. A building takes only values below 0. As it is sunk by 0.5 m anyway, 0 to -0.5 changes nothing. A dynamic grid takes only values above 0. Takes a number, in metres. If left out: from Defaults, else 0. If wrong: the profile can't be used, and gives no values to what names it. Example GroundOffset="-1.5".</xs:documentation>
+        <xs:documentation>Sinks a building or lifts a dynamic grid, counted from the highest ground below its box. A building takes only values below 0. As it is sunk by 0.5 m anyway, 0 to -0.5 changes nothing. A dynamic grid takes only values above 0. Takes a number, in metres. If left out: from Defaults, else 0. If wrong: the profile is lost, with every structure that uses it. Example GroundOffset="-1.5".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -269,7 +269,7 @@
     </xs:attribute>
     <xs:attribute name="MaxSlope">
       <xs:annotation>
-        <xs:documentation>The steepest ground the grid may stand on. 90 switches the check off. Takes a number from 0 to 90, in degrees. If left out: from Defaults, else 25. If wrong: the profile can't be used, and gives no values to what names it. Example MaxSlope="8".</xs:documentation>
+        <xs:documentation>The steepest ground the grid may stand on. 90 switches the check off. Takes a number from 0 to 90, in degrees. If left out: from Defaults, else 25. If wrong: the profile is lost, with every structure that uses it. Example MaxSlope="8".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -279,7 +279,7 @@
     </xs:attribute>
     <xs:attribute name="MaxHeightVariation">
       <xs:annotation>
-        <xs:documentation>How far the ground below the box may go up and down. For a dynamic grid it counts from the slope it lies on. Takes a number of 0 or more, in metres. If left out: from Defaults, else 3. If wrong: the profile can't be used, and gives no values to what names it. Example MaxHeightVariation="2".</xs:documentation>
+        <xs:documentation>How far the ground below the box may go up and down. For a dynamic grid it counts from the slope it lies on. Takes a number of 0 or more, in metres. If left out: from Defaults, else 3. If wrong: the profile is lost, with every structure that uses it. Example MaxHeightVariation="2".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -289,7 +289,7 @@
     </xs:attribute>
     <xs:attribute name="Processing">
       <xs:annotation>
-        <xs:documentation>The ProcessingRules that change the prefab, with commas between them. They take the place of those from the Profile and Defaults, they aren't added. Processing="" means none. If a set doesn't exist, the structure is left out. Each item is an id, or ModId/Id for another mod's, without ',' and without spaces around it. If left out: from Defaults, else none. If wrong: the profile can't be used, and gives no values to what names it. Example Processing="Harmless".</xs:documentation>
+        <xs:documentation>The ProcessingRules that change the prefab, with commas between them. They take the place of those from Defaults, they aren't added. Processing="" means none. If a set doesn't exist, the structure is left out. Each item is an id, or ModId/Id for another mod's, without ',' and without spaces around it. If left out: from Defaults, else none. If wrong: the profile is lost, with every structure that uses it. Example Processing="Harmless".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string" />
@@ -297,7 +297,7 @@
     </xs:attribute>
     <xs:attribute name="Loot">
       <xs:annotation>
-        <xs:documentation>The LootRules for the structures with this profile. Loot="" means none. If the set doesn't exist, the grid gets none. Takes an id, or ModId/Id for another mod's, without ',' and without spaces around it. If left out: from the theme. If placed alone, from Defaults. If wrong: the profile can't be used, and gives no values to what names it. Example Loot="BasicLoot".</xs:documentation>
+        <xs:documentation>The LootRules for the structures with this profile. Loot="" means none. If the set doesn't exist, the grid gets none. Takes an id, or ModId/Id for another mod's, without ',' and without spaces around it. If left out: from the theme. If placed alone, from Defaults. If wrong: the profile is lost, with every structure that uses it. Example Loot="BasicLoot".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string" />
@@ -308,23 +308,23 @@
     <xs:choice minOccurs="0">
       <xs:element name="Scatter" type="SlotProfile_ScatterType">
         <xs:annotation>
-          <xs:documentation>Puts each grid at a random spot around the parent, on the ground there. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;Scatter Distance="5-10" /&gt;</xs:documentation>
+          <xs:documentation>Puts each grid at a random spot around the parent, on the ground there. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example &lt;Scatter Distance="5-10" /&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Pinned" type="SlotProfile_PinnedType">
         <xs:annotation>
-          <xs:documentation>Puts one grid at a fixed spot in or on its parent. Without OnGround="true" only for dynamic grids: no prefab that the slot can give may have a static grid. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;Pinned Yaw="0 180"&gt;&lt;Offset x="0" y="1" z="5" /&gt;&lt;/Pinned&gt;</xs:documentation>
+          <xs:documentation>Puts one grid at a fixed spot in or on its parent. Without OnGround="true" only for dynamic grids: no prefab that the slot can give may have a static grid. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example &lt;Pinned Yaw="0 180"&gt;&lt;Offset x="0" y="1" z="5" /&gt;&lt;/Pinned&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Line" type="SlotProfile_LineType">
         <xs:annotation>
-          <xs:documentation>A row of grids, such as a fence or a train. Each stands behind the last and looks the same way. Needs either a Distance or an Offset for its first grid. For an anchor it takes neither, nor a Yaw. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;Line Distance="25-60" Direction="90" /&gt;</xs:documentation>
+          <xs:documentation>A row of grids, such as a fence or a train. Each stands behind the last and looks the same way. Needs either a Distance or an Offset for its first grid. For an anchor it takes neither, nor a Yaw. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example &lt;Line Distance="25-60" Direction="90" /&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:choice>
     <xs:attribute name="Id" use="required">
       <xs:annotation>
-        <xs:documentation>The name by which others refer to it. If two of a kind have the same Id in this mod, both are lost. Takes an id without '/' or ',' and without spaces around it. Required. If wrong: the profile can't be used, and gives no values to what names it. Example Id="NearAnchor".</xs:documentation>
+        <xs:documentation>The name by which others refer to it. If two of a kind have the same Id in this mod, both are lost. Takes an id without '/' or ',' and without spaces around it. Required. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Id="NearAnchor".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -334,7 +334,7 @@
     </xs:attribute>
     <xs:attribute name="Count">
       <xs:annotation>
-        <xs:documentation>How many grids. Both ends of a range can come up. A Pinned slot takes 1 at most. With 0 nothing comes, which gives a warning. Takes a whole number or a range such as 3-4, without spaces. If left out: 1. If wrong: the profile can't be used, and gives no values to what names it. Example Count="1-2".</xs:documentation>
+        <xs:documentation>How many grids. Both ends of a range can come up. A Pinned slot takes 1 at most. With 0 nothing comes, which gives a warning. Takes a whole number or a range such as 3-4, without spaces. If left out: 1. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Count="1-2".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -344,7 +344,7 @@
     </xs:attribute>
     <xs:attribute name="Chance">
       <xs:annotation>
-        <xs:documentation>The chance that the slot is used at all, for all its grids together. With 0 nothing comes, which gives a warning. Takes a number from 0 to 1. If left out: 1. If wrong: the profile can't be used, and gives no values to what names it. Example Chance="0.7".</xs:documentation>
+        <xs:documentation>The chance that the slot is used at all, for all its grids together. With 0 nothing comes, which gives a warning. Takes a number from 0 to 1. If left out: 1. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Chance="0.7".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -354,7 +354,7 @@
     </xs:attribute>
     <xs:attribute name="Spacing">
       <xs:annotation>
-        <xs:documentation>How far its grids stay away from the others of the cluster. Between two grids the larger value counts. If it is larger than the Distance, the grid never finds room. Takes a number of 0 or more, in metres. If left out: from Defaults, else 0. If wrong: the profile can't be used, and gives no values to what names it. Example Spacing="4".</xs:documentation>
+        <xs:documentation>How far its grids stay away from the others of the cluster. Between two grids the larger value counts. If it is larger than the Distance, the grid never finds room. Takes a number of 0 or more, in metres. If left out: from Defaults, else 0. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Spacing="4".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -364,7 +364,7 @@
     </xs:attribute>
     <xs:attribute name="Required">
       <xs:annotation>
-        <xs:documentation>The parent can't stand here without this slot. One grid that stands is enough. Holds for the slots that don't write Required. Takes true or false. If left out: false. If wrong: the profile can't be used, and gives no values to what names it. Example Required="true".</xs:documentation>
+        <xs:documentation>The parent can't stand here without this slot. One grid that stands is enough. Holds for the slots that don't write Required. Takes true or false. If left out: false. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Required="true".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -375,7 +375,7 @@
     </xs:attribute>
     <xs:attribute name="Poses">
       <xs:annotation>
-        <xs:documentation>Lets each grid draw one of its structure's poses. With false the grids come as built. Slots that the grids have themselves aren't affected. Takes true or false. If left out: true. If wrong: the profile can't be used, and gives no values to what names it. Example Poses="false".</xs:documentation>
+        <xs:documentation>Lets each grid draw one of its structure's poses. With false the grids come as built. Slots that the grids have themselves aren't affected. Takes true or false. If left out: true. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Poses="false".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -703,13 +703,13 @@
     <xs:sequence>
       <xs:element name="Pose" type="StructureProfile_PoseType" minOccurs="0" maxOccurs="unbounded">
         <xs:annotation>
-          <xs:documentation>One way the grid can lie, such as on its side. Each grid draws one of them. Angles count from how the grid stands without a pose. The poses of a structure replace all of its profile's. A single Pose without attributes is the grid as built. Poses that turn the grid can't go together with a Footprint, a Pivot, a pinned slot or a Line with an Offset on it. Can be there several times. If left out: structures stand as built, or have their own poses. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;Pose Roll="90" /&gt;</xs:documentation>
+          <xs:documentation>One way the grid can lie, such as on its side. Each grid draws one of them. Angles count from how the grid stands without a pose. The poses of a structure replace all of its profile's. A single Pose without attributes is the grid as built. Poses that turn the grid can't go together with a Footprint, a Pivot, a pinned slot or a Line with an Offset on it. Can be there several times. If left out: structures stand as built, or have their own poses. If wrong: the profile is lost, with every structure that uses it. Example &lt;Pose Roll="90" /&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:sequence>
     <xs:attribute name="Id" use="required">
       <xs:annotation>
-        <xs:documentation>The name by which others refer to it. If two of a kind have the same Id in this mod, both are lost. Takes an id without '/' or ',' and without spaces around it. Required. If wrong: the profile can't be used, and gives no values to what names it. Example Id="Building".</xs:documentation>
+        <xs:documentation>The name by which others refer to it. If two of a kind have the same Id in this mod, both are lost. Takes an id without '/' or ',' and without spaces around it. Required. If wrong: the profile is lost, with every structure that uses it. Example Id="Building".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -719,7 +719,7 @@
     </xs:attribute>
     <xs:attribute name="GroundOffset">
       <xs:annotation>
-        <xs:documentation>Sinks a building or lifts a dynamic grid, counted from the highest ground below its box. A building takes only values below 0. As it is sunk by 0.5 m anyway, 0 to -0.5 changes nothing. A dynamic grid takes only values above 0. Takes a number, in metres. If left out: from Defaults, else 0. If wrong: the profile can't be used, and gives no values to what names it. Example GroundOffset="-1.5".</xs:documentation>
+        <xs:documentation>Sinks a building or lifts a dynamic grid, counted from the highest ground below its box. A building takes only values below 0. As it is sunk by 0.5 m anyway, 0 to -0.5 changes nothing. A dynamic grid takes only values above 0. Takes a number, in metres. If left out: from Defaults, else 0. If wrong: the profile is lost, with every structure that uses it. Example GroundOffset="-1.5".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -729,7 +729,7 @@
     </xs:attribute>
     <xs:attribute name="MaxSlope">
       <xs:annotation>
-        <xs:documentation>The steepest ground the grid may stand on. 90 switches the check off. Takes a number from 0 to 90, in degrees. If left out: from Defaults, else 25. If wrong: the profile can't be used, and gives no values to what names it. Example MaxSlope="8".</xs:documentation>
+        <xs:documentation>The steepest ground the grid may stand on. 90 switches the check off. Takes a number from 0 to 90, in degrees. If left out: from Defaults, else 25. If wrong: the profile is lost, with every structure that uses it. Example MaxSlope="8".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -739,7 +739,7 @@
     </xs:attribute>
     <xs:attribute name="MaxHeightVariation">
       <xs:annotation>
-        <xs:documentation>How far the ground below the box may go up and down. For a dynamic grid it counts from the slope it lies on. Takes a number of 0 or more, in metres. If left out: from Defaults, else 3. If wrong: the profile can't be used, and gives no values to what names it. Example MaxHeightVariation="2".</xs:documentation>
+        <xs:documentation>How far the ground below the box may go up and down. For a dynamic grid it counts from the slope it lies on. Takes a number of 0 or more, in metres. If left out: from Defaults, else 3. If wrong: the profile is lost, with every structure that uses it. Example MaxHeightVariation="2".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -749,7 +749,7 @@
     </xs:attribute>
     <xs:attribute name="Processing">
       <xs:annotation>
-        <xs:documentation>The ProcessingRules that change the prefab, with commas between them. They take the place of those from the Profile and Defaults, they aren't added. Processing="" means none. If a set doesn't exist, the structure is left out. Each item is an id, or ModId/Id for another mod's, without ',' and without spaces around it. If left out: from Defaults, else none. If wrong: the profile can't be used, and gives no values to what names it. Example Processing="Harmless".</xs:documentation>
+        <xs:documentation>The ProcessingRules that change the prefab, with commas between them. They take the place of those from Defaults, they aren't added. Processing="" means none. If a set doesn't exist, the structure is left out. Each item is an id, or ModId/Id for another mod's, without ',' and without spaces around it. If left out: from Defaults, else none. If wrong: the profile is lost, with every structure that uses it. Example Processing="Harmless".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string" />
@@ -757,7 +757,7 @@
     </xs:attribute>
     <xs:attribute name="Loot">
       <xs:annotation>
-        <xs:documentation>The LootRules for the structures with this profile. Loot="" means none. If the set doesn't exist, the grid gets none. Takes an id, or ModId/Id for another mod's, without ',' and without spaces around it. If left out: from the theme. If placed alone, from Defaults. If wrong: the profile can't be used, and gives no values to what names it. Example Loot="BasicLoot".</xs:documentation>
+        <xs:documentation>The LootRules for the structures with this profile. Loot="" means none. If the set doesn't exist, the grid gets none. Takes an id, or ModId/Id for another mod's, without ',' and without spaces around it. If left out: from the theme. If placed alone, from Defaults. If wrong: the profile is lost, with every structure that uses it. Example Loot="BasicLoot".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string" />
@@ -768,23 +768,23 @@
     <xs:choice minOccurs="0">
       <xs:element name="Scatter" type="SlotProfile_ScatterType">
         <xs:annotation>
-          <xs:documentation>Puts each grid at a random spot around the parent, on the ground there. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;Scatter Distance="5-10" /&gt;</xs:documentation>
+          <xs:documentation>Puts each grid at a random spot around the parent, on the ground there. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example &lt;Scatter Distance="5-10" /&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Pinned" type="SlotProfile_PinnedType">
         <xs:annotation>
-          <xs:documentation>Puts one grid at a fixed spot in or on its parent. Without OnGround="true" only for dynamic grids: no prefab that the slot can give may have a static grid. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;Pinned Yaw="0 180"&gt;&lt;Offset x="0" y="1" z="5" /&gt;&lt;/Pinned&gt;</xs:documentation>
+          <xs:documentation>Puts one grid at a fixed spot in or on its parent. Without OnGround="true" only for dynamic grids: no prefab that the slot can give may have a static grid. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example &lt;Pinned Yaw="0 180"&gt;&lt;Offset x="0" y="1" z="5" /&gt;&lt;/Pinned&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Line" type="SlotProfile_LineType">
         <xs:annotation>
-          <xs:documentation>A row of grids, such as a fence or a train. Each stands behind the last and looks the same way. Needs either a Distance or an Offset for its first grid. For an anchor it takes neither, nor a Yaw. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile can't be used, and gives no values to what names it. Example &lt;Line Distance="25-60" Direction="90" /&gt;</xs:documentation>
+          <xs:documentation>A row of grids, such as a fence or a train. Each stands behind the last and looks the same way. Needs either a Distance or an Offset for its first grid. For an anchor it takes neither, nor a Yaw. Only one of Scatter, Pinned and Line. If left out: the profile has no such placement. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example &lt;Line Distance="25-60" Direction="90" /&gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:choice>
     <xs:attribute name="Id" use="required">
       <xs:annotation>
-        <xs:documentation>The name by which others refer to it. If two of a kind have the same Id in this mod, both are lost. Takes an id without '/' or ',' and without spaces around it. Required. If wrong: the profile can't be used, and gives no values to what names it. Example Id="NearAnchor".</xs:documentation>
+        <xs:documentation>The name by which others refer to it. If two of a kind have the same Id in this mod, both are lost. Takes an id without '/' or ',' and without spaces around it. Required. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Id="NearAnchor".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -794,7 +794,7 @@
     </xs:attribute>
     <xs:attribute name="Count">
       <xs:annotation>
-        <xs:documentation>How many grids. Both ends of a range can come up. A Pinned slot takes 1 at most. With 0 nothing comes, which gives a warning. Takes a whole number or a range such as 3-4, without spaces. If left out: 1. If wrong: the profile can't be used, and gives no values to what names it. Example Count="1-2".</xs:documentation>
+        <xs:documentation>How many grids. Both ends of a range can come up. A Pinned slot takes 1 at most. With 0 nothing comes, which gives a warning. Takes a whole number or a range such as 3-4, without spaces. If left out: 1. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Count="1-2".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -804,7 +804,7 @@
     </xs:attribute>
     <xs:attribute name="Chance">
       <xs:annotation>
-        <xs:documentation>The chance that the slot is used at all, for all its grids together. With 0 nothing comes, which gives a warning. Takes a number from 0 to 1. If left out: 1. If wrong: the profile can't be used, and gives no values to what names it. Example Chance="0.7".</xs:documentation>
+        <xs:documentation>The chance that the slot is used at all, for all its grids together. With 0 nothing comes, which gives a warning. Takes a number from 0 to 1. If left out: 1. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Chance="0.7".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -814,7 +814,7 @@
     </xs:attribute>
     <xs:attribute name="Spacing">
       <xs:annotation>
-        <xs:documentation>How far its grids stay away from the others of the cluster. Between two grids the larger value counts. If it is larger than the Distance, the grid never finds room. Takes a number of 0 or more, in metres. If left out: from Defaults, else 0. If wrong: the profile can't be used, and gives no values to what names it. Example Spacing="4".</xs:documentation>
+        <xs:documentation>How far its grids stay away from the others of the cluster. Between two grids the larger value counts. If it is larger than the Distance, the grid never finds room. Takes a number of 0 or more, in metres. If left out: from Defaults, else 0. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Spacing="4".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -824,7 +824,7 @@
     </xs:attribute>
     <xs:attribute name="Required">
       <xs:annotation>
-        <xs:documentation>The parent can't stand here without this slot. One grid that stands is enough. Holds for the slots that don't write Required. Takes true or false. If left out: false. If wrong: the profile can't be used, and gives no values to what names it. Example Required="true".</xs:documentation>
+        <xs:documentation>The parent can't stand here without this slot. One grid that stands is enough. Holds for the slots that don't write Required. Takes true or false. If left out: false. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Required="true".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -835,7 +835,7 @@
     </xs:attribute>
     <xs:attribute name="Poses">
       <xs:annotation>
-        <xs:documentation>Lets each grid draw one of its structure's poses. With false the grids come as built. Slots that the grids have themselves aren't affected. Takes true or false. If left out: true. If wrong: the profile can't be used, and gives no values to what names it. Example Poses="false".</xs:documentation>
+        <xs:documentation>Lets each grid draw one of its structure's poses. With false the grids come as built. Slots that the grids have themselves aren't affected. Takes true or false. If left out: true. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Poses="false".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1162,7 +1162,7 @@
   <xs:complexType name="StructureProfile_PoseType">
     <xs:attribute name="Roll">
       <xs:annotation>
-        <xs:documentation>Rolls the grid to its right. 90 lays it on its right side, 180 on its roof. Roll comes first, then Pitch, then Yaw. Takes a number from -360 to 360, in degrees. If left out: 0. If wrong: the profile can't be used, and gives no values to what names it. Example Roll="90".</xs:documentation>
+        <xs:documentation>Rolls the grid to its right. 90 lays it on its right side, 180 on its roof. Roll comes first, then Pitch, then Yaw. Takes a number from -360 to 360, in degrees. If left out: 0. If wrong: the profile is lost, with every structure that uses it. Example Roll="90".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1172,7 +1172,7 @@
     </xs:attribute>
     <xs:attribute name="Pitch">
       <xs:annotation>
-        <xs:documentation>Lifts the front. 90 stands the grid on its tail. Roll comes first, then Pitch, then Yaw. Takes a number from -360 to 360, in degrees. If left out: 0. If wrong: the profile can't be used, and gives no values to what names it. Example Pitch="90".</xs:documentation>
+        <xs:documentation>Lifts the front. 90 stands the grid on its tail. Roll comes first, then Pitch, then Yaw. Takes a number from -360 to 360, in degrees. If left out: 0. If wrong: the profile is lost, with every structure that uses it. Example Pitch="90".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1182,7 +1182,7 @@
     </xs:attribute>
     <xs:attribute name="Yaw">
       <xs:annotation>
-        <xs:documentation>Turns the grid clockwise, seen from above. Roll comes first, then Pitch, then Yaw. The Yaw of a structure goes the other way, as it says where the front is. Takes a number from -360 to 360, in degrees. If left out: 0. If wrong: the profile can't be used, and gives no values to what names it. Example Yaw="45".</xs:documentation>
+        <xs:documentation>Turns the grid clockwise, seen from above. Roll comes first, then Pitch, then Yaw. The Yaw of a structure goes the other way, as it says where the front is. Takes a number from -360 to 360, in degrees. If left out: 0. If wrong: the profile is lost, with every structure that uses it. Example Yaw="45".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -1192,7 +1192,7 @@
     </xs:attribute>
     <xs:attribute name="Weight">
       <xs:annotation>
-        <xs:documentation>How often this pose comes, compared with the others of the structure. Doesn't change how often the grid itself comes. 0 means never, and gives a warning. One pose needs a Weight above 0. Takes a number of 0 or more. If left out: 1. If wrong: the profile can't be used, and gives no values to what names it. Example Weight="3".</xs:documentation>
+        <xs:documentation>How often this pose comes, compared with the others of the structure. Doesn't change how often the grid itself comes. 0 means never, and gives a warning. One pose needs a Weight above 0. Takes a number of 0 or more. If left out: 1. If wrong: the profile is lost, with every structure that uses it. Example Weight="3".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2347,7 +2347,7 @@
   <xs:complexType name="SlotProfile_ScatterType">
     <xs:attribute name="Distance" use="required">
       <xs:annotation>
-        <xs:documentation>How far from the parent. Counts from box to box, seen from above. Both ends of a range can come up. More than 10000 m gives a warning. Takes a number or a range such as 5-10, without spaces, in metres. Required. If wrong: the profile can't be used, and gives no values to what names it. Example Distance="5-10".</xs:documentation>
+        <xs:documentation>How far from the parent. Counts from box to box, seen from above. Both ends of a range can come up. More than 10000 m gives a warning. Takes a number or a range such as 5-10, without spaces, in metres. Required. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Distance="5-10".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2357,7 +2357,7 @@
     </xs:attribute>
     <xs:attribute name="Yaw">
       <xs:annotation>
-        <xs:documentation>Which way it faces, counted from where the parent faces, or with FaceParent from facing the parent. Clockwise, seen from above. With several numbers each grid takes one, all as likely. One written twice counts twice. Takes one or more numbers from -360 to 360, with spaces between them, in degrees. If left out: any way, or straight at the parent with FaceParent. If wrong: the profile can't be used, and gives no values to what names it. Example Yaw="0 180".</xs:documentation>
+        <xs:documentation>Which way it faces, counted from where the parent faces, or with FaceParent from facing the parent. Clockwise, seen from above. With several numbers each grid takes one, all as likely. One written twice counts twice. Takes one or more numbers from -360 to 360, with spaces between them, in degrees. If left out: any way, or straight at the parent with FaceParent. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Yaw="0 180".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2367,7 +2367,7 @@
     </xs:attribute>
     <xs:attribute name="FaceParent">
       <xs:annotation>
-        <xs:documentation>Turns the front to the parent. A Yaw then counts from there. Takes true or false. If left out: false. If wrong: the profile can't be used, and gives no values to what names it. Example FaceParent="true".</xs:documentation>
+        <xs:documentation>Turns the front to the parent. A Yaw then counts from there. Takes true or false. If left out: false. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example FaceParent="true".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2397,7 +2397,7 @@
     </xs:all>
     <xs:attribute name="OnGround">
       <xs:annotation>
-        <xs:documentation>Puts it at this spot beside the parent, on the ground there. Needed for buildings. Takes true or false. If left out: false. If wrong: the profile can't be used, and gives no values to what names it. Example OnGround="true".</xs:documentation>
+        <xs:documentation>Puts it at this spot beside the parent, on the ground there. Needed for buildings. Takes true or false. If left out: false. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example OnGround="true".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2408,7 +2408,7 @@
     </xs:attribute>
     <xs:attribute name="Yaw">
       <xs:annotation>
-        <xs:documentation>Turns it clockwise from the way its parent faces. 90 is a quarter to the right. Not together with Up and Forward. With several numbers each grid takes one, all as likely. One written twice counts twice. Takes one or more numbers from -360 to 360, with spaces between them, in degrees. If left out: it looks the way its parent does, or as Up and Forward say. If wrong: the profile can't be used, and gives no values to what names it. Example Yaw="0 180".</xs:documentation>
+        <xs:documentation>Turns it clockwise from the way its parent faces. 90 is a quarter to the right. Not together with Up and Forward. With several numbers each grid takes one, all as likely. One written twice counts twice. Takes one or more numbers from -360 to 360, with spaces between them, in degrees. If left out: it looks the way its parent does, or as Up and Forward say. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Yaw="0 180".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2427,7 +2427,7 @@
     </xs:all>
     <xs:attribute name="Distance">
       <xs:annotation>
-        <xs:documentation>How far from the parent the first grid stands, somewhere around it. Not together with Offset. Counts from box to box, seen from above. Both ends of a range can come up. Takes a number or a range such as 5-10, without spaces, in metres. If left out: Offset says where it stands. If wrong: the profile can't be used, and gives no values to what names it. Example Distance="25-60".</xs:documentation>
+        <xs:documentation>How far from the parent the first grid stands, somewhere around it. Not together with Offset. Counts from box to box, seen from above. Both ends of a range can come up. Takes a number or a range such as 5-10, without spaces, in metres. If left out: Offset says where it stands. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Distance="25-60".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2437,7 +2437,7 @@
     </xs:attribute>
     <xs:attribute name="Yaw">
       <xs:annotation>
-        <xs:documentation>Which way the first grid faces, counted from where the parent faces, or with FaceParent from facing the parent. Clockwise, seen from above. Takes a number from -360 to 360, in degrees. If left out: any way, or straight at the parent with FaceParent. If wrong: the profile can't be used, and gives no values to what names it. Example Yaw="0".</xs:documentation>
+        <xs:documentation>Which way the first grid faces, counted from where the parent faces, or with FaceParent from facing the parent. Clockwise, seen from above. Takes a number from -360 to 360, in degrees. If left out: any way, or straight at the parent with FaceParent. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Yaw="0".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2447,7 +2447,7 @@
     </xs:attribute>
     <xs:attribute name="FaceParent">
       <xs:annotation>
-        <xs:documentation>Turns the front to the parent. A Yaw then counts from there. Takes true or false. If left out: false. If wrong: the profile can't be used, and gives no values to what names it. Example FaceParent="true".</xs:documentation>
+        <xs:documentation>Turns the front to the parent. A Yaw then counts from there. Takes true or false. If left out: false. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example FaceParent="true".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2458,7 +2458,7 @@
     </xs:attribute>
     <xs:attribute name="Direction">
       <xs:annotation>
-        <xs:documentation>Which way the line runs, from the front of the first grid: 0 ahead, 90 to its right. Clockwise, seen from above. Takes a number from -360 to 360, in degrees. If left out: 0. If wrong: the profile can't be used, and gives no values to what names it. Example Direction="90".</xs:documentation>
+        <xs:documentation>Which way the line runs, from the front of the first grid: 0 ahead, 90 to its right. Clockwise, seen from above. Takes a number from -360 to 360, in degrees. If left out: 0. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Direction="90".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
@@ -2468,7 +2468,7 @@
     </xs:attribute>
     <xs:attribute name="Gap">
       <xs:annotation>
-        <xs:documentation>The open space between two grids. Both ends of a range can come up. Takes a number or a range such as 5-10, without spaces, in metres. If left out: 0. If wrong: the profile can't be used, and gives no values to what names it. Example Gap="2-4".</xs:documentation>
+        <xs:documentation>The open space between two grids. Both ends of a range can come up. Takes a number or a range such as 5-10, without spaces, in metres. If left out: 0. If wrong: the profile is lost, with every slot that uses it. Such a slot counts as required unless it writes Required itself, and then costs its parent too. Example Gap="2-4".</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
