@@ -86,7 +86,7 @@ These have no honest use in this mod:
 | --- | --- | --- |
 | `<Theme Owner Loot>`, `<StructureProfile Loot Processing>`, `<Structure Loot Processing>`, `<Entry Loot Processing>` | Another owner, loot or processing than that of `Defaults` | One faction owns it all, and the old mod had one set of each |
 | `<Defaults GroundOffset MaxSlope MaxHeightVariation>`, `<StructureProfile GroundOffset>`, `<Structure MaxSlope>`, `<Entry MaxSlope>` | The same limits in other places | The profiles have the limits, and every piece its own depth |
-| `<Structure ForceStatic>`, `<Entry ForceStatic>` | Turns a loose piece into a static one | All that should be static was built so |
+| `<Structure ForceStatic>`, `<Entry ForceStatic>` | Turns a dynamic piece into a static one | All that should be static was built so |
 | `<Slot Required>`, `<SlotProfile Required>`, `<Anchor Required>` | What the slot belongs to doesn't stand without this piece: the whole place, or only the piece whose slot it is | A place here is still one without any of its pieces |
 | `<SlotProfile Spacing>`, `<Anchor Spacing Profile Chance>` | What a slot has, on a profile and on an anchor | Only single slots need their own `Spacing`, and an anchor always comes |
 | `<Scatter Yaw FaceParent>` | Turns a scattered piece to the anchor | A wreck lies as it fell |

@@ -19,20 +19,20 @@ them together as places.
 Every piece was spawned and measured by the [content check](../README.md#checking-the-mod) on a dev server, and Hendrik
 flew past all of them.
 
-- **Kinds.** 131 of the prefabs have a static grid and 75 are loose.
-- **Loading.** No error. Three warnings say that the loose shelves of Warehouse #01, #02 and #02b start in the ground.
+- **Kinds.** 131 of the prefabs have a static grid and 75 are dynamic.
+- **Loading.** No error. Three warnings say that the dynamic shelves of Warehouse #01, #02 and #02b start in the ground.
 - **Measures.** The scripts in `tools` and the engine have the same box, pivot and facing for every prefab.
-- **Standing.** All 206 stand. The check spawns loose pieces a second time on a slope, one that can lie in several ways
-  once in each, and one with vehicles once for every vehicle it can have.
+- **Standing.** All 206 stand. The check spawns dynamic pieces a second time on a slope, one that can lie in several
+  ways once in each, and one with vehicles once for every vehicle it can have.
 - **Places.** Of 200 places around the test world's EarthLike a piece can stand at 9 to 60, half of the pieces at 41 or
-  more. Buildings mostly fail by the difference in height under them, loose pieces by the slope.
-- **Movement.** Static grids stay where they were. Loose pieces move 1.6 m at most as they settle, but for those in the
-  [table of faults](#faults-of-the-prefabs).
+  more. Buildings mostly fail by the difference in height under them, dynamic pieces by the slope.
+- **Movement.** Static grids stay where they were. Dynamic pieces move 1.6 m at most as they settle, but for those in
+  the [table of faults](#faults-of-the-prefabs).
 - **Parts.** 30 pieces come apart once the old mod's helper blocks are gone, as they did in the old mod. Most parts stay
   where they are. Those that move are in the table of faults.
   - 22 are buildings and track: High Tension #02, Rail Bridge 1A to 1C, Shed Long #01 to #09, Shed Small #01 to #04,
     Shed Wide #01, #02 and #04, Silo #03, Tower Crane #01.
-  - 8 are loose: Antonio Vanderas #03, FlyBy Knight #01, KCLang Truck #02, Locust Recon Buggy #02, Skuda #02, WRK-2
+  - 8 are dynamic: Antonio Vanderas #03, FlyBy Knight #01, KCLang Truck #02, Locust Recon Buggy #02, Skuda #02, WRK-2
     Rusty Berry #02, WRK-6 Rusty Bird #02, WRK-64 Rusty Crane #02.
 
 What passes a limit of the check has a line with its reason in [accepted.txt](../tools/accepted.txt). The bounds there
@@ -115,7 +115,7 @@ on slopes of 5.4° to 10.4°. Others lie still on 11°. Nothing breaks, and they
 - **After moving a spot on a deck** run the content check on that piece with `-Only`. It parks every vehicle in every
   spot, both ways round. A test only holds that the place is free and has some floor under it.
 - KCLang Truck #02, Skuda #02 and #03 and Tom Cruiser #03 are over a limit on any ground, as wheels are missing or
-  loose. That is no reason to move a spot, or to take them out of the pools.
+  dynamic. That is no reason to move a spot, or to take them out of the pools.
 
 ## Pieces that rarely find a place
 
@@ -156,9 +156,9 @@ an edit of the prefab. The figures are the largest of all checks.
 | Till All Are One #02 | Also rolls down a steep slope, 12.4 m at most, and was still rolling then | A lower `MaxSlope`, without an edit |
 | Rusty Beeriev Plane 01 to 04, WRK-6 Rusty Bird #01, FlyBy Knight #02 | Stand on a point or an edge and tip over. Broken off parts of the planes slide up to 39 m, Plane 01 can lose 8 of its 1863 blocks and Plane 03 one of its 1345 | Build them lying down |
 | WRK-2 Rusty Berry #03 | Tipped over by 27° in one of three spawns at the same place, on a slope of 12°. Its skids are 2.5 m apart and its weight is 2.7 m up | Fine for a wreck |
-| Warehouse #01, #02 and #02b | Their loose shelves start up to 1.4 m in the ground, and the engine warns about that. No block was lost | Join the shelves to the building |
-| Warehouse #03a to #03c | Lose 1 to 4 blocks, as their two loose shelves are built 0.13 m into the floor | Raise the shelves |
-| Rail Bridge 1A and 1B | One of the loose wrecks on them slides up to 4.4 m | Fine as it is |
+| Warehouse #01, #02 and #02b | Their dynamic shelves start up to 1.4 m in the ground, and the engine warns about that. No block was lost | Join the shelves to the building |
+| Warehouse #03a to #03c | Lose 1 to 4 blocks, as their two dynamic shelves are built 0.13 m into the floor | Raise the shelves |
+| Rail Bridge 1A and 1B | One of the dynamic wrecks on them slides up to 4.4 m | Fine as it is |
 
 ## When a prefab is repaired
 

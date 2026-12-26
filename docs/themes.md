@@ -136,7 +136,7 @@ track.
 5. Run the steps `load,pieces` of the content check twice. The step that counts is the one measured, not the one that
    was meant. A pair whose second piece was dropped is no result.
 
-A kind passes when no piece of the pair is over a limit of the check that it isn't over alone, and its largest loose
+A kind passes when no piece of the pair is over a limit of the check that it isn't over alone, and its largest dynamic
 grid (the rails, or the car on 1B, 3A and 3B) moves at most 0.25 m and turns at most 2° more than alone. A kind that
 fails at 1 m gets its full box, with holes in the rails.
 
@@ -148,7 +148,7 @@ two pieces that touch can get, and how often a piece finds ground.
 
 **How the limits were chosen.** The aim was a step of 0.5 m at most. Each kind began there and was raised by half a
 metre at a time until half of the rolled pieces stood, to 4 m at most. On ballast it also never went over the step at
-which the join was tried and held. The bridges have nothing loose that a step could push, so they went to 4 m, though
+which the join was tried and held. The bridges have nothing dynamic that a step could push, so they went to 4 m, though
 joins were tried on them only up to about 2 m.
 
 The figures are the share of the rolled pieces that stood, in 1000 jobs of `Trains`. Each comes from 95 to 187 pieces,

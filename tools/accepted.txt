@@ -1,7 +1,7 @@
 # Findings of SY's tools/Check-Content.ps1 on this mod that are explained: give it this file with -Accepted.
 
 # What follows are faults of the prefabs, which are left as they are for now (docs/pieces.md has a list). The bounds are
-# a little over the largest figure of several checks, and wider where something loose rolls or slides, as that goes another way each time.
+# a little over the largest figure of several checks, and wider where something dynamic rolls or slides, as that goes another way each time.
 # So whatever breaks off or lies loose has 20 m at least. The largest figure was 15.4 m, but for the planes and the wheel of the KCLang Truck.
 
 # A panel held by nothing but a block that marks a spawn. Processing takes that out, and the game then takes the panel away.
@@ -95,16 +95,16 @@
 (NPC-SY) Tower Crane #01: others moved up to 20 | its jib was held by marker blocks only and falls down
 (NPC-SY) Tower Crane #01: blocks lost up to 8 | its jib was held by marker blocks only, and some of it breaks when it falls down
 
-# Loose grids in a building.
-(NPC-SY) Rail Bridge 1A: others moved up to 20 | of the three loose train cars on it one slides to where it finds hold
-(NPC-SY) Rail Bridge 1B: moved up to 6 | of the two loose wrecks on it one slides to where it finds hold
-(NPC-SY) Rail Bridge 1B: others moved up to 20 | the wheels of the loose wreck on it slide with it
-WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Structure '(NPC-SY) Warehouse #01': a large loose grid of this static structure reaches 1.40 m below the ground on flat terrain, where the structure is sunk by 2 m | it has loose shelves there, and lost no block when it was checked
-WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Structure '(NPC-SY) Warehouse #02': a large loose grid of this static structure reaches 0.59 m below the ground on flat terrain, where the structure is sunk by 0.94 m | it has loose shelves there, and lost no block when it was checked
-WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Structure '(NPC-SY) Warehouse #02b': a large loose grid of this static structure reaches 0.29 m below the ground on flat terrain, where the structure is sunk by 0.64 m | it has loose shelves there, and lost no block when it was checked
-(NPC-SY) Warehouse #03a: blocks lost up to 6 | its two shelves are loose and were built 0.13 m into the floor, so some of it breaks
-(NPC-SY) Warehouse #03b: blocks lost up to 6 | its two shelves are loose and were built 0.13 m into the floor, so some of it breaks
-(NPC-SY) Warehouse #03c: blocks lost up to 6 | its two shelves are loose and were built 0.13 m into the floor, so some of it breaks
+# Dynamic grids in a building.
+(NPC-SY) Rail Bridge 1A: others moved up to 20 | of the three dynamic train cars on it one slides to where it finds hold
+(NPC-SY) Rail Bridge 1B: moved up to 6 | of the two dynamic wrecks on it one slides to where it finds hold
+(NPC-SY) Rail Bridge 1B: others moved up to 20 | the wheels of the dynamic wreck on it slide with it
+WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Structure '(NPC-SY) Warehouse #01': a large dynamic grid of this static structure reaches 1.40 m below the ground on flat terrain, where the structure is sunk by 2 m | it has dynamic shelves there, and lost no block when it was checked
+WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Structure '(NPC-SY) Warehouse #02': a large dynamic grid of this static structure reaches 0.59 m below the ground on flat terrain, where the structure is sunk by 0.94 m | it has dynamic shelves there, and lost no block when it was checked
+WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Structure '(NPC-SY) Warehouse #02b': a large dynamic grid of this static structure reaches 0.29 m below the ground on flat terrain, where the structure is sunk by 0.64 m | it has dynamic shelves there, and lost no block when it was checked
+(NPC-SY) Warehouse #03a: blocks lost up to 6 | its two shelves are dynamic and were built 0.13 m into the floor, so some of it breaks
+(NPC-SY) Warehouse #03b: blocks lost up to 6 | its two shelves are dynamic and were built 0.13 m into the floor, so some of it breaks
+(NPC-SY) Warehouse #03c: blocks lost up to 6 | its two shelves are dynamic and were built 0.13 m into the floor, so some of it breaks
 
 # Two wagons on a track whose buffers were built 0.43 m into each other. They burst in one of 35 spawns.
 (NPC-SY) Rail Ballast 2C: blocks lost up to 60 | the buffers of its two wagons were built into each other, and rarely burst
