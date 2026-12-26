@@ -157,7 +157,7 @@ What the engine could do better, to be decided in part 3. Nothing of it was chan
 - **Each piece of a line takes its height from its own ground, and static ones stand upright.** So track on a slope
   goes in steps. One height or slope for a whole line was measured and dropped: four pieces of track in a row
   find ground that is level enough at 2 to 5 % of the places, and on a common slope pylons and fences would lean.
-  Still open is that a piece sinks some way deeper to meet its neighbour. The steps are larger than the 29 joins
+  That a piece sinks some way deeper to meet its neighbour was dropped as well. The steps are larger than the 29 joins
   above let expect: in the 1000 jobs of each theme (run `2026-12-25T23:54:33`), at the best of four sites, half of those
   between pipes are over 0.57 m and one in ten over 2.24 m. For track these are 0.27 and 1.61 m, for fences up to 0.28
   and 0.88 m.
