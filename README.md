@@ -8,9 +8,8 @@ old version for Modular Encounters Systems to the
   needs the engine's core mod.
 - `tools/` has the scripts that hold the mod to what was decided, their tests, and
   the one that converted the pieces.
-- `docs/` has the [design](docs/2026-12-23-conversion-design.md), the plans and
-  what the check found about [the pieces](docs/pieces.md) and
-  [the themes](docs/themes.md).
+- `docs/` says what [the pieces](docs/pieces.md) and [the themes](docs/themes.md)
+  are made of and why, and what the check found about them.
 
 ## What the mod holds
 
@@ -18,6 +17,20 @@ All 206 prefabs of the old mod as structures, sorted into pools, with the
 old loot and the faction `SCRAP`. 17 themes put them together as places, and
 with the engine's core mod in the world these places now spawn: track and
 pipelines, works, farms, petrol stations and lone wrecks.
+
+The mod is a balance between a faithful conversion and use of the engine's new
+ways to compose a place. A script wrote the pieces, and the themes were composed by
+hand. For now it is mostly a demonstration. It is good when
+
+- somebody who knows the old Scrapyard recognizes its places: the same prefabs, the
+  same kinds of clusters, the same loot,
+- what belongs together stands together: track joins up, fences run, a car stands on
+  the floor of its hangar,
+- the XML can be understood without the old mod beside it.
+
+The old mod's cargo ships, encounters and drones in space are left out, as the engine
+has no clusters in space. No prefab was changed. What some would need is in the
+[faults of the prefabs](docs/pieces.md#faults-of-the-prefabs).
 
 It shares prefab ids with the engine's example mod, `ScrapyardExample`. Don't
 load the two together.
@@ -84,6 +97,33 @@ These have no honest use in this mod:
 | `<Signal Enabled>` | Keeps a theme without a marker | Every place may have one |
 | `<Planets Allowed Blocked>` | Only on some planets, or not on some | The old mod came on all of them |
 | `<RemoveBlocks Subtype>`, `<ClearInventories Name Subtype>` | More ways to pick blocks | Name and type were enough |
+
+## Changing the content
+
+**Comments.** The mod has to read well, as others learn from it:
+
+- Each file starts with a comment on what it holds and how it fits in.
+- Each theme says what the old mod did, what is different now, and which feature it shows.
+- A value that isn't obvious says where it comes from: old odds, a measured floor, a
+  result of the check.
+- Comments explain and don't repeat the XML. A pool of similar entries needs one comment
+  at its top, a piece only what is special about it.
+
+The test for it is a fresh reader. Give an agent without any other context a copy of
+`Content` without the prefabs, and the engine's
+[author guide](https://github.com/Nevcairiel/SpaceEngineersScrapyard3/blob/master/docs/Content-XML.md).
+It writes for each theme what comes, how often, where and why. What it gets wrong or can't
+tell is a fault of the comments. Correct them and take another reader, until one gets all
+themes right. Repeat it after larger changes.
+
+**This readme is read by a test,** `test_the_readme_lists_the_features`. Every element and
+attribute that the content uses must stand in the table above, and every other one of the
+schema under *Not used here*. The test finds the two parts by their headings, and a feature
+by the form it is written in. So keep both.
+
+**`Content/Scrapyard/Scrapyard.xsd` is a copy** of the one in the engine's core mod. Copy it
+over by hand when the engine's format changes, as nothing reports an old one: the content
+check takes the engine's own. After that the test names the features that this readme lacks.
 
 ## The scripts
 

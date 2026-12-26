@@ -1,6 +1,6 @@
 # Findings of SY's tools/Check-Content.ps1 on this mod that are explained: give it this file with -Accepted.
 
-# What follows are faults of the prefabs, which are left as they are for now (docs/2026-12-23-conversion-design.md). The bounds are
+# What follows are faults of the prefabs, which are left as they are for now (docs/pieces.md has a list). The bounds are
 # a little over the largest figure of several checks, and wider where something loose rolls or slides, as that goes another way each time.
 # So whatever breaks off or lies loose has 20 m at least. The largest figure was 15.4 m, but for the planes and the wheel of the KCLang Truck.
 
@@ -166,8 +166,8 @@ WARNING Scrapyard: Scrapyard/Structures/Buildings.xml: Structure '(NPC-SY) Wareh
 (NPC-SY) Highway #02 > (NPC-SY) Tom Cruiser #03: turned up to 31 | it has wheels at some corners only and leans
 (NPC-SY) Highway #02 > (NPC-SY) Tom Cruiser #02: turned up to 18 | it has one wheel and leans
 
-# Pieces that find no room more often than one in five times, at the best of four sites. The bounds are 5 points over what the check of
-# 26 December 2026 found, as the same content gives the same figures. docs/themes.md has what was tried.
+# Pieces that find no room more often than one in five times, at the best of four sites. The bounds are 5 points over what the check
+# found, as the same content gives the same figures. docs/themes.md has what was tried.
 Theme Trains > slot 1 RailTrack2: no room up to 36 | a line has one try at each place, and the ground is often too uneven there
 Theme Trains > slot 1 RailTrack3: no room up to 36 | a line has one try at each place, and the ground is often too uneven there
 Theme Industrial > slot 1 Warehouses: no room up to 28 | a warehouse is large and stands on 2 m of height difference at most
