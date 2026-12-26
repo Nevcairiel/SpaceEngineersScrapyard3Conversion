@@ -26,7 +26,7 @@ flew past all of them.
   once in each, and one with vehicles once for every vehicle it can have.
 - **Places.** Of 200 places around the test world's EarthLike a piece can stand at 9 to 60, half of the pieces at 41 or
   more. Buildings mostly fail by the difference in height under them, loose pieces by the slope.
-- **Movement.** Static grids stay where they were. Loose pieces move 1.5 m at most as they settle, but for those in the
+- **Movement.** Static grids stay where they were. Loose pieces move 1.6 m at most as they settle, but for those in the
   [table of faults](#faults-of-the-prefabs).
 - **Parts.** 30 pieces come apart once the old mod's helper blocks are gone, as they did in the old mod. Most parts stay
   where they are. Those that move are in the table of faults.

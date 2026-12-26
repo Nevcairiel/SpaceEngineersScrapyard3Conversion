@@ -169,7 +169,7 @@ Now that the engine compares four sites, 70 % of `RailTrack2` and `RailTrack3` s
 of the others. So every kind passes the half. Whether narrower limits, and so smaller steps, would do now was not tried.
 
 **What stands joins.** In the clusters that were spawned no two touching pieces of track had a step higher than their
-limit. The median was 0.09 m and the highest 1.51 m, between two bridges.
+limit. In the last check these were 42 joins, half of them with a step of 0.21 m at most, the highest 1.64 m.
 
 ## What finds no room
 
@@ -219,7 +219,7 @@ pylons up to 80 m away. Pylons before the buildings of `Industrial` took the roo
 - **`Hangar` and `Warehouse` find no site in 19 % of their jobs.** More than 2 m of height difference would bring the
   ground through their floors, so Hendrik left it. A theme that is too rare in play gets more weight.
 - **Track, pipes and fences go in steps on a slope.** Each piece of a line takes its height from its own ground, and
-  static ones stand upright. Between pipes half of the steps are over 0.57 m and one in ten over 2.24 m, for track 0.27
-  and 1.61 m, for fences up to 0.28 and 0.88 m. One height or slope for a whole line was measured and dropped: four
-  pieces of track in a row find ground that is level enough at 2 to 5 % of the places, and on a common slope pylons and
-  fences would lean.
+  static ones stand upright. In 1000 planned jobs of each theme, which show more than the few places the check spawns,
+  half of the steps between pipes are over 0.57 m and one in ten over 2.24 m. For track that is 0.27 and 1.61 m, for
+  fences up to 0.28 and 0.88 m. One height or slope for a whole line was measured and dropped: four pieces of track in a
+  row find ground that is level enough at 2 to 5 % of the places, and on a common slope pylons and fences would lean.
