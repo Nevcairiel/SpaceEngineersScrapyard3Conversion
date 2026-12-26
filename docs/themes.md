@@ -66,7 +66,8 @@ ground, and at the limits set 1 to 5 points more stand.
 
 **25 December 2026.** The step `themes` planned 1000 jobs of every theme. Each theme found a site for at least 80 %
 of its jobs: 810 for `Hangar`, 814 for `Warehouse` and 914 for `ServiceStation`, all others over 960. Every one of
-the 206 prefabs stood in a cluster that was spawned. All figures here are those of the last run (*The last run*).
+the 206 prefabs stood in a cluster that was spawned. The figures down to the next table are those of part 2 (*The last
+run*).
 
 These slots were corrected first, as they were over the limit of 20 %:
 
@@ -83,17 +84,20 @@ These slots were corrected first, as they were over the limit of 20 %:
 What didn't help was taken back: warehouses and tower cranes up to 80 m away, and the pylons of `Industrial` up to
 80 m, which came to 35 %. With these pylons before the buildings they came to 29 %, but the buildings to 22 %.
 
-**The list for Hendrik.** These stay over 20 %. The anchor of a place always stands, so a place is never empty.
+**Since 26 December 2026 a place is built at the best of four sites,** instead of the first where its anchor stands
+(SY `cf08ffd`, run `2026-12-26T00:40:46`). Every theme found as many sites as before. These slots were over 20 %, and
+three still are. The anchor of a place always stands, so a place is never empty.
 
-| Slot | No room | Why | What would help |
-| --- | --- | --- | --- |
-| `Trains`, the track | 50 to 75 %, since part 3 45 to 71 % | See the table above. A place without more track is still a bit of railway | *For part 3* |
-| `Pipeline`, `PipeRun` | 38 %, since part 3 35 % | One try for each place in a line | *For part 3* |
-| `PowerLine`, `Pylons` | 47 % | One try for each place in a line | *For part 3*. Perhaps a shorter `Gap` |
-| `Industrial`, `Pylons` | 37 % | The first has eight tries, and each after it one | *For part 3* |
-| `Silo`, `Fences` | 21 % | The same | *For part 3* |
-| `Industrial`, `Warehouses` | 55 % | They are large and take 2 m of height difference at most | A deeper foundation |
-| `Office`, `TowerCranes` | 32 % | The ground differs by more than the 4 m they take | Nothing simple |
+| Slot | No room before | Now | Why some still find none | What would help |
+| --- | --- | --- | --- | --- |
+| `Trains`, `RailTrack2` and `RailTrack3` | 71 and 66 % | 31 % each | One try for each place in a line, and 2 m of height difference at most | Nothing simple. A place without more track is still a bit of railway |
+| `Trains`, the other track | 45 to 60 % | 10 to 19 % | The same | |
+| `Pipeline`, `PipeRun` | 35 % | 8 % | One try for each place in a line | |
+| `PowerLine`, `Pylons` | 47 % | 16 % | One try for each place in a line | Perhaps a shorter `Gap` |
+| `Industrial`, `Pylons` | 37 % | 16 % | The first has eight tries, and each after it one | |
+| `Silo`, `Fences` | 21 % | 3 % | The same | |
+| `Industrial`, `Warehouses` | 55 % | 23 % | They are large and take 2 m of height difference at most | A deeper foundation |
+| `Office`, `TowerCranes` | 32 % | 11 % | The ground differs by more than the 4 m they take | |
 
 **The fallen pylon.** The broken off top of High Tension #02 is held by nothing and hung 2.5 m over the bottom. On
 level ground it fell 4.3 m and could lose three blocks. The piece stands 3.5 m deep now, and the top stayed where it
@@ -141,14 +145,21 @@ What the engine could do better, to be decided in part 3. Nothing of it was chan
   chose: a line with an `Offset` goes on to its later places, with a hole beside the piece it starts from. In the
   1000 jobs of each theme (run `2026-12-25T21:49:16`) 421 of 966 pieces of track stood instead of 384, and 1950 of
   2996 pipes instead of 1872. It is not more, as ground that is too uneven for one piece mostly is so for the next.
-- **The site and the direction are chosen by the anchor alone,** without a look at whether a line fits there.
-  Several directions could be tried, and the one kept where most of the line stands.
+- **The site and the direction were chosen by the anchor alone,** without a look at whether a line fits there.
+  Done since, as Hendrik chose: a place with holes is compared with up to three other sites, and built where most of
+  it stands. Of the pieces of all lines 7 % find no room instead of 28 %. Several directions at the same site
+  were measured too and gained less, 12 %.
 - **How long a job looks for a site.** On average it tried 6 candidates for a lone wreck, 9 to 14 for most places,
   18 for `ServiceStation`, 22 for `Warehouse` and 23 for `Hangar`. With 96 candidates 19 % of the jobs of the last two
   found none. Hendrik decided to leave it: more than 2 m of height difference would bring the ground through their
   floors. A theme that is too rare in play gets more weight.
 - **Each piece of a line takes its height from its own ground, and static ones stand upright.** So track on a slope
-  goes in steps. The pieces of a line could share one height or slope.
+  goes in steps. One height or slope for a whole line was measured and dropped: four pieces of track in a row
+  find ground that is level enough at 2 to 5 % of the places, and on a common slope pylons and fences would lean.
+  Still open is that a piece sinks some way deeper to meet its neighbour. The steps are larger than the 29 joins
+  above let expect: in the 1000 jobs of each theme (run `2026-12-25T23:54:33`), at the best of four sites, half of those
+  between pipes are over 0.57 m and one in ten over 2.24 m. For track these are 0.27 and 1.61 m, for fences up to 0.28
+  and 0.88 m.
 - **A piece could lie in several ways, and a slot could face several ways.** A car upright or on its side, and a
   vehicle in a hangar facing either end. Done since: the Flatliners and the parked vehicles use it, see
   [the pieces](pieces.md) and the
