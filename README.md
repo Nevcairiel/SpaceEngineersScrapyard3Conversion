@@ -4,9 +4,7 @@ The content of the Scrapyard mod for Space Engineers, converted from its
 old version for Modular Encounters Systems to the
 [Scrapyard engine](https://github.com/Nevcairiel/SpaceEngineersScrapyard3).
 
-- `Content/` is the mod. It has no scripts and needs the engine's core mod. An
-  upload has these files, and the `.sbcB5` files that the engine's upload tool
-  adds for the prefabs.
+- `Content/` is the mod. It has no scripts and needs the engine's core mod.
 - `tools/` has the scripts that hold the mod to what was decided, their tests, and
   the one that converted the pieces.
 - `docs/` says what [the pieces](docs/pieces.md) and [the themes](docs/themes.md)
@@ -20,8 +18,8 @@ with the engine's core mod in the world these places now spawn: track and
 pipelines, works, farms, petrol stations and lone wrecks.
 
 The mod keeps the places of the old one, but also uses the new things that the engine
-can do. A script wrote the pieces, and the themes were written by hand. For now, the
-mod is mostly a demonstration. These are its goals:
+can do. A script wrote the pieces, and the themes were written by hand. The mod is an
+example. These are its goals:
 
 - Somebody who knows the old Scrapyard recognizes its places: the same prefabs, the
   same kinds of clusters, the same loot.
@@ -38,7 +36,7 @@ load the two together.
 
 ## What it shows of the engine
 
-The mod is also an example of how to write content. The comments in its files explain
+The mod shows how to write content. The comments in its files explain
 why they are written as they are. In this table you find what the engine can do, how
 you write it, and where the mod uses it.
 
