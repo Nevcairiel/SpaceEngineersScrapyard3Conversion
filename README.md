@@ -4,8 +4,9 @@ The content of the Scrapyard mod for Space Engineers, converted from its
 old version for Modular Encounters Systems to the
 [Scrapyard engine](https://github.com/Nevcairiel/SpaceEngineersScrapyard3).
 
-- `Content/` is the mod, exactly as it is uploaded. It has no scripts and
-  needs the engine's core mod.
+- `Content/` is the mod. It has no scripts and needs the engine's core mod. An
+  upload has these files, and the `.sbcB5` files that the engine's upload tool
+  adds for the prefabs.
 - `tools/` has the scripts that hold the mod to what was decided, their tests, and
   the one that converted the pieces.
 - `docs/` says what [the pieces](docs/pieces.md) and [the themes](docs/themes.md)
