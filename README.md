@@ -119,11 +119,8 @@ themes right. Repeat it after larger changes.
 **This readme is read by a test,** `test_the_readme_lists_the_features`. Every element and
 attribute that the content uses must stand in the table above, and every other one of the
 schema under *Not used here*. The test finds the two parts by their headings, and a feature
-by the form it is written in. So keep both.
-
-**`Content/Scrapyard/Scrapyard.xsd` is a copy** of the one in the engine's core mod. Copy it
-over by hand when the engine's changes: `test_the_schema_is_the_engines` fails until then.
-After that the test above names the features that this readme lacks.
+by the form it is written in. So keep both. The schema is the one in the engine's core
+mod. When that changes, the test names the features that this readme lacks.
 
 ## The scripts
 

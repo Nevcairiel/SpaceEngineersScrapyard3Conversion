@@ -432,7 +432,7 @@ def _listed(parts):
 
 
 def _structures(old, comment, structures, pools):
-    lines = _comment(comment, 0) + [_root("ScrapyardContent"), "                  xsi:noNamespaceSchemaLocation=\"../Scrapyard.xsd\">"]
+    lines = _comment(comment, 0) + [_root("ScrapyardContent"), "                  xsi:noNamespaceSchemaLocation=\"https://scrapyard3.1f0.de/v1/Scrapyard.xsd\">"]
     if structures:
         lines += [""] + _comment("In more than one pool or slot, so they stand here and those refer to them.", 1)
     for name in structures:
@@ -459,7 +459,7 @@ def _manifest(old, files):
                      "list names it, on a scale where the most common value in a pool is 1. A pool in a pool shares its scale with the one that "
                      "holds it. The old spawner only asked whether a list names a "
                      "group at all, so some pieces came more often than meant, and some less.", 0)
-    lines += [_root("ScrapyardManifest", " SchemaVersion=\"1\" Id=\"Scrapyard\""), "                   xsi:noNamespaceSchemaLocation=\"Scrapyard.xsd\">"]
+    lines += [_root("ScrapyardManifest", " SchemaVersion=\"1\" Id=\"Scrapyard\""), "                   xsi:noNamespaceSchemaLocation=\"https://scrapyard3.1f0.de/v1/Scrapyard.xsd\">"]
     lines += _comment("The pieces, one file for each kind of them", 1)
     lines += ["  <File>Scrapyard/Structures/%s</File>" % name for name in files]
     lines += ["  <File>Scrapyard/Loot.xml</File>", ""]
@@ -511,7 +511,7 @@ def _loot():
     lines = _comment("What is in the wrecks. A rule fills some of the blocks it names in a piece, as many as its Count rolls, each with what the "
                      "container type gives (Data/ContainerTypes.sbc). These are the rules of the old mod with its container types. Blocks it "
                      "named that stand in none of the prefabs are left out.", 0)
-    lines += [_root("ScrapyardContent"), "                  xsi:noNamespaceSchemaLocation=\"Scrapyard.xsd\">", "  <LootRules Id=\"BasicLoot\">"]
+    lines += [_root("ScrapyardContent"), "                  xsi:noNamespaceSchemaLocation=\"https://scrapyard3.1f0.de/v1/Scrapyard.xsd\">", "  <LootRules Id=\"BasicLoot\">"]
     for name, count, blocks, comment in LOOT:
         lines += _comment(comment, 2) + ["    <Rule Container=\"%s\" Count=\"%s\">" % ("(NPC-SY)%s-LootContainer" % name, count)]
         lines += ["      <Block Type=\"%s\"%s />" % (kind, " Subtype=\"%s\"" % subtype if subtype else "") for kind, subtype in blocks]
@@ -535,7 +535,6 @@ def build(sy, game_data, old_folder):
     written = {"Data/Prefabs/" + os.path.relpath(path, planetary).replace("\\", "/"): _bytes(path) for path in old.files.values()}
     written["Data/ContainerTypes.sbc"] = _bytes(old.folder, "ContainerTypes.sbc")
     written["Data/Factions.sbc"] = _bytes(example, "Data", "Factions.sbc")
-    written["Scrapyard/Scrapyard.xsd"] = _bytes(example, "Scrapyard", "Scrapyard.xsd")
     written["Scrapyard/Manifest.xml"] = _manifest(old, files)
     written["Scrapyard/Loot.xml"] = _loot()
     for name, (comment, structures, pools) in files.items():
