@@ -497,13 +497,13 @@
           <xs:documentation>Without OnGround="true" it is only for dynamic grids, such as vehicles: no prefab that the slot can pick may have a static grid. Write only one of Scatter, Pinned and Line.</xs:documentation>
           <xs:documentation>If left out: The profile has no such placement.</xs:documentation>
           <xs:documentation>If it has a mistake: The profile isn't used, and neither is any slot that names it. The parent of such a slot isn't used either, unless the slot itself has Required="false".</xs:documentation>
-          <xs:documentation>Example: &amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="1" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;</xs:documentation>
+          <xs:documentation>Example: &amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="2.5" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Line" type="SlotProfile_LineType">
         <xs:annotation>
           <xs:documentation>A row of grids, such as a fence or a train.</xs:documentation>
-          <xs:documentation>Each grid is placed next to the one before it, and all face the same way. It needs either a Distance or an Offset, for its first grid. If an anchor uses this profile, leave out Distance, Offset, Yaw and FaceParent. Write only one of Scatter, Pinned and Line.</xs:documentation>
+          <xs:documentation>Each grid follows the one before it, in the Direction of the row, and all face the same way. It needs either a Distance or an Offset, for its first grid. Only if an anchor uses this profile, leave out both, and also Yaw and FaceParent. Write only one of Scatter, Pinned and Line.</xs:documentation>
           <xs:documentation>If left out: The profile has no such placement.</xs:documentation>
           <xs:documentation>If it has a mistake: The profile isn't used, and neither is any slot that names it. The parent of such a slot isn't used either, unless the slot itself has Required="false".</xs:documentation>
           <xs:documentation>Example: &amp;lt;Line Distance="25-60" Direction="90" /&amp;gt;</xs:documentation>
@@ -620,7 +620,7 @@
           <xs:documentation>A slot needs to know what to place: write a Ref or Entry elements. It also needs to know where: write one of Scatter, Pinned and Line, here or in its SlotProfile. You can write it several times.</xs:documentation>
           <xs:documentation>If left out: Nothing else is placed there.</xs:documentation>
           <xs:documentation>If it has a mistake: The slot isn't used. If it is a required slot, its parent isn't used either, and that can go up to the whole theme. If you add slots to another mod's theme and a required one has a mistake, none of them are used.</xs:documentation>
-          <xs:documentation>Example: &amp;lt;Slot Ref="Cars"&amp;gt;&amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="1" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;&amp;lt;/Slot&amp;gt;</xs:documentation>
+          <xs:documentation>Example: &amp;lt;Slot Ref="Cars"&amp;gt;&amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="2.5" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;&amp;lt;/Slot&amp;gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Up" type="Structure_UpType">
@@ -722,7 +722,7 @@
     <xs:attribute name="Yaw">
       <xs:annotation>
         <xs:documentation>Corrects which side is the front, if Scrapyard picks the wrong one.</xs:documentation>
-        <xs:documentation>180 turns a vehicle around that faces backwards. Angles count clockwise, seen from above. Scrapyard finds the front by a cockpit or Remote Control, otherwise by the grid itself. Not allowed together with Up and Forward.</xs:documentation>
+        <xs:documentation>180 turns a vehicle around that faces backwards. Angles count clockwise, seen from above: 90 says that the front is on the right side of what Scrapyard has found. Scrapyard finds the front by a cockpit, a Remote Control, a seat, a bed or an AI flight block, otherwise by the grid itself. Not allowed together with Up and Forward.</xs:documentation>
         <xs:documentation>Value: a number from -360 to 360, in degrees.</xs:documentation>
         <xs:documentation>If left out: The front stays as Scrapyard finds it, or as Up and Forward set it.</xs:documentation>
         <xs:documentation>If it has a mistake: The structure isn't used, and neither is anything that needs it.</xs:documentation>
@@ -821,7 +821,7 @@
     <xs:attribute name="Id" use="required">
       <xs:annotation>
         <xs:documentation>The name by which you use it elsewhere.</xs:documentation>
-        <xs:documentation>Two of the same kind in your mod can't have the same Id. If they do, neither is used. A structure and a pool can't have the same Id either. With Mode="Extend", write the id of the pool you add to, such as OtherMod/Sheds.</xs:documentation>
+        <xs:documentation>Two of the same kind in your mod can't have the same Id. If they do, neither is used. A structure and a pool can't have the same Id either. Only with Mode="Extend" it has a slash: then write the id of the pool you add to, such as OtherMod/Sheds.</xs:documentation>
         <xs:documentation>Value: a name without '/' or ',' and without spaces at the start or end.</xs:documentation>
         <xs:documentation>Required.</xs:documentation>
         <xs:documentation>If it has a mistake: The pool isn't used. With Mode="Extend", only what you add isn't used.</xs:documentation>
@@ -921,7 +921,7 @@
     <xs:attribute name="Id" use="required">
       <xs:annotation>
         <xs:documentation>The name by which you use it elsewhere.</xs:documentation>
-        <xs:documentation>Two of the same kind in your mod can't have the same Id. If they do, neither is used. With Mode="Extend", write the id of the theme you add to, such as OtherMod/Farm.</xs:documentation>
+        <xs:documentation>Two of the same kind in your mod can't have the same Id. If they do, neither is used. Only with Mode="Extend" it has a slash: then write the id of the theme you add to, such as OtherMod/Farm.</xs:documentation>
         <xs:documentation>Value: a name without '/' or ',' and without spaces at the start or end.</xs:documentation>
         <xs:documentation>Required.</xs:documentation>
         <xs:documentation>If it has a mistake: The theme isn't used. With Mode="Extend", only what you add isn't used.</xs:documentation>
@@ -1201,13 +1201,13 @@
           <xs:documentation>Without OnGround="true" it is only for dynamic grids, such as vehicles: no prefab that the slot can pick may have a static grid. Write only one of Scatter, Pinned and Line.</xs:documentation>
           <xs:documentation>If left out: The profile has no such placement.</xs:documentation>
           <xs:documentation>If it has a mistake: The profile isn't used, and neither is any slot that names it. The parent of such a slot isn't used either, unless the slot itself has Required="false".</xs:documentation>
-          <xs:documentation>Example: &amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="1" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;</xs:documentation>
+          <xs:documentation>Example: &amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="2.5" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Line" type="SlotProfile_LineType">
         <xs:annotation>
           <xs:documentation>A row of grids, such as a fence or a train.</xs:documentation>
-          <xs:documentation>Each grid is placed next to the one before it, and all face the same way. It needs either a Distance or an Offset, for its first grid. If an anchor uses this profile, leave out Distance, Offset, Yaw and FaceParent. Write only one of Scatter, Pinned and Line.</xs:documentation>
+          <xs:documentation>Each grid follows the one before it, in the Direction of the row, and all face the same way. It needs either a Distance or an Offset, for its first grid. Only if an anchor uses this profile, leave out both, and also Yaw and FaceParent. Write only one of Scatter, Pinned and Line.</xs:documentation>
           <xs:documentation>If left out: The profile has no such placement.</xs:documentation>
           <xs:documentation>If it has a mistake: The profile isn't used, and neither is any slot that names it. The parent of such a slot isn't used either, unless the slot itself has Required="false".</xs:documentation>
           <xs:documentation>Example: &amp;lt;Line Distance="25-60" Direction="90" /&amp;gt;</xs:documentation>
@@ -1324,7 +1324,7 @@
           <xs:documentation>A slot needs to know what to place: write a Ref or Entry elements. It also needs to know where: write one of Scatter, Pinned and Line, here or in its SlotProfile. You can write it several times.</xs:documentation>
           <xs:documentation>If left out: Nothing else is placed there.</xs:documentation>
           <xs:documentation>If it has a mistake: The slot isn't used. If it is a required slot, its parent isn't used either, and that can go up to the whole theme. If you add slots to another mod's theme and a required one has a mistake, none of them are used.</xs:documentation>
-          <xs:documentation>Example: &amp;lt;Slot Ref="Cars"&amp;gt;&amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="1" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;&amp;lt;/Slot&amp;gt;</xs:documentation>
+          <xs:documentation>Example: &amp;lt;Slot Ref="Cars"&amp;gt;&amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="2.5" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;&amp;lt;/Slot&amp;gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Up" type="Structure_UpType">
@@ -1426,7 +1426,7 @@
     <xs:attribute name="Yaw">
       <xs:annotation>
         <xs:documentation>Corrects which side is the front, if Scrapyard picks the wrong one.</xs:documentation>
-        <xs:documentation>180 turns a vehicle around that faces backwards. Angles count clockwise, seen from above. Scrapyard finds the front by a cockpit or Remote Control, otherwise by the grid itself. Not allowed together with Up and Forward.</xs:documentation>
+        <xs:documentation>180 turns a vehicle around that faces backwards. Angles count clockwise, seen from above: 90 says that the front is on the right side of what Scrapyard has found. Scrapyard finds the front by a cockpit, a Remote Control, a seat, a bed or an AI flight block, otherwise by the grid itself. Not allowed together with Up and Forward.</xs:documentation>
         <xs:documentation>Value: a number from -360 to 360, in degrees.</xs:documentation>
         <xs:documentation>If left out: The front stays as Scrapyard finds it, or as Up and Forward set it.</xs:documentation>
         <xs:documentation>If it has a mistake: The structure isn't used, and neither is anything that needs it.</xs:documentation>
@@ -1525,7 +1525,7 @@
     <xs:attribute name="Id" use="required">
       <xs:annotation>
         <xs:documentation>The name by which you use it elsewhere.</xs:documentation>
-        <xs:documentation>Two of the same kind in your mod can't have the same Id. If they do, neither is used. A structure and a pool can't have the same Id either. With Mode="Extend", write the id of the pool you add to, such as OtherMod/Sheds.</xs:documentation>
+        <xs:documentation>Two of the same kind in your mod can't have the same Id. If they do, neither is used. A structure and a pool can't have the same Id either. Only with Mode="Extend" it has a slash: then write the id of the pool you add to, such as OtherMod/Sheds.</xs:documentation>
         <xs:documentation>Value: a name without '/' or ',' and without spaces at the start or end.</xs:documentation>
         <xs:documentation>Required.</xs:documentation>
         <xs:documentation>If it has a mistake: The pool isn't used. With Mode="Extend", only what you add isn't used.</xs:documentation>
@@ -1625,7 +1625,7 @@
     <xs:attribute name="Id" use="required">
       <xs:annotation>
         <xs:documentation>The name by which you use it elsewhere.</xs:documentation>
-        <xs:documentation>Two of the same kind in your mod can't have the same Id. If they do, neither is used. With Mode="Extend", write the id of the theme you add to, such as OtherMod/Farm.</xs:documentation>
+        <xs:documentation>Two of the same kind in your mod can't have the same Id. If they do, neither is used. Only with Mode="Extend" it has a slash: then write the id of the theme you add to, such as OtherMod/Farm.</xs:documentation>
         <xs:documentation>Value: a name without '/' or ',' and without spaces at the start or end.</xs:documentation>
         <xs:documentation>Required.</xs:documentation>
         <xs:documentation>If it has a mistake: The theme isn't used. With Mode="Extend", only what you add isn't used.</xs:documentation>
@@ -2104,7 +2104,7 @@
     <xs:attribute name="Yaw">
       <xs:annotation>
         <xs:documentation>Corrects which side is the front, if Scrapyard picks the wrong one.</xs:documentation>
-        <xs:documentation>180 turns a vehicle around that faces backwards. Angles count clockwise, seen from above. Scrapyard finds the front by a cockpit or Remote Control, otherwise by the grid itself. Not allowed together with Up and Forward. Only together with Prefab. An entry with Ref that has this isn't used.</xs:documentation>
+        <xs:documentation>180 turns a vehicle around that faces backwards. Angles count clockwise, seen from above: 90 says that the front is on the right side of what Scrapyard has found. Scrapyard finds the front by a cockpit, a Remote Control, a seat, a bed or an AI flight block, otherwise by the grid itself. Not allowed together with Up and Forward. Only together with Prefab. An entry with Ref that has this isn't used.</xs:documentation>
         <xs:documentation>Value: a number from -360 to 360, in degrees.</xs:documentation>
         <xs:documentation>If left out: The front stays as Scrapyard finds it, or as Up and Forward set it.</xs:documentation>
         <xs:documentation>If it has a mistake: The entry isn't used. If the mistake is in the settings of its structure, the structure can't be used elsewhere either.</xs:documentation>
@@ -2347,7 +2347,7 @@
     <xs:attribute name="Yaw">
       <xs:annotation>
         <xs:documentation>Corrects which side is the front, if Scrapyard picks the wrong one.</xs:documentation>
-        <xs:documentation>180 turns a vehicle around that faces backwards. Angles count clockwise, seen from above. Scrapyard finds the front by a cockpit or Remote Control, otherwise by the grid itself. Not allowed together with Up and Forward. Only together with Prefab. An entry with Ref that has this isn't used.</xs:documentation>
+        <xs:documentation>180 turns a vehicle around that faces backwards. Angles count clockwise, seen from above: 90 says that the front is on the right side of what Scrapyard has found. Scrapyard finds the front by a cockpit, a Remote Control, a seat, a bed or an AI flight block, otherwise by the grid itself. Not allowed together with Up and Forward. Only together with Prefab. An entry with Ref that has this isn't used.</xs:documentation>
         <xs:documentation>Value: a number from -360 to 360, in degrees.</xs:documentation>
         <xs:documentation>If left out: The front stays as Scrapyard finds it, or as Up and Forward set it.</xs:documentation>
         <xs:documentation>If it has a mistake: The entry isn't used. If the mistake is in the settings of its structure, the structure can't be used elsewhere either.</xs:documentation>
@@ -2590,7 +2590,7 @@
     <xs:attribute name="Yaw">
       <xs:annotation>
         <xs:documentation>Corrects which side is the front, if Scrapyard picks the wrong one.</xs:documentation>
-        <xs:documentation>180 turns a vehicle around that faces backwards. Angles count clockwise, seen from above. Scrapyard finds the front by a cockpit or Remote Control, otherwise by the grid itself. Not allowed together with Up and Forward. Only together with Prefab. An entry with Ref that has this isn't used.</xs:documentation>
+        <xs:documentation>180 turns a vehicle around that faces backwards. Angles count clockwise, seen from above: 90 says that the front is on the right side of what Scrapyard has found. Scrapyard finds the front by a cockpit, a Remote Control, a seat, a bed or an AI flight block, otherwise by the grid itself. Not allowed together with Up and Forward. Only together with Prefab. An entry with Ref that has this isn't used.</xs:documentation>
         <xs:documentation>Value: a number from -360 to 360, in degrees.</xs:documentation>
         <xs:documentation>If left out: The front stays as Scrapyard finds it, or as Up and Forward set it.</xs:documentation>
         <xs:documentation>If it has a mistake: The entry isn't used. If the mistake is in the settings of its structure, the structure can't be used elsewhere either.</xs:documentation>
@@ -2820,13 +2820,13 @@
           <xs:documentation>Without OnGround="true" it is only for dynamic grids, such as vehicles: no prefab that the slot can pick may have a static grid. Write only one of Scatter, Pinned and Line. It replaces the whole placement from the SlotProfile.</xs:documentation>
           <xs:documentation>If left out: Use another placement, or the one from its SlotProfile.</xs:documentation>
           <xs:documentation>If it has a mistake: The slot isn't used. If it is a required slot, its parent isn't used either, and that can go up to the whole theme. If you add slots to another mod's theme and a required one has a mistake, none of them are used.</xs:documentation>
-          <xs:documentation>Example: &amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="1" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;</xs:documentation>
+          <xs:documentation>Example: &amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="2.5" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Line" type="Slot_LineType">
         <xs:annotation>
           <xs:documentation>A row of grids, such as a fence or a train.</xs:documentation>
-          <xs:documentation>Each grid is placed next to the one before it, and all face the same way. It needs either a Distance or an Offset, for its first grid. Write only one of Scatter, Pinned and Line. It replaces the whole placement from the SlotProfile.</xs:documentation>
+          <xs:documentation>Each grid follows the one before it, in the Direction of the row, and all face the same way. It needs either a Distance or an Offset, for its first grid. Write only one of Scatter, Pinned and Line. It replaces the whole placement from the SlotProfile.</xs:documentation>
           <xs:documentation>If left out: Use another placement, or the one from its SlotProfile.</xs:documentation>
           <xs:documentation>If it has a mistake: The slot isn't used. If it is a required slot, its parent isn't used either, and that can go up to the whole theme. If you add slots to another mod's theme and a required one has a mistake, none of them are used.</xs:documentation>
           <xs:documentation>Example: &amp;lt;Line Distance="25-60" Direction="90" FaceParent="true" /&amp;gt;</xs:documentation>
@@ -2976,13 +2976,13 @@
           <xs:documentation>Without OnGround="true" it is only for dynamic grids, such as vehicles: no prefab that the slot can pick may have a static grid. Write only one of Scatter, Pinned and Line. It replaces the whole placement from the SlotProfile.</xs:documentation>
           <xs:documentation>If left out: Use another placement, or the one from its SlotProfile.</xs:documentation>
           <xs:documentation>If it has a mistake: The slot isn't used. If it is a required slot, its parent isn't used either, and that can go up to the whole theme. If you add slots to another mod's theme and a required one has a mistake, none of them are used.</xs:documentation>
-          <xs:documentation>Example: &amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="1" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;</xs:documentation>
+          <xs:documentation>Example: &amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="2.5" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Line" type="Slot_LineType">
         <xs:annotation>
           <xs:documentation>A row of grids, such as a fence or a train.</xs:documentation>
-          <xs:documentation>Each grid is placed next to the one before it, and all face the same way. It needs either a Distance or an Offset, for its first grid. Write only one of Scatter, Pinned and Line. It replaces the whole placement from the SlotProfile.</xs:documentation>
+          <xs:documentation>Each grid follows the one before it, in the Direction of the row, and all face the same way. It needs either a Distance or an Offset, for its first grid. Write only one of Scatter, Pinned and Line. It replaces the whole placement from the SlotProfile.</xs:documentation>
           <xs:documentation>If left out: Use another placement, or the one from its SlotProfile.</xs:documentation>
           <xs:documentation>If it has a mistake: The slot isn't used. If it is a required slot, its parent isn't used either, and that can go up to the whole theme. If you add slots to another mod's theme and a required one has a mistake, none of them are used.</xs:documentation>
           <xs:documentation>Example: &amp;lt;Line Distance="25-60" Direction="90" FaceParent="true" /&amp;gt;</xs:documentation>
@@ -3132,13 +3132,13 @@
           <xs:documentation>Without OnGround="true" it is only for dynamic grids, such as vehicles: no prefab that the slot can pick may have a static grid. Write only one of Scatter, Pinned and Line. It replaces the whole placement from the SlotProfile.</xs:documentation>
           <xs:documentation>If left out: Use another placement, or the one from its SlotProfile.</xs:documentation>
           <xs:documentation>If it has a mistake: The slot isn't used. If it is a required slot, its parent isn't used either, and that can go up to the whole theme. If you add slots to another mod's theme and a required one has a mistake, none of them are used.</xs:documentation>
-          <xs:documentation>Example: &amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="1" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;</xs:documentation>
+          <xs:documentation>Example: &amp;lt;Pinned Yaw="0 180"&amp;gt;&amp;lt;Offset x="0" y="2.5" z="5" /&amp;gt;&amp;lt;/Pinned&amp;gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
       <xs:element name="Line" type="Slot_LineType">
         <xs:annotation>
           <xs:documentation>A row of grids, such as a fence or a train.</xs:documentation>
-          <xs:documentation>Each grid is placed next to the one before it, and all face the same way. It needs either a Distance or an Offset, for its first grid. Write only one of Scatter, Pinned and Line. It replaces the whole placement from the SlotProfile.</xs:documentation>
+          <xs:documentation>Each grid follows the one before it, in the Direction of the row, and all face the same way. It needs either a Distance or an Offset, for its first grid. Write only one of Scatter, Pinned and Line. It replaces the whole placement from the SlotProfile.</xs:documentation>
           <xs:documentation>If left out: Use another placement, or the one from its SlotProfile.</xs:documentation>
           <xs:documentation>If it has a mistake: The slot isn't used. If it is a required slot, its parent isn't used either, and that can go up to the whole theme. If you add slots to another mod's theme and a required one has a mistake, none of them are used.</xs:documentation>
           <xs:documentation>Example: &amp;lt;Line Distance="25-60" Direction="90" FaceParent="true" /&amp;gt;</xs:documentation>
@@ -3276,7 +3276,7 @@
       <xs:element name="Line" type="Anchor_LineType">
         <xs:annotation>
           <xs:documentation>A row of grids, such as a fence or a train.</xs:documentation>
-          <xs:documentation>Each grid is placed next to the one before it, and all face the same way. The Line of an anchor can't have a Distance, an Offset or a Yaw. It replaces the whole placement from the SlotProfile.</xs:documentation>
+          <xs:documentation>Each grid follows the one before it, in the Direction of the row, and all face the same way. The Line of an anchor can't have a Distance, an Offset or a Yaw. It replaces the whole placement from the SlotProfile.</xs:documentation>
           <xs:documentation>If left out: The Line from its SlotProfile, otherwise a single grid.</xs:documentation>
           <xs:documentation>If it has a mistake: The theme isn't used.</xs:documentation>
           <xs:documentation>Example: &amp;lt;Line Direction="0" Gap="2-4" FaceParent="false" /&amp;gt;</xs:documentation>
@@ -3473,7 +3473,7 @@
           <xs:documentation>With OnGround="true", y isn't used and you can leave it out.</xs:documentation>
           <xs:documentation>If left out: The placement isn't used, as Pinned needs an Offset.</xs:documentation>
           <xs:documentation>If it has a mistake: The placement isn't used, and neither is the slot or profile it is written in.</xs:documentation>
-          <xs:documentation>Example: &amp;lt;Offset x="0" y="1" z="5" /&amp;gt;</xs:documentation>
+          <xs:documentation>Example: &amp;lt;Offset x="0" y="2.5" z="5" /&amp;gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:all>
@@ -3670,7 +3670,7 @@
           <xs:documentation>With OnGround="true", y isn't used and you can leave it out.</xs:documentation>
           <xs:documentation>If left out: The placement isn't used, as Pinned needs an Offset.</xs:documentation>
           <xs:documentation>If it has a mistake: The placement isn't used, and neither is the slot or profile it is written in.</xs:documentation>
-          <xs:documentation>Example: &amp;lt;Offset x="0" y="1" z="5" /&amp;gt;</xs:documentation>
+          <xs:documentation>Example: &amp;lt;Offset x="0" y="2.5" z="5" /&amp;gt;</xs:documentation>
         </xs:annotation>
       </xs:element>
     </xs:all>
@@ -4344,7 +4344,7 @@
         <xs:documentation>Value: a number, in metres.</xs:documentation>
         <xs:documentation>Required, but not with OnGround="true".</xs:documentation>
         <xs:documentation>If it has a mistake: The placement isn't used, and neither is the slot or profile it is written in.</xs:documentation>
-        <xs:documentation>Example: y="1"</xs:documentation>
+        <xs:documentation>Example: y="2.5"</xs:documentation>
       </xs:annotation>
       <xs:simpleType>
         <xs:restriction base="xs:string">
