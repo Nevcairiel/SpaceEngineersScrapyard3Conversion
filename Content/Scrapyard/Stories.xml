@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  What people left behind in writing. The old mod had none of this. The rule for lockers in Loot.xml puts
-  one of these texts into a locker now and then, as a datapad that players can read and keep. Each is about
-  a kind of place that this mod has, but any of them can lie in any locker.
+  Texts that people left behind. They are new, the old mod had none.
+
+  The rule for lockers in Loot.xml sometimes puts one of them into a locker, as a datapad. Players
+  can read it and keep it. Each text is about a kind of place in this mod, but any of them can lie
+  in any locker.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
   <!--
-    Title is the name of the datapad in the inventory. Each is as likely as the others, as none has a
-    Weight, and none comes twice in one place. The engine takes the indentation out and keeps every line
-    and every blank line. Title and text together may have 900 bytes at most.
+    Title is the name of the datapad in the inventory. None of the texts has a Weight, so all are
+    equally likely. No text comes twice in the same place.
+
+    The engine removes the indentation and keeps all line breaks and blank lines. Title and text
+    together may have 900 bytes at most.
   -->
   <DatapadSet Id="LeftBehind">
     <Datapad Title="Track inspection, day 19">

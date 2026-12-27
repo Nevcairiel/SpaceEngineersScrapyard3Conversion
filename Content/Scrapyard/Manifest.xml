@@ -1,20 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The Scrapyard mod, converted from its version for Modular Encounters Systems to the Scrapyard
-  engine. The prefabs are the old ones, unchanged. The game loads what is in Data, the engine this
-  file and those it lists. The mod shares its prefab ids with the engine's own example mod, so load
-  only one of the two.
+  The Scrapyard mod. It was converted from its old version for Modular Encounters Systems to the
+  Scrapyard engine. The prefabs are the old ones, unchanged.
 
-  How often things come. A theme has the Weight 1 unless it says otherwise, and competes with those
-  that may come on the same planet. The weights in the pools are the odds the old lists of spawn
-  groups meant: the frequency of a group, times how often a list names it. Most pieces of a pool have
-  the same, which is written as 1 or left out, and a piece with 0.5 comes half as often. The old
-  spawner only asked whether a list names a group at all, so some pieces came more often than meant,
-  and some less. Where a comment gives a chance as parts of a list, it is worked out the same way.
+  The game loads the files in Data. The engine loads this file and the files it lists.
+
+  Don't load this mod together with the engine's example mod. Both use the same prefab ids.
+
+  How often things come:
+
+  - A theme has a Weight of 1 unless it says otherwise. It competes with all themes that may come on
+    the same planet.
+  - The weights in the pools come from the old mod. There each piece had a frequency, and lists said
+    which pieces could come. A list could name a piece several times. The weight is the frequency
+    times the number of mentions.
+  - Most pieces of a pool are equally common. They have no Weight, which means 1. A piece with 0.5
+    comes half as often.
+  - Some comments give a weight in an old list, such as 34 of 164. It is worked out in the same way.
+  - The old spawner ignored how often a list named a piece. So some pieces came more often than the
+    list meant, and others less often. This mod follows the lists.
 -->
 <ScrapyardManifest SchemaVersion="1" Id="Scrapyard" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
-  <!-- The pieces, one file for each kind of them -->
+  <!-- The pieces, one file for each kind -->
   <File>Scrapyard/Structures/Buildings.xml</File>
   <File>Scrapyard/Structures/Farm.xml</File>
   <File>Scrapyard/Structures/Sheds.xml</File>
@@ -23,64 +31,91 @@
   <File>Scrapyard/Structures/Machines.xml</File>
   <File>Scrapyard/Structures/Vehicles.xml</File>
   <File>Scrapyard/Structures/Aircraft.xml</File>
-  <!-- The places they make up -->
+  <!-- The places that are made of these pieces -->
   <File>Scrapyard/Themes/Railway.xml</File>
   <File>Scrapyard/Themes/Lines.xml</File>
   <File>Scrapyard/Themes/Roads.xml</File>
   <File>Scrapyard/Themes/Works.xml</File>
   <File>Scrapyard/Themes/Farm.xml</File>
   <File>Scrapyard/Themes/Wrecks.xml</File>
-  <!-- What is in the wrecks -->
+  <!-- What players find in the wrecks -->
   <File>Scrapyard/Loot.xml</File>
   <File>Scrapyard/Stories.xml</File>
 
   <!--
-    Set once for the whole mod: whose the wrecks are (Data/Factions.sbc), what is in them, and what
-    is taken out of the prefabs. A theme can have another Owner and other Loot, a structure other
-    Loot and other Processing. Spacing is the open ground in metres between two pieces: 2 m, so
-    that a wreck doesn't touch the next wall. A slot can have its own, and of two pieces the larger
-    one counts. The pieces of one line and those that are pinned are placed without it.
+    Settings for the whole mod:
+
+    - Owner: the faction that owns the wrecks. It is defined in Data/Factions.sbc. A theme can name
+      another one.
+    - Loot: what is in the wrecks. A theme or a structure can name other rules.
+    - Processing: what is taken out of the prefabs. A structure can name other rules.
+    - Spacing: the open ground between two pieces, in metres. 2 m keep a wreck from touching the
+      next wall. A slot can have its own Spacing. Between two pieces the larger value counts. There
+      is no Spacing between the pieces of a line. A pinned piece stands where it is put, whatever
+      the Spacing, but later pieces keep their distance from it.
   -->
   <Defaults Owner="SCRAP" Loot="BasicLoot" Processing="StripLegacyHelpers" Spacing="2" />
 
   <!--
-    The prefabs were built for the old spawner, which needed a Remote Control in each of them. The
-    engine works out which way a piece faces before it takes them out.
+    The old spawner needed a Remote Control in each prefab. The engine doesn't, so they are removed.
+    Before that, the engine uses them to find out which way a piece faces.
+
+    Blocks named DeleteThisBlock held loose parts together in the old mod until a player came near.
+    They are removed too.
   -->
   <ProcessingRules Id="StripLegacyHelpers">
     <RemoveBlocks Name="DeleteThisBlock" />
     <RemoveBlocks Type="RemoteControl" />
-    <!-- Loot adds to what a container holds, so cargo containers start empty. -->
+    <!-- Loot is added to what a container already holds. So cargo containers are emptied first. -->
     <ClearInventories Type="CargoContainer" />
   </ProcessingRules>
 
   <!--
-    What the pieces have in common. Building is for all that is static: it needs a slope of 8
-    degrees at most, and ground that differs by 2 m at most under the piece.
+    Building is the profile for everything static. The slope may be 8 degrees at most. The height of
+    the ground under the piece may differ by 2 m at most.
 
-    The engine sets a static piece 0.5 m under the lowest ground below it, so that no edge hangs in
-    the air (the world's settings can change that figure). A GroundOffset sinks it by that much
-    under the highest ground, if that is deeper. Those in the pools are what the old mod came to on
-    level ground, worked out from its files. Where one is different, a comment there says why.
+    How deep a static piece stands: the engine sinks it 0.5 m below the lowest ground under it, so
+    that no edge hangs in the air. The world's settings can change this value. A GroundOffset counts
+    from the highest ground instead. The deeper of the two is used.
 
-    These stood less deep than 0.5 m in the old mod and come lower now. The number is how deep they
-    stood, and one below 0 hung in the air: Farm Crush (0.46), Water Tower #02 (0.06), Industrial
-    Tower #01 (-0.71), Industrial Tower #05 (0.41), Industrial Tower #06 (-0.02), Small Junkpile
-    #01 (0.23), Small Junkpile #02 (0.37), Workshop #01 (0.43), Workshop #02 (0.44), Tower Crane #03
-    (0.34), Tower Crane #05 (0.33), Tower Crane #08 (0.09), Wind Turbine #01 (0.43) and Windmill #01
-    (0.09).
+    The GroundOffset values in the pools come from the old mod's files. They are how deep the pieces
+    stood on level ground. Where a value is different, a comment there says why.
+
+    These pieces have no GroundOffset. In the old mod they stood less than 0.5 m deep, or even hung
+    in the air, so they stand lower now:
+
+    - Farm Crush: 0.46 m deep
+    - Water Tower #02: 0.06 m deep
+    - Industrial Tower #01: 0.71 m above the ground
+    - Industrial Tower #05: 0.41 m deep
+    - Industrial Tower #06: 0.02 m above the ground
+    - Small Junkpile #01: 0.23 m deep
+    - Small Junkpile #02: 0.37 m deep
+    - Workshop #01: 0.43 m deep
+    - Workshop #02: 0.44 m deep
+    - Tower Crane #03: 0.34 m deep
+    - Tower Crane #05: 0.33 m deep
+    - Tower Crane #08: 0.09 m deep
+    - Wind Turbine #01: 0.43 m deep
+    - Windmill #01: 0.09 m deep
   -->
   <StructureProfile Id="Building" MaxSlope="8" MaxHeightVariation="2" />
   <!--
-    Loose is for vehicles and other things that are not static. The engine lays them on the slope and
-    they settle by themselves. The ground may differ by the 3 m that the engine takes without a value.
+    Loose is the profile for vehicles and other things that are not static. The engine lays them on
+    the slope, and they settle by themselves. There is no MaxHeightVariation here, so the engine's
+    default of 3 m applies.
   -->
   <StructureProfile Id="Loose" MaxSlope="12" />
   <!--
-    For vehicles that are found on their side too. Each piece draws one Pose. The first has no angle
-    and is the vehicle as it was built, as often as both others together. Roll 90 lays it on its right
-    side and -90 on its left. The engine measures each way by itself, so it lies on the ground and not
-    in it. A profile takes nothing from another one, so the slope of Loose is here again.
+    MayTip is for vehicles that can also lie on their side. Each piece gets one of the three poses:
+
+    - The first has no angle, so the vehicle stands as it was built. Its Weight of 2 makes it as
+      common as the other two together.
+    - Roll 90 lays it on its right side.
+    - Roll -90 lays it on its left side.
+
+    The engine measures each pose, so a tipped vehicle lies on the ground and not in it. A profile
+    can't build on another one. That is why the MaxSlope of Loose is repeated here.
   -->
   <StructureProfile Id="MayTip" MaxSlope="12">
     <Pose Weight="2" />
@@ -89,41 +124,47 @@
   </StructureProfile>
 
   <!--
-    Slots that several themes have in common. A profile holds how often and where, and the slot that
-    names it says what comes. What a slot sets itself takes the place of the profile's.
+    Slots that several themes or pieces share. The profile says how many pieces come, how likely,
+    and where. The slot that uses the profile says which pieces. If a slot sets a value itself, that
+    value is used instead of the profile's.
   -->
   <!--
-    A shed nearby. In the old list the sheds had 34 parts of 164, and the rest stood for none. So one
-    comes in 20.7 % of the places.
+    A shed nearby, in 20.7 % of the places. In the old list the sheds had a weight of 34 of 164. The
+    rest meant no shed.
   -->
   <SlotProfile Id="MaybeShed" Chance="0.2073"><Scatter Distance="10-20" /></SlotProfile>
   <!--
-    A wreck that somebody left there. In the old list the vehicles had 23 parts of 323, and the rest
-    stood for none. So one comes in 7.1 % of the places.
+    A vehicle that somebody left there, in 7.1 % of the places. In the old list the vehicles had a
+    weight of 23 of 323. The rest meant no vehicle.
   -->
   <SlotProfile Id="RareVehicle" Chance="0.0712"><Scatter Distance="5-15" /></SlotProfile>
   <!--
-    A run of fence. FaceParent turns the first panel to the anchor, and Direction, clockwise from there,
-    lets the line go on to its right. So the wall stands across the view from the anchor.
-    A line needs more even ground than a piece alone. So the ring is wide, up to 40 m, which gives it
-    more places to try.
+    A row of fence panels. FaceParent turns the first panel to the anchor. Direction 90 lets the row
+    go on to the right of that panel. So the fence stands across the view from the anchor.
+
+    A row needs more even ground than a single piece. So the ring is wide, up to 40 m away, and the
+    tries are spread over more ground.
   -->
   <SlotProfile Id="YardFence" Count="4"><Line Distance="10-40" Direction="90" FaceParent="true" /></SlotProfile>
   <!--
-    Two or three pylons that pass the place. A line runs along the forward of its first piece. That one
-    faces the anchor and is turned a quarter from there, so that the line goes past the anchor and
-    not into it.
+    Two or three pylons that pass the place. Without a Direction, a line runs straight ahead of its
+    first piece. FaceParent turns the first pylon to the anchor, and Yaw 90 then turns it a quarter
+    to the right. So the line passes the anchor and doesn't run into it.
   -->
   <SlotProfile Id="PassingPowerLine" Count="2-3">
     <Line Distance="20-60" FaceParent="true" Yaw="90" Gap="40-60" />
   </SlotProfile>
   <!--
-    How a set of track goes on: one to four more pieces straight ahead, which is where a line goes
-    without a Direction. Yaw 0 has them face as the piece they go on from, and not any way. By the old
-    lists a piece on ballast was meant to have another in two of three cases and a bridge in one of two,
-    and only one. Offset is where the first new piece stands, from middle to middle: far enough that
-    its rails begin where those of the other piece end. It is along -z, as -z is forward.
-    Most sets have other lengths, so each has a profile of its own.
+    How a line of track continues: with one to four more pieces, straight ahead. Each set of track
+    has its own profile, as most sets differ in length.
+
+    - Chance follows the old lists: in two of three cases for track on ballast, in half of the cases
+      for a bridge. But the old mod added only one piece.
+    - Yaw 0 makes the new pieces face the same way as the piece they start from.
+    - Offset is the distance from the middle of that piece to the middle of the first new one. At
+      this distance the new rails begin where the others end. The z is negative because -z is
+      forward. If the new piece has a Footprint, its middle is the middle of that.
+      Structures/Trains.xml says more about it.
   -->
   <SlotProfile Id="Track1" Chance="0.6667" Count="1-4"><Line Yaw="0"><Offset x="0" z="-21.96" /></Line></SlotProfile>
   <SlotProfile Id="Track2" Chance="0.6667" Count="1-4"><Line Yaw="0"><Offset x="0" z="-29.71" /></Line></SlotProfile>

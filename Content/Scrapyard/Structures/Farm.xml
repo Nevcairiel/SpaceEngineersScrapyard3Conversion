@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  What stands on a farm: silos, water towers and wind towers as anchors, and the things around them.
-  The head of Vehicles.xml says how a Yaw turns a piece.
+  What stands on a farm. Silos, water towers and wind towers are the anchors. The other pools are
+  for the things around them.
+
+  The comment at the top of Vehicles.xml explains Yaw.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <Pool Id="Silos" Profile="Building">
     <Entry Prefab="(NPC-SY) Silo #01" Weight="2" GroundOffset="-1.24" />
     <Entry Prefab="(NPC-SY) Silo #02" GroundOffset="-2.51" />
-    <!-- It stood this deep in the old mod too, which may have been a mistake there. -->
+    <!-- It stood this deep in the old mod too. That may have been a mistake. -->
     <Entry Prefab="(NPC-SY) Silo #03" GroundOffset="-6.62" />
   </Pool>
 
@@ -25,29 +27,36 @@
   </Pool>
 
   <!--
-    Machines and gear of a farm. NothingWeight is the weight of no piece at all: of 22 parts here 10
-    are nothing, so 55 % of the picks give something. Most other pools leave that chance to
-    the slots, as several themes share them with different ones. This pool holds static and dynamic
-    pieces, so each entry names its own profile.
+    Farm machines and gear, or nothing.
+
+    NothingWeight is the weight of nothing. The pieces weigh 12 together and nothing weighs 10. So
+    55 % of the picks give a piece. Usually such a chance is on the slot, because the themes that
+    share a pool need different chances. Here it is the same in every theme, so it is on the pool.
+
+    Some pieces here are static and some are not. So each entry names its own profile.
   -->
   <Pool Id="FarmThings" NothingWeight="10">
     <Entry Prefab="(NPC-SY) Farm Crush" Weight="3" Profile="Building" />
     <Entry Prefab="(NPC-SY) Feed Trough" Weight="4" GroundOffset="-2.66" Profile="Building" />
-    <!-- The old mod had it facing sideways. -->
+    <!-- It faced sideways in the old mod. -->
     <Entry Prefab="(NPC-SY) Tractor and Cultivator" Yaw="90" Profile="Loose" />
     <Entry Prefab="(NPC-SY) Wheelbarrow" Profile="Loose" />
     <Entry Prefab="(NPC-SY) Combine Harvester 01" Profile="Loose" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Combine Harvester 02" Yaw="180" Profile="Loose" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Combine Harvester 03" Yaw="180" Profile="Loose" />
   </Pool>
 
   <!--
-    Panels for a line. The panels were built with the wall along their forward. A quarter turn to
-    the right makes them look across it, so a line to a panel's right (Direction 90) joins the walls
-    end to end. They all stand 0.79 m deep, so that a line of them has no steps on level ground. The
-    old mod had Fence #02 at 0.16 m and Fence #03 at 0.26 m.
+    Fence panels for a line.
+
+    In the prefabs the front of a panel points along the fence. Yaw 90 turns the front a quarter to
+    the right, so it points across the fence. A line with Direction 90 runs to the right of the
+    panels, and so joins them end to end.
+
+    All panels stand 0.79 m deep, so a line has no steps on level ground. In the old mod Fence #02
+    stood 0.16 m deep and Fence #03 0.26 m.
   -->
   <Pool Id="Fences" Profile="Building">
     <Entry Prefab="(NPC-SY) Fence #01" Yaw="90" GroundOffset="-0.79" />

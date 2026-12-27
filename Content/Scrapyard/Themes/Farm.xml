@@ -1,33 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Farms, and the watchtowers beyond them. The first three only come where there is an atmosphere, as
-  neither crops nor wind towers do anything without one. The old mod didn't ask. The head of Lines.xml
-  says what a theme is.
+  Farms and watchtowers.
+
+  The first three themes come only where there is an atmosphere, as crops and wind towers need one.
+  The old mod didn't check that.
+
+  The comment at the top of Lines.xml explains what a theme is.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    A silo with a wind tower, a machine or a trough half of the time, and a fence. Sometimes there is a
-    shed or a wreck too. The old mod threw four
-    panels of the fence about. They are one Line now that runs across the view from the silo: the profile
-    YardFence in the manifest says how. It is the first slot, as it needs the longest stretch of free
-    ground.
+    A silo with a fence and a wind tower. About half of the time there is also a farm machine or a
+    trough, and sometimes a shed or a wreck.
+
+    The old mod scattered four fence panels. Here they stand in a row, across the view from the
+    silo. The slot profile YardFence in the manifest explains how. The fence is the first slot
+    because it needs the longest stretch of free ground.
   -->
   <Theme Id="Silo">
     <Anchor Ref="Silos" />
     <Slot Ref="Fences" Profile="YardFence" />
     <Slot Ref="WindTowers"><Scatter Distance="10-25" /></Slot>
-    <!-- No Chance here: the pool itself gives nothing in 45 % of the picks. -->
+    <!-- This slot needs no Chance. The pool itself gives nothing in 45 % of the picks. -->
     <Slot Ref="FarmThings"><Scatter Distance="10-50" /></Slot>
     <Slot Ref="Sheds" Profile="MaybeShed" />
     <Slot Ref="RoadVehicles" Profile="RareVehicle" />
     <Conditions><Atmosphere>Required</Atmosphere></Conditions>
   </Theme>
 
-  <!-- A water tower with a fence, up to two things of a farm, each picked by itself, and sometimes a shed. -->
+  <!--
+    A water tower with a fence, up to two farm things, and sometimes a shed. The two farm things are
+    picked separately, and each pick can give nothing.
+  -->
   <Theme Id="WaterTower">
     <Anchor Ref="WaterTowers" />
-    <!-- A Count of its own takes the place of the profile's. The old mod had three panels here. -->
+    <!--
+      The slot has its own Count, which replaces the one of the profile. The old mod had three
+      panels here.
+    -->
     <Slot Ref="Fences" Profile="YardFence" Count="3" />
     <Slot Ref="FarmThings" Count="2"><Scatter Distance="10-50" /></Slot>
     <Slot Ref="Sheds" Profile="MaybeShed" />
@@ -35,8 +45,8 @@
   </Theme>
 
   <!--
-    A wind turbine or a windmill with a fence, and sometimes a shed. The fence is not the first slot here,
-    as it finds enough room as the second.
+    A wind turbine or a windmill with a fence, and sometimes a shed. The fence can come after the
+    shed here, as it still finds enough room.
   -->
   <Theme Id="WindTower">
     <Anchor Ref="WindTowers" />
@@ -46,9 +56,9 @@
   </Theme>
 
   <!--
-    A watchtower with its outhouse, which stands a few steps away, and sometimes a shed. In three of
-    eight cases it is a cabin, a church or another house instead, as the old mod had these in the same
-    list. The same as there, on any planet.
+    A watchtower with an outhouse a few steps away, and sometimes a shed. In three of eight cases
+    there is a cabin, a church or another house instead of the watchtower, as the old mod had these
+    in the same list. As in the old mod, this place comes on any planet.
   -->
   <Theme Id="Watchtower">
     <Anchor Ref="Watchtowers" />

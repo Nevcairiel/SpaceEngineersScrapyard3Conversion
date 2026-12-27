@@ -1,39 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Trains on their track. Each set of track is a pool: pieces with parts of a train on them, and the
-  last one of each set is plain track. The rails run along the forward of every piece, so a line of
-  track goes straight ahead. The sets don't join each other, as their rails lie at different places.
-  The head of Vehicles.xml says how a Yaw turns a piece.
+  Trains on their track.
 
-  Every piece of a set has a slot that goes on with more of its plain track. The slot belongs to the
-  piece and not to the theme, as each set has to go on with its own. Only the station with benches, at
-  the end of this file, has none, as in the old mod.
+  Each set of track has its own pool. The last entry of the pool is plain track, and the others have
+  parts of a train on them. The rails run from back to front through every piece, so a line of track
+  goes straight ahead. The sets don't fit each other, as their rails lie at different places.
+
+  Every piece has a slot that continues it with more plain track of the same set. The slot is on the
+  piece and not in the theme, because each set needs its own track. Only the station with benches,
+  at the end of this file, has no such slot. The old mod didn't continue it either.
+
+  The comment at the top of Vehicles.xml explains Yaw.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    The plain track of each set once more, for the lines that go on from its pieces. It needs a second
-    structure under an Id of its own, without the slot: a line that led back to itself would never end.
-    The set keeps its plain piece as well, so that a place can start with one.
+    The plain track that continues a line, one structure for each set.
 
-    The engine sets each piece of a line on its own ground, so there is a step where the ground rises.
-    MaxHeightVariation says how much the ground may differ under one piece, and a step between two
-    pieces that touch is no larger than that. The first step can be higher, as the piece the line goes
-    on from has a limit of its own. A piece that finds rougher ground is left out and leaves a gap.
+    These are the same prefabs as the plain pieces in the pools below, but with an Id of their own
+    and without a slot. With the slot, each piece would start another line and it would never end.
+    The pools have the plain pieces too, so that a place can start with one.
 
-    0.5 m would look best, but then only one piece in six finds ground. So each set has as much as it
-    was seen to bear, and still about one in five of these pieces finds none. The rails of ballast 1 to 3 lie
-    dynamic on it, and a high step pushes them. Those of ballast 1 broke at 2 m, so it stays at 1 m.
-    Ballast 2 to 4 were tried with 2 m at most, and all was well. The bridges have nothing dynamic on
-    them, so they go to 4 m, the most that any piece here has. All this is for the pieces that a line
-    goes on with. The one it starts from has no track before it, and stands in the pools below with a
-    limit of its own: 4 m, or the 2 m of the profile for the sets that found enough places with it,
-    ballast 1, ballast 4 and bridge 3.
+    MaxHeightVariation decides two things here. Each piece of a line stands on its own ground, so
+    there are steps where the ground rises.
 
-    A line stands its pieces footprint to footprint. The Footprint is the box around all blocks unless a
-    structure has its own. On ballast 1 to 3 the ballast sticks out beyond the ends of the rails.
-    So these three have a Footprint that is only as long as the rails, which is its z. Then the rails
-    meet, and the ballast of one piece lies in that of the next.
+    - How high a step can be: a step between two of these pieces is never higher than their
+      MaxHeightVariation. Only the first step of a line can be higher, as the piece before it has
+      its own limit. So on very rough ground a high first step can still push the rails.
+    - How often a piece finds a place: a piece on rougher ground is left out and leaves a gap.
+
+    0.5 m would look best, but then only one piece in six finds a place. So each set has a larger
+    limit, as much as its track can take. Even so, about one in five pieces finds no place.
+
+    - Ballast 1 has 1 m. The rails on ballast 1 to 3 are not static, and a high step pushes them.
+      Those of ballast 1 broke at 2 m.
+    - Ballast 2 to 4 have 2 m. They were tested with steps up to that height, and nothing broke.
+    - The bridges have 4 m, the most that any piece in this mod has. Nothing on this plain track can
+      be pushed.
+
+    The pieces that a line starts from have limits of their own, as there is no track before them.
+    They are in the pools below. Ballast 1, ballast 4 and bridge 3 have the 2 m of the profile, as
+    they found enough places with it. The others have 4 m.
+  -->
+  <!--
+    The Footprint decides how closely the pieces of a line stand together, as each one starts where
+    the Footprint of the one before it ends. Normally it is the box around all blocks. On ballast 1
+    to 3 the ballast sticks out beyond the ends of the rails, which would leave holes between the
+    rails. So these three have a Footprint that is only as long as the rails. Then the rails meet,
+    and the ballast of the two pieces overlaps. The length is the distance between the z of Min and
+    the z of Max, for example 20 m on ballast 1.
   -->
   <Structure Id="RailTrack1" Prefab="(NPC-SY) Rail Ballast 1D" GroundOffset="-3.68"
              Profile="Building" MaxHeightVariation="1">
@@ -48,7 +63,7 @@
     <Footprint><Min x="-8.75" y="0" z="-12.66" /><Max x="8.75" y="5.6" z="11.84" /></Footprint>
   </Structure>
 
-  <!-- These end where their rails do, so they need no Footprint. -->
+  <!-- On these the rails go up to the end of the piece, so they need no Footprint. -->
   <Structure Id="RailTrack4" Prefab="(NPC-SY) Rail Ballast 4C" GroundOffset="-10.38"
              Profile="Building" MaxHeightVariation="2" />
   <Structure Id="BridgeTrack1" Prefab="(NPC-SY) Rail Bridge 1C" Yaw="90" GroundOffset="-8.94"
@@ -59,8 +74,7 @@
              Profile="Building" MaxHeightVariation="4" />
 
   <!--
-    Track on ballast, set 1. They all stand 3.68 m deep, so that a line of them has no steps on
-    level ground.
+    Track on ballast, set 1. All pieces stand 3.68 m deep, so a line has no steps on level ground.
   -->
   <Pool Id="RailBallast1" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Ballast 1A" GroundOffset="-3.68">
@@ -78,9 +92,10 @@
   </Pool>
 
   <!--
-    Track on ballast, set 2. A quarter turn brings the rails along the forward. The rails are 4.54 m
-    over the bottom, so the ground under it may differ by more than the 2 m of the profile. They all
-    stand 3.82 m deep, so that a line of them has no steps on level ground.
+    Track on ballast, set 2. Yaw 90 turns the pieces so that the rails run from back to front.
+
+    The rails are 4.54 m above the bottom. So the ground may differ by 4 m, more than the 2 m of the
+    profile. All pieces stand 3.82 m deep, so a line has no steps on level ground.
   -->
   <Pool Id="RailBallast2" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Ballast 2A" Yaw="90" GroundOffset="-3.82" MaxHeightVariation="4">
@@ -98,10 +113,11 @@
   </Pool>
 
   <!--
-    Track on ballast, set 3. A quarter turn brings the rails along the forward. The rails are 4.59 m
-    over the bottom, so the ground under it may differ by more than the 2 m of the profile. They all
-    stand 3.73 m deep, so that a line of them has no steps on level ground. The old mod had Rail
-    Ballast 3A at 3.43 m, Rail Ballast 3C at 3.43 m and Rail Ballast 3D at 3.43 m.
+    Track on ballast, set 3. Yaw 90 turns the pieces so that the rails run from back to front.
+
+    The rails are 4.59 m above the bottom. So the ground may differ by 4 m, more than the 2 m of the
+    profile. All pieces stand 3.73 m deep, so a line has no steps on level ground. In the old mod
+    Rail Ballast 3A, 3C and 3D stood 3.43 m deep.
   -->
   <Pool Id="RailBallast3" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Ballast 3A" Yaw="90" GroundOffset="-3.73" MaxHeightVariation="4">
@@ -119,8 +135,7 @@
   </Pool>
 
   <!--
-    Track on ballast, set 4. They all stand 10.38 m deep, so that a line of them has no steps on
-    level ground.
+    Track on ballast, set 4. All pieces stand 10.38 m deep, so a line has no steps on level ground.
   -->
   <Pool Id="RailBallast4" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Ballast 4A" GroundOffset="-10.38">
@@ -135,13 +150,15 @@
   </Pool>
 
   <!--
-    Track on a bridge, set 1. A quarter turn brings the rails along the forward. The lowest part of
-    a train is 9.64 m over the bottom, so the ground under it may differ by more than the 2 m of the
-    profile. They all stand 8.94 m deep, so that a line of them has no steps on level ground.
+    Track on a bridge, set 1. Yaw 90 turns the pieces so that the rails run from back to front.
 
-    The dynamic wrecks on 1A and 1B hang over one side, so the middle of their box is not that of the
-    track. Pivot moves it there: 0.3 m to the right for the one, 0.19 m to the left for the other. Else
-    the track that goes on from them would lie beside their own.
+    The lowest part of a train is 9.64 m above the bottom. So the ground may differ by 4 m, more
+    than the 2 m of the profile. All pieces stand 8.94 m deep, so a line has no steps on level
+    ground.
+
+    On 1A and 1B some wrecks hang over one side. So the middle of the whole piece is not the middle
+    of its track, and a line would continue beside the track. Pivot moves the middle back to the
+    track: 0.3 m to the right on 1A, 0.19 m to the left on 1B.
   -->
   <Pool Id="RailBridge1" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Bridge 1A" Yaw="90" GroundOffset="-8.94" MaxHeightVariation="4">
@@ -158,9 +175,11 @@
   </Pool>
 
   <!--
-    Track on a bridge, set 2. The lowest part of a train is 22.11 m over the bottom, so the ground
-    under it may differ by more than the 2 m of the profile. They all stand 8.9 m deep, so that a
-    line of them has no steps on level ground.
+    Track on a bridge, set 2.
+
+    The lowest part of a train is 22.11 m above the bottom. So the ground may differ by 4 m, more
+    than the 2 m of the profile. All pieces stand 8.9 m deep, so a line has no steps on level
+    ground.
   -->
   <Pool Id="RailBridge2" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Bridge 2A" GroundOffset="-8.9" MaxHeightVariation="4">
@@ -175,8 +194,8 @@
   </Pool>
 
   <!--
-    Track on a bridge, set 3. They all stand 9.29 m deep, so that a line of them has no steps on
-    level ground. The old mod had Rail Bridge 3B at 8.72 m and Rail Bridge 3C at 8.29 m.
+    Track on a bridge, set 3. All pieces stand 9.29 m deep, so a line has no steps on level ground.
+    In the old mod Rail Bridge 3B stood 8.72 m deep and Rail Bridge 3C 8.29 m.
   -->
   <Pool Id="RailBridge3" Profile="Building">
     <Entry Prefab="(NPC-SY) Rail Bridge 3A" GroundOffset="-9.29">
@@ -191,8 +210,10 @@
   </Pool>
 
   <!--
-    A station with benches at the track. A quarter turn brings the rails along the forward. The
-    rails are 4.63 m over the bottom, so the ground under it may differ by more than the 2 m of the
+    A station with benches beside the track. Yaw 90 turns the pieces so that the rails run from back
+    to front.
+
+    The rails are 4.63 m above the bottom. So the ground may differ by 4 m, more than the 2 m of the
     profile.
   -->
   <Pool Id="RailBenches" Profile="Building">
@@ -203,9 +224,12 @@
   </Pool>
 
   <!--
-    Any of them, as the anchor of a place. An entry can name another pool: the set is picked first,
-    then a piece of it. The old list names the benches four times and each set once, so they come in
-    4 of 11 cases. Each has a Weight, or it would weigh what its pieces weigh together.
+    All track, for the anchor of the theme. The entries name other pools: first a set is picked,
+    then a piece of that set.
+
+    The old list named the benches four times and each set once. So the benches come in 4 of 11
+    cases. Each entry needs its Weight. Without it, a set would weigh as much as all its pieces
+    together.
   -->
   <Pool Id="Trains">
     <Entry Ref="RailBallast1" Weight="1" />

@@ -1,20 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  What crosses the country in a line. A theme is one kind of place: an anchor, which decides where the
-  place is, and slots, which say what stands around it. The pieces are in Structures.
+  Things that cross the country in a line: pipelines and power lines.
 
-  The slots ask for their pieces in the order they are written. One that finds no even and free ground
-  is left out, and the rest of the place stands. The anchor is always there. The distances are not
-  those of the old mod, which measured from middle to middle, and the engine does from edge to edge.
-  They only keep what was meant: beside it, near or further out.
+  What a theme is: one kind of place. The anchor decides where the place is, and it is always there.
+  The slots say what stands around it. The pieces themselves are in the folder Structures.
+
+  The slots are filled in the order they are written. A piece that finds no free and even ground is
+  left out, and the rest of the place still comes.
+
+  The distances can't be compared with the old mod. It measured from middle to middle, and the
+  engine measures from edge to edge. So the numbers are new. But what stood beside the anchor, near
+  it or further out in the old mod still does.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    A pipeline, with a gap here and there. Every pipe the place can start with goes on by itself, in a slot of the
-    piece (Structures/Roads.xml). The old mod scattered up to two pipes in all, each at 38 %, so often
-    there was none. Further out lies a bit of another pipe. It faces any way, as in the old mod, and
-    is not meant to follow the line.
+    A pipeline with some gaps. The theme only picks the first pipe. That pipe has a slot that
+    continues the line, in Structures/Roads.xml. The old mod had no line. It scattered up to two
+    pipes, each with a chance of 38 %, so often none of the two came.
+
+    40 to 120 m from the first pipe lies a piece of another pipe. It faces any way, as in the old
+    mod. It isn't meant to follow the line.
   -->
   <Theme Id="Pipeline">
     <Anchor Ref="Pipes" />
@@ -23,23 +29,28 @@
   </Theme>
 
   <!--
-    A power line with an aircraft that came down beside it. The old mod scattered three pylons. Here
-    they stand in a row, three to five of them, as the anchor itself is a Line: the first pylon stands
-    where the place is, facing any way, and the others follow straight ahead of it. Gap is the open
-    ground from one pylon to the next.
+    A power line, and an aircraft that crashed beside it.
+
+    The old mod scattered three pylons. Here three to five of them stand in a row, because the
+    anchor itself is a Line. The first pylon stands in the middle of the place and faces any way.
+    The others follow straight ahead of it. Gap is the open ground between two pylons.
   -->
   <Theme Id="PowerLine">
     <Anchor Ref="Pylons" Count="3-5"><Line Gap="60-90" /></Anchor>
     <!--
-      The marker that players see from afar until somebody has been there, if the world has signals switched
-      on. They are off by default. Five themes of this mod have a Label and a Colour of their own. All
-      others show as "Salvage" in amber, which is what the engine takes for a theme without a Signal.
+      Signal is a marker that players see from far away until somebody has visited the place. It
+      only shows if signals are switched on in the world. They are off by default.
+
+      Five themes of this mod have their own Label and Colour. The others have no Signal, so the
+      engine shows them as "Salvage" in amber.
     -->
     <Signal Label="Dead power line" Colour="#F2E04B" />
     <!--
-      Scatter picks a spot in a ring. Its Distance is the open ground between the piece and the first
-      pylon, edge to edge. Aircraft need air to have flown, so without an atmosphere this slot stays
-      empty and the rest of the place comes all the same.
+      Scatter picks a spot in a ring around the first pylon. Distance is the open ground between the
+      two, from edge to edge.
+
+      An aircraft needs air to fly. So without an atmosphere this slot stays empty, and the rest of
+      the place still comes.
     -->
     <Slot Ref="Aircraft">
       <Conditions><Atmosphere>Required</Atmosphere></Conditions>

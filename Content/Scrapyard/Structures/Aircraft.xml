@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Crashed aircraft. The old mod dropped them from some metres up. The engine sets them down whole.
-  The head of Vehicles.xml says how a Yaw turns a piece.
+  Crashed aircraft. The old mod dropped them from a few metres up. The engine sets them down in one
+  piece.
+
+  The comment at the top of Vehicles.xml explains Yaw.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <Pool Id="Aircraft" Profile="Loose">
-    <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
+    <!-- In the old mod its cargo containers held a few items. Here they hold only loot. -->
     <Entry Prefab="(NPC-SY) Danger's Own #01" />
-    <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
+    <!-- In the old mod its cargo containers held a few items. Here they hold only loot. -->
     <Entry Prefab="(NPC-SY) Danger's Own #02" />
     <!--
-      The old mod had it facing sideways. Its cargo containers held a few items in the old mod. Here
-      only the loot is in them.
+      It faced sideways in the old mod. Its cargo containers held a few items there. Here they hold
+      only loot.
     -->
     <Entry Prefab="(NPC-SY) FlyBy Knight #01" Yaw="-90" />
     <Entry Prefab="(NPC-SY) FlyBy Knight #02" />
@@ -24,7 +26,7 @@
     <Entry Prefab="(NPC-SY) WRK-47 Rusty NooK #01" />
     <Entry Prefab="(NPC-SY) WRK-47 Rusty NooK #02" />
     <Entry Prefab="(NPC-SY) WRK-64 Rusty Crane #01" />
-    <!-- The old mod had it facing sideways. -->
+    <!-- It faced sideways in the old mod. -->
     <Entry Prefab="(NPC-SY) WRK-64 Rusty Crane #02" Yaw="90" />
     <Entry Prefab="(NPC-SY) Rusty Beeriev Plane 01" />
     <Entry Prefab="(NPC-SY) Rusty Beeriev Plane 02" />

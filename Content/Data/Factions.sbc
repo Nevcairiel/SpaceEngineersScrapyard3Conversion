@@ -1,9 +1,17 @@
 <?xml version="1.0"?>
 <Definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
   <Factions>
-    <!-- IsDefault: the game creates the faction in every world that loads this mod, also in an existing save. -->
-    <!-- StaticReputation with StartingReputation -1500: hostile to every player, and it stays so. -->
-    <!-- Type None, as the game's own factions of this kind have it: with neither Type nor StaticReputation, new players are neutral until the world is saved and loaded again. -->
+    <!--
+      IsDefault: the game creates the faction in every world that loads this mod, also in existing
+      saves.
+    -->
+    <!--
+      StartingReputation -1500 makes it hostile to every player. StaticReputation keeps it that way.
+    -->
+    <!--
+      Type None: some of the game's own factions have it too. If Type and StaticReputation were both
+      missing, new players would be neutral until the world is saved and loaded again.
+    -->
     <Faction Tag="SCRAP" Founder="Haircut">
       <Id>
         <TypeId>MyObjectBuilder_FactionDefinition</TypeId>

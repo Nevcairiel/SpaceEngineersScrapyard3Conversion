@@ -1,31 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Places with large buildings. The slots of a theme are filled in the order they are written, and each
-  piece takes ground from those after it. So the largest come first here. One that finds no room is left
-  out, and the rest of the place stands. The head of Lines.xml says what a theme is.
+  Places with large buildings.
+
+  The slots are filled in the order they are written, and each piece takes up ground that later ones
+  can't use. So the largest pieces come first here. A piece that finds no room is left out, and the
+  rest of the place still comes.
+
+  The comment at the top of Lines.xml explains what a theme is.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    A works: a building with five more around it, a dumpster and sometimes a wreck, as in the old mod.
-    The pylons are a Line that passes by, where the old mod scattered two of them. New is the warehouse.
-    The old mod named a list for it that it didn't have, so none ever came. Its 50 % are chosen anew.
+    A works: a building with five more around it, a dumpster and sometimes a wreck, as in the old
+    mod.
+
+    The old mod also scattered two pylons. Here a power line passes the place.
+
+    The warehouse is new. The old mod named a list for it, but that list didn't exist, so no
+    warehouse ever came. The chance of 50 % was chosen for this mod.
   -->
   <Theme Id="Industrial">
     <Anchor Ref="Industrial" />
     <Slot Ref="Warehouses" Chance="0.5"><Scatter Distance="15-40" /></Slot>
-    <!-- Spacing is the open ground to every other piece. 5 m leave a way between the buildings. -->
+    <!--
+      Spacing is the open ground to every other piece. 5 m leave a path between the buildings.
+    -->
     <Slot Ref="Industrial" Count="5" Spacing="5"><Scatter Distance="10-80" /></Slot>
     <Slot Ref="Pylons" Profile="PassingPowerLine" />
     <Slot Ref="Dumpsters"><Scatter Distance="5-15" /></Slot>
     <Slot Ref="RoadVehicles" Profile="RareVehicle" />
-    <!-- The PowerLine in Lines.xml says what a Signal is. -->
+    <!-- The theme PowerLine in Lines.xml explains Signal. -->
     <Signal Label="Derelict works" Colour="#8FB4C9" />
   </Theme>
 
   <!--
-    A warehouse with two buildings of a works, as in the old mod. That had one pylon, here a power line
-    passes.
+    A warehouse with two buildings of a works, as in the old mod. The old mod also had one pylon.
+    Here a power line passes the place.
   -->
   <Theme Id="Warehouse">
     <Anchor Ref="Warehouses" />
@@ -34,16 +44,26 @@
   </Theme>
 
   <!--
-    Offices, and sometimes a tower crane or an excavator of a building site, each by its own chance. The
-    old mod had up to five offices at 50 % each, so one place in 32 had none at all. Here the first is
-    the anchor, and always there. The excavators brought a car and a dumpster of their own, at offsets
-    made for a petrol station. That looked like a mistake and is gone.
+    Offices with a dumpster, and sometimes a wreck. A tower crane and an excavator from a building
+    site can come too, each with its own chance.
+
+    The old mod had up to five offices with a chance of 50 % each. So one place in 32 had no office
+    at all. Here the first office is the anchor, so there is always one.
+
+    In the old mod the excavator brought its own car and dumpster. Their offsets were made for a
+    petrol station, which looked like a mistake. They are left out here.
   -->
   <Theme Id="Office">
     <Anchor Ref="Offices" />
-    <!-- In the old lists the cranes had 7 parts of 47 and the excavators 6 of 26. The rest stood for none. -->
+    <!--
+      The chances of the crane and the excavator come from the old lists. The cranes had a weight of
+      7 of 47, and the excavators 6 of 26. The rest meant none.
+    -->
     <Slot Ref="TowerCranes" Chance="0.1489"><Scatter Distance="10-40" /></Slot>
-    <!-- Four picks, and each can come to nothing: see the pool MoreOffices. -->
+    <!--
+      This slot picks four times, and each pick can give nothing. The pool MoreOffices explains
+      this.
+    -->
     <Slot Ref="MoreOffices" Count="4" Spacing="5"><Scatter Distance="10-50" /></Slot>
     <Slot Ref="Excavators" Chance="0.2308"><Scatter Distance="5-20" /></Slot>
     <Slot Ref="Dumpsters"><Scatter Distance="5-15" /></Slot>
@@ -51,18 +71,23 @@
   </Theme>
 
   <!--
-    A hangar. The vehicle inside is a slot of the hangar. New is an aircraft on the apron: the old mod
-    named a list for it that it didn't have. It comes in 43.4 % of the places, which is 23
-    parts of 53: so often the old list for a second vehicle beside the first was meant to give one.
+    A hangar. The vehicle inside is a slot of the hangar.
+
+    The aircraft in front of it is new. The old mod named a list for it, but that list didn't exist.
+    So its chance is borrowed from the old list that put a second vehicle beside a wreck. There the
+    vehicles had a weight of 23 of 53, which is 43.4 %.
   -->
   <Theme Id="Hangar">
     <Anchor Ref="Hangars" />
     <Slot Ref="Aircraft" Chance="0.434">
       <Conditions><Atmosphere>Required</Atmosphere></Conditions>
       <!--
-        Pinned OnGround puts it on the terrain at an Offset from the middle of the hangar: 33 m ahead, as
-        -z is forward, where the hall is open. The hangar reaches 17.5 m that way and the longest aircraft
-        11.8 m from its own middle, which leaves 3.7 m between them. It faces as the hangar does, ready to leave.
+        Pinned with OnGround puts the aircraft on the terrain, at an Offset from the middle of the
+        hangar. It stands 33 m ahead, where the hall is open, and faces the same way as the hangar.
+        The z is negative because -z is forward.
+
+        Why 33 m: a hangar reaches 17.5 m forward from its middle, and the longest aircraft reaches
+        11.8 m back from its middle. That leaves 3.7 m between them.
       -->
       <Pinned OnGround="true"><Offset x="0" z="-33" /></Pinned>
     </Slot>

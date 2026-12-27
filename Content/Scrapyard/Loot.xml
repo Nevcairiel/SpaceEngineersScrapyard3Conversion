@@ -1,36 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  What is in the wrecks. A rule fills some of the blocks it names in a piece, as many as its Count
-  rolls, or all of them if there are fewer. Each gets what the container type gives, in the game's own
-  format (Data/ContainerTypes.sbc, a copy of the old mod's file). These are the rules of the old mod.
-  Blocks it named that stand in none of the prefabs are left out. So what a place holds comes from the
-  blocks that its prefabs have, and not from its theme.
+  What players find in the wrecks.
+
+  A rule names some kinds of blocks and a container type. In each piece it fills as many of these
+  blocks as its Count rolls. If there are fewer, it fills all of them. The container type says what
+  a block gets. The types are in the game's own format in Data/ContainerTypes.sbc, which is a copy
+  of the old mod's file.
+
+  So the loot of a place depends on the blocks in its prefabs, not on its theme.
+
+  The rules are those of the old mod. It also named blocks that none of the prefabs have. These are
+  left out.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
   <LootRules Id="BasicLoot">
     <!--
-      Food, tools, money, components, first aid, gas bottles and a pistol in lockers. New are the
-      Datapads: of the structures where this rule fills a locker, 15 % also get one in it, with a text
-      from Stories.xml. 14 structures have lockers: offices, petrol stations, a hangar, a
-      warehouse, and watchtowers with the houses among them
+      Lockers: food, tools, money, components, first aid, gas bottles and a pistol.
+
+      The Datapads are new. In 15 % of the structures where this rule fills lockers, one of these
+      lockers also gets a datapad with a text from Stories.xml.
+
+      14 structures have lockers: offices, petrol stations, a hangar, a warehouse, and some of the
+      watchtowers and the houses in their pool.
     -->
     <Rule Container="(NPC-SY)Locker-LootContainer" Count="0-8">
       <Block Type="CargoContainer" Subtype="LargeBlockLockers" />
       <Datapads From="LeftBehind" Chance="0.15" />
     </Rule>
     <!--
-      Weapons, ammunition and tools. The old mod misspelled the weapon rack, so it filled none. The
-      small racks on some vehicles were in no rule and stay empty
+      Weapon racks and locker room corners: weapons, ammunition and tools.
+
+      The old mod misspelled the name of the weapon rack, so its racks stayed empty. Here they are
+      filled. Some vehicles have small weapon racks. The old mod had no rule for them, so they stay
+      empty here too.
     -->
     <Rule Container="(NPC-SY)Armory-LootContainer" Count="0-8">
       <Block Type="CargoContainer" Subtype="LargeBlockLockerRoomCorner" />
       <Block Type="CargoContainer" Subtype="LargeBlockWeaponRack" />
     </Rule>
     <!--
-      Components, food and ammunition. The Freight blocks look like decoration but hold something.
-      For ClearInventories in the manifest they are no cargo containers, so what a prefab has in
-      them stays. The same goes for the generators and cockpits below
+      Cargo: components, food and ammunition. The Freight blocks look like decoration, but they have
+      an inventory.
+
+      The manifest empties cargo containers before the loot is added. Freight blocks don't count as
+      cargo containers there, so they keep what the prefab has in them. The same is true for the
+      generators and cockpits below.
     -->
     <Rule Container="(NPC-SY)CargoContainer-LootContainer" Count="0-6">
       <Block Type="CargoContainer" Subtype="LargeBlockLargeIndustrialContainer" />
@@ -43,13 +58,14 @@
       <Block Type="CubeBlock" Subtype="Freight3" />
     </Rule>
     <!--
-      Ice in at least one oxygen generator, if there is any. Without a Subtype every generator
-      counts, also ones the old mod did not name. No prefab here has one of those
+      Ice in oxygen generators. The Count starts at 1, so at least one generator is filled if the
+      piece has any. There is no Subtype, so the rule is for every kind of generator. The old mod
+      named only some kinds, but the prefabs have no others.
     -->
     <Rule Container="(NPC-SY)O2H2-LootContainer" Count="1-8">
       <Block Type="OxygenGenerator" />
     </Rule>
-    <!-- Food, first aid and money that a driver left behind -->
+    <!-- Cockpits: food, first aid and money that a driver left behind. -->
     <Rule Container="(NPC-SY)Cockpit-LootContainer" Count="0-8">
       <Block Type="Cockpit" Subtype="SmallBlockCockpit" />
       <Block Type="Cockpit" Subtype="DBSmallBlockFighterCockpit" />

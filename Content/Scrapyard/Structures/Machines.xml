@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Machines of a building site, and dumpsters. -->
+<!-- Machines from a building site, and dumpsters. -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    The jib is at least 7.5 m over the bottom, so the ground under it may differ by more than the 2
-    m of the profile.
+    Tower cranes. The jib is at least 7.5 m above the bottom. So the cranes can stand on ground that
+    differs by 4 m, more than the 2 m of the profile.
   -->
   <Pool Id="TowerCranes" Profile="Building">
     <Entry Prefab="(NPC-SY) Tower Crane #01" Weight="4" GroundOffset="-3.05" MaxHeightVariation="4" />

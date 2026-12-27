@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sheds and outhouses, which stand beside something larger. -->
+<!-- Sheds and outhouses. They stand beside something larger. -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    Beside other buildings a shed is meant to stand in 21 % of the cases only. That chance belongs
-    to the slot.
+    A shed stands beside other buildings in only 21 % of the cases. That chance is not in this pool.
+    It is in the slot profile MaybeShed in the manifest.
   -->
   <Pool Id="Sheds" Profile="Building">
     <Entry Prefab="(NPC-SY) Shed Long #01" GroundOffset="-2.28" />
@@ -14,7 +14,7 @@
     <Entry Prefab="(NPC-SY) Shed Long #05" GroundOffset="-2.28" />
     <Entry Prefab="(NPC-SY) Shed Long #06" GroundOffset="-1.93" />
     <Entry Prefab="(NPC-SY) Shed Long #07" GroundOffset="-1.93" />
-    <!-- It has more than one Remote Control. They all go. -->
+    <!-- The prefab has more than one Remote Control. All of them are removed. -->
     <Entry Prefab="(NPC-SY) Shed Long #08" GroundOffset="-2.43" />
     <Entry Prefab="(NPC-SY) Shed Long #09" GroundOffset="-2.14" />
     <Entry Prefab="(NPC-SY) Shed Wide #01" GroundOffset="-2.34" />

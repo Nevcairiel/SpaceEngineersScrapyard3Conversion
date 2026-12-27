@@ -1,68 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The large buildings. Each kind is a pool, and the themes use most of them as the anchor of a
-  place.
+  The large buildings. Each kind has its own pool. Most of these pools are the anchor of a theme.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    Wide halls with a vehicle in each. Pinned sets a piece down at an Offset from the middle of its
-    parent's bottom: x is to the right, y up and z to the back. The floor is 2.5 m over the bottom.
-    Each vehicle stands in the middle of the largest rectangle of level floor with nothing within
-    7.5 m over it. The old mod dropped them at one offset from the Remote Control in all seven.
+    Hangars, each with a vehicle inside.
 
-    A vehicle was driven in or backed in: with two numbers in Yaw each one draws one of them, both as
-    likely. 0 faces as the hangar does and 180 the other way. Poses="false" has them stand as built.
-    None of them has a Pose now, but one that gets some must not lie on its side in here.
+    Pinned puts the vehicle at an Offset from the middle of the hangar's bottom: x is to the right,
+    y is up and z is to the back. The floor is 2.5 m above the bottom, so y is 2.5.
+
+    Each vehicle stands in the middle of the largest free rectangle of level floor. Free means that
+    nothing is less than 7.5 m above it. The comment in each slot gives its size. The old mod used
+    the same offset in all seven hangars, although their free floor is not at the same place.
+
+    Yaw has two numbers, and each vehicle gets one of them. Both are equally likely. With 0 it faces
+    the same way as the hangar, with 180 the other way. So it was either backed in or driven in.
+
+    With Poses="false" the vehicle always stands as it was built. None of these vehicles has a Pose
+    now. If one gets some later, it still won't lie on its side in here.
   -->
   <Pool Id="Hangars" Profile="Building">
     <Entry Prefab="(NPC-SY) Hangar #01" GroundOffset="-1.25">
-      <!-- Free: 12.5 by 22.5 m, 7.5 m high. -->
+      <!-- Free floor: 12.5 by 22.5 m, 7.5 m high. -->
       <Slot Ref="ParkedVehicles" Poses="false">
         <Pinned Yaw="0 180"><Offset x="-1.25" y="2.5" z="1.25" /></Pinned>
       </Slot>
     </Entry>
     <Entry Prefab="(NPC-SY) Hangar #02" GroundOffset="-1.12">
-      <!-- Free: 5 by 15 m, 7.5 m high. -->
+      <!-- Free floor: 5 by 15 m, 7.5 m high. -->
       <Slot Ref="ParkedVehicles" Poses="false">
         <Pinned Yaw="0 180"><Offset x="7.5" y="2.5" z="0" /></Pinned>
       </Slot>
     </Entry>
     <Entry Prefab="(NPC-SY) Hangar #03" GroundOffset="-1.25">
-      <!-- Free: 5 by 10 m, 7.5 m high. -->
+      <!-- Free floor: 5 by 10 m, 7.5 m high. -->
       <Slot Ref="ParkedVehicles" Poses="false">
         <Pinned Yaw="0 180"><Offset x="0" y="2.5" z="-2.5" /></Pinned>
       </Slot>
     </Entry>
-    <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
+    <!-- In the old mod its cargo containers held a few items. Here they hold only loot. -->
     <Entry Prefab="(NPC-SY) Hangar #04" GroundOffset="-1.92">
-      <!-- Free: 10 by 25 m, 7.5 m high. -->
+      <!-- Free floor: 10 by 25 m, 7.5 m high. -->
       <Slot Ref="ParkedVehicles" Poses="false">
         <Pinned Yaw="0 180"><Offset x="-2.5" y="2.5" z="0" /></Pinned>
       </Slot>
     </Entry>
     <Entry Prefab="(NPC-SY) Hangar #05" GroundOffset="-1.57">
-      <!-- Free: 12.5 by 15 m, 7.5 m high. -->
+      <!-- Free floor: 12.5 by 15 m, 7.5 m high. -->
       <Slot Ref="ParkedVehicles" Poses="false">
         <Pinned Yaw="0 180"><Offset x="-1.25" y="2.5" z="-2.5" /></Pinned>
       </Slot>
     </Entry>
     <Entry Prefab="(NPC-SY) Hangar #06" GroundOffset="-2.27">
-      <!-- Free: 15 by 10 m, 7.5 m high. -->
+      <!-- Free floor: 15 by 10 m, 7.5 m high. -->
       <Slot Ref="ParkedVehicles" Poses="false">
         <Pinned Yaw="0 180"><Offset x="-2.5" y="2.5" z="7.5" /></Pinned>
       </Slot>
     </Entry>
-    <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
+    <!-- In the old mod its cargo containers held a few items. Here they hold only loot. -->
     <Entry Prefab="(NPC-SY) Hangar #07" GroundOffset="-1.93">
-      <!-- Free: 10 by 25 m, 7.5 m high. -->
+      <!-- Free floor: 10 by 25 m, 7.5 m high. -->
       <Slot Ref="ParkedVehicles" Poses="false">
         <Pinned Yaw="0 180"><Offset x="-2.5" y="2.5" z="0" /></Pinned>
       </Slot>
     </Entry>
   </Pool>
 
-  <!-- Halls, towers, tanks and workshops of a works. -->
+  <!-- The buildings of a works: halls, towers, tanks and workshops. -->
   <Pool Id="Industrial" Profile="Building">
     <Entry Prefab="(NPC-SY) Basic Production Hall #01" GroundOffset="-2" />
     <Entry Prefab="(NPC-SY) Basic Production Hall #02" GroundOffset="-2.8" />
@@ -73,31 +78,33 @@
     <Entry Prefab="(NPC-SY) Industrial Tower #02" GroundOffset="-1.69" />
     <Entry Prefab="(NPC-SY) Industrial Tower #03" GroundOffset="-1.02" />
     <!--
-      The floor is 5 m over the bottom, so the ground under it may differ by more than the 2 m of
-      the profile.
+      Its floor is 5 m above its bottom. So it can stand on ground that differs by 4 m, more than
+      the 2 m of the profile.
     -->
     <Entry Prefab="(NPC-SY) Industrial Tower #04" GroundOffset="-2.51" MaxHeightVariation="4" />
     <Entry Prefab="(NPC-SY) Industrial Tower #05" />
     <Entry Prefab="(NPC-SY) Industrial Tower #06" />
     <Entry Prefab="(NPC-SY) Small Junkpile #01" />
     <Entry Prefab="(NPC-SY) Small Junkpile #02" />
-    <!-- It has more than one Remote Control. They all go. -->
+    <!-- The prefab has more than one Remote Control. All of them are removed. -->
     <Entry Prefab="(NPC-SY) Workshop #01" />
     <Entry Prefab="(NPC-SY) Workshop #02" />
     <Entry Prefab="(NPC-SY) Coal Mine Winder 01" GroundOffset="-1.58" />
     <Entry Prefab="(NPC-SY) Coal Mine Winder 02" GroundOffset="-1.3" />
     <!--
-      The floor is 5 m over the bottom, so the ground under it may differ by more than the 2 m of
-      the profile.
+      Its floor is 5 m above its bottom. So it can stand on ground that differs by 4 m, more than
+      the 2 m of the profile.
     -->
     <Entry Prefab="(NPC-SY) Garage 01" GroundOffset="-1.13" MaxHeightVariation="4" />
   </Pool>
 
-  <!-- As wide as the hangars. -->
+  <!-- Warehouses. They are as wide as the hangars. -->
   <Pool Id="Warehouses" Profile="Building">
     <!--
-      Set 2 m deep in place of the old 2.41 m, or the small grids in it, 2.09 m over its bottom,
-      would end up in the ground. It has more than one Remote Control. They all go.
+      It stands 2 m deep, not 2.41 m as in the old mod. The small grids inside start 2.09 m above
+      its bottom. Any deeper, they would be in the ground.
+
+      The prefab has more than one Remote Control. All of them are removed.
     -->
     <Entry Prefab="(NPC-SY) Warehouse #01" GroundOffset="-2" />
     <Entry Prefab="(NPC-SY) Warehouse #02" GroundOffset="-0.94" />
@@ -108,7 +115,10 @@
     <Entry Prefab="(NPC-SY) Warehouse #04" GroundOffset="-0.94" />
   </Pool>
 
-  <!-- Half of the old list stood for no office. That is in the pool below, as an anchor can't be nothing. -->
+  <!--
+    Offices. Half of the weight in the old list meant no office. This pool is used as an anchor, and
+    an anchor must always give a piece. So the empty half is in the pool MoreOffices below.
+  -->
   <Pool Id="Offices" Profile="Building">
     <Entry Prefab="(NPC-SY) Office #01" GroundOffset="-1.62" />
     <Entry Prefab="(NPC-SY) Office #02" GroundOffset="-1.44" />
@@ -118,28 +128,38 @@
   </Pool>
 
   <!--
-    An office or nothing, one as likely as the other. A slot with a Count of 4 picks from it four times,
-    so each of the four has a chance of its own. A Chance on the slot would be asked once for all four,
-    and a Count of 0-4 would make every number of offices as likely.
+    An office or nothing, both equally likely.
+
+    The slot in the theme has a Count of 4, so it picks from this pool four times. Each pick has its
+    own chance to be an office. Other ways would not do the same: a Chance on the slot would be
+    rolled once for all four, and a Count of 0-4 would make every number of offices equally likely.
   -->
   <Pool Id="MoreOffices" NothingWeight="1">
-    <!-- Without a Weight the pool would weigh as much as its five offices. -->
+    <!--
+      Weight 1 is needed here. Without it, the entry would weigh as much as all five offices
+      together.
+    -->
     <Entry Ref="Offices" Weight="1" />
   </Pool>
 
   <!--
-    Each has a vehicle under its canopy and a dumpster outside. The vehicle came from one side or the
-    other and stands on its wheels, as in the hangars. In the old mod it stood 6 m outside the wall
-    and the dumpster in the building.
+    Petrol stations, each with a vehicle under the canopy and a dumpster outside.
+
+    The vehicle can face either way and always stands on its wheels, as in the hangars. In the old
+    mod the vehicle stood 6 m outside the wall, and the dumpster was inside the building.
   -->
   <Pool Id="ServiceStations" Profile="Building">
     <Entry Prefab="(NPC-SY) Service Station #01" GroundOffset="-1.8">
-      <!-- Free: 5 by 7.5 m, 2.5 m high. Only the vehicles of this pool are small enough. -->
+      <!--
+        Free floor: 5 by 7.5 m, 2.5 m high. Only the vehicles in the pool SmallDeckVehicles are
+        small enough.
+      -->
       <Slot Ref="SmallDeckVehicles" Poses="false">
         <Pinned Yaw="0 180"><Offset x="-6.25" y="2.5" z="-1.25" /></Pinned>
       </Slot>
       <!--
-        OnGround sets it on the terrain, on the side away from the lane, so it needs no height.
+        OnGround puts the dumpster on the terrain, so the Offset has no height. It stands on the
+        other side of the station than the vehicle.
       -->
       <Slot Ref="Dumpsters">
         <Pinned OnGround="true" Yaw="90"><Offset x="14" z="0" /></Pinned>
@@ -147,9 +167,11 @@
     </Entry>
     <Entry Prefab="(NPC-SY) Service Station #02" GroundOffset="-1.7">
       <!--
-        Free in the lane: 2.5 by 15 m, 2.5 m high. Freight and planters take the rest of its width. There
-        is more free floor in the shop, but no car belongs there. Only these two are narrow enough, so the
-        slot lists them itself.
+        Free floor in the lane: 2.5 by 15 m, 2.5 m high. Freight and planters take up the rest of
+        the width. The shop has more free floor, but a car doesn't belong there.
+
+        Only these two vehicles are narrow enough. So the slot lists them itself instead of naming a
+        pool.
       -->
       <Slot Poses="false">
         <Entry Ref="(NPC-SY) Rust and Ready #02" />
@@ -157,7 +179,8 @@
         <Pinned Yaw="0 180"><Offset x="-5" y="2.5" z="0" /></Pinned>
       </Slot>
       <!--
-        OnGround sets it on the terrain, on the side away from the lane, so it needs no height.
+        OnGround puts the dumpster on the terrain, so the Offset has no height. It stands on the
+        other side of the station than the vehicle.
       -->
       <Slot Ref="Dumpsters">
         <Pinned OnGround="true" Yaw="90"><Offset x="14" z="0" /></Pinned>
@@ -165,7 +188,7 @@
     </Entry>
   </Pool>
 
-  <!-- Watchtowers, and three lonely houses the old mod counted among them. -->
+  <!-- Watchtowers. The old mod also had three lone houses in this list, so they are here too. -->
   <Pool Id="Watchtowers" Profile="Building">
     <Entry Prefab="(NPC-SY) Watchtower #01" GroundOffset="-1.27" />
     <Entry Prefab="(NPC-SY) Watchtower #02" GroundOffset="-1.27" />

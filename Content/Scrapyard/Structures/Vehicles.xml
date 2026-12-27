@@ -1,86 +1,99 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Wrecked vehicles. None is static: they are set down whole and settle on the ground. The old mod
-  had long lists of vehicles that repeated each other. Here a larger pool holds a smaller one
-  instead.
+  Wrecked vehicles. None of them is static. They are set down in one piece and settle on the ground.
 
-  Which way a piece faces: left alone, the engine takes it from the cockpit or Remote Control in the
-  prefab, as the old mod did. Where that looks another way than the vehicle drives, a Yaw turns the
-  piece from there, in degrees, clockwise from above: 180 turns it round. Where the Remote
-  Controls of a piece disagree, Up and Forward name the two directions on the main grid's own axes
-  instead.
+  The old mod had long lists that repeated the same vehicles. Here a larger pool contains a smaller
+  one instead.
+
+  Which way a piece faces: the engine takes it from the cockpit or Remote Control in the prefab, as
+  the old mod did. In some prefabs that is not the way the vehicle drives. There are two ways to
+  correct it:
+
+  - Yaw says where the real front is. It counts from the front that the engine found, in degrees
+    clockwise as seen from above. 180 means that the front is at the back. The comments below say
+    how such a vehicle faced in the old mod.
+  - Up and Forward name the two directions on the axes of the main grid. They are for a piece whose
+    Remote Controls face different ways.
 -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    The smallest cars, which fit the lane of a service station too: 5 by 7.5 m, and 2.5 m high. A piece is
-    written once, in one pool. Whatever else wants it refers to that pool, or to the piece by its name.
+    The smallest cars, up to 5 by 7.5 m and 2.5 m high. They also fit under the canopy of Service
+    Station #01.
+
+    Each piece is written only once, in one pool. Other pools and slots refer to that pool, or to
+    the piece by its name.
   -->
   <Pool Id="SmallDeckVehicles" Profile="Loose">
     <!--
-      The old mod had it facing sideways. Its cargo containers held a few items in the old mod. Here
-      only the loot is in them.
+      It faced sideways in the old mod. Its cargo containers held a few items there. Here they hold
+      only loot.
     -->
     <Entry Prefab="(NPC-SY) Rust and Ready #01" Yaw="-90" />
-    <!-- The old mod had it facing sideways. -->
+    <!-- It faced sideways in the old mod. -->
     <Entry Prefab="(NPC-SY) Rust and Ready #02" Yaw="-90" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Rust and Ready #03" Yaw="180" />
     <Entry Prefab="(NPC-SY) Rust and Ready #04" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Tom Cruiser #01" Yaw="180" />
   </Pool>
 
   <!--
-    Those that fit any place on the deck of a highway: 5 by 10 m, and 5 m high. The Skudas are
-    rarer. A pool in a pool has no Weight here. It then weighs what its entries weigh together, so each
-    piece comes as often as if it stood in this list.
+    Vehicles that fit on the deck of a highway, up to 5 by 10 m and 5 m high. The Skudas are rarer
+    than the others.
+
+    The first entry names a pool and has no Weight. So it weighs as much as all pieces of that pool
+    together. Each of them then comes as often as if it stood in this list itself.
   -->
   <Pool Id="DeckVehicles" Profile="Loose">
     <Entry Ref="SmallDeckVehicles" />
     <Entry Prefab="(NPC-SY) Red Jalopy #01" />
-    <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
+    <!-- In the old mod its cargo containers held a few items. Here they hold only loot. -->
     <Entry Prefab="(NPC-SY) Red Jalopy #02" />
     <Entry Prefab="(NPC-SY) Red Jalopy #03" />
-    <!-- Its cargo containers held a few items in the old mod. Here only the loot is in them. -->
+    <!-- In the old mod its cargo containers held a few items. Here they hold only loot. -->
     <Entry Prefab="(NPC-SY) Red Jalopy #04" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) KCLang Truck #01" Yaw="180" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) KCLang Truck #02" Yaw="180" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) KCLang Truck #03" Yaw="180" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Rush Jeep #01" Yaw="180" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Skuda #01" Weight="0.5" Yaw="180" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Skuda #02" Weight="0.5" Yaw="180" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Skuda #03" Weight="0.5" Yaw="180" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Tom Cruiser #02" Yaw="180" />
     <Entry Prefab="(NPC-SY) Tom Cruiser #03" />
   </Pool>
 
-  <!-- For the hangars: those above, and two that are too large for the deck of a highway. -->
+  <!--
+    Vehicles for the hangars: all of the above, and two that are too high for the deck of a highway.
+  -->
   <Pool Id="ParkedVehicles" Profile="Loose">
     <Entry Ref="DeckVehicles" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Antonio Vanderas #01" Yaw="180" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Antonio Vanderas #02" Yaw="180" />
   </Pool>
 
   <!--
-    For the roads and for the military. The profile has the ways they can lie: one of two stands on its
-    wheels, and the other lies on its right or left side.
+    Flatliners, for the civilian and the military vehicles. The profile MayTip says how they can
+    lie: half of them stand on their wheels, the others lie on their right or left side. Only
+    Flatliner #02 always lies the same way.
   -->
   <Pool Id="Flatliners" Profile="MayTip">
     <Entry Prefab="(NPC-SY) Flatliner #01" />
     <!--
-      Built lying on its side, as its author meant it to. A Pose of its own takes the place of all
-      those of the profile, and one without a turn leaves the piece as it was built.
+      This one was built lying on its side, as its author meant it to. It has its own Pose, which
+      replaces all poses of the profile. This Pose has no angle, so the piece stays as it was built.
     -->
     <Entry Prefab="(NPC-SY) Flatliner #02"><Pose /></Entry>
     <Entry Prefab="(NPC-SY) Flatliner #03" />
@@ -90,21 +103,22 @@
     <Entry Prefab="(NPC-SY) Flatliner #07" />
   </Pool>
 
-  <!-- What stands beside a road or a building: those above, and some more. -->
+  <!-- Vehicles beside a road or a building: all of the above, and one more. -->
   <Pool Id="RoadVehicles" Profile="Loose">
     <Entry Ref="ParkedVehicles" />
     <!--
-      The old mod had it facing backwards. Its cargo containers held a few items in the old mod.
-      Here only the loot is in them.
+      It faced backwards in the old mod. Its cargo containers held a few items there. Here they hold
+      only loot.
     -->
     <Entry Prefab="(NPC-SY) Antonio Vanderas #03" Yaw="180" />
-    <!-- The Weight is that of all seven together: each is half as common as most others here. -->
+    <!--
+      This is the Weight of all seven together. Each of them is half as common as most others here.
+    -->
     <Entry Ref="Flatliners" Weight="3.5" />
   </Pool>
 
   <!--
-    All civilian vehicles, in the same way: those above, and bikes, buses and other odd ones, which
-    are rarer.
+    All civilian vehicles: all of the above, and bikes, buses and other odd ones, which are rarer.
   -->
   <Pool Id="CivilianVehicles" Profile="Loose">
     <Entry Ref="RoadVehicles" />
@@ -121,27 +135,29 @@
     <Entry Prefab="(NPC-SY) Cool Bus #03" Weight="0.5" />
   </Pool>
 
-  <!-- Buggies, pickups and other military cars. The Flatliners are in here too. -->
+  <!-- Military buggies, pickups and cars. The Flatliners are in here too. -->
   <Pool Id="MilitaryVehicles" Profile="Loose">
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Beetle #01" Yaw="180" />
     <Entry Prefab="(NPC-SY) Locust Recon Buggy #01" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) Locust Recon Buggy #02" Yaw="180" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) M8 Collie Pickup #01" Yaw="180" />
     <Entry Prefab="(NPC-SY) M8 Collie Pickup #02" />
-    <!-- The old mod had it facing backwards. -->
+    <!-- It faced backwards in the old mod. -->
     <Entry Prefab="(NPC-SY) M8 Collie Pickup #03" Yaw="180" />
     <!--
-      Its two Remote Controls look opposite ways, and nothing says which one counts. This is the way
-      of the first, and of the cockpit. It has more than one Remote Control. They all go.
+      Its two Remote Controls face opposite ways. Up and Forward follow the first one, as the
+      cockpit faces that way too. Both Remote Controls are removed.
     -->
     <Entry Prefab="(NPC-SY) Scav #01">
       <Up x="0" y="1" z="0" />
       <Forward x="0" y="0" z="-1" />
     </Entry>
-    <!-- The Weight is that of all seven together: each is half as common as most others here. -->
+    <!--
+      This is the Weight of all seven together. Each of them is half as common as most others here.
+    -->
     <Entry Ref="Flatliners" Weight="3.5" />
   </Pool>
 </ScrapyardContent>

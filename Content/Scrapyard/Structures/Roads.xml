@@ -1,31 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- What runs along a road or across the country: highway, pipeline and power line. -->
+<!-- Things along a road or across the country: highways, pipelines, power lines and billboards. -->
 <ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:noNamespaceSchemaLocation="../Scrapyard.xsd">
   <!--
-    Broken bits of a raised road. Their ends don't match, so they stand alone. Two vehicles stand on
-    each deck, 10 m over the bottom. The deck is dented, by more than a metre in places. They stand
-    where it is mostly flat. The old mod dropped two there from some metres up. The deck is 10 m
-    over the bottom, so the ground under it may differ by more than the 2 m of the profile.
-    A vehicle drove one way or the other: it draws one of the two numbers in Yaw.
+    Broken pieces of a raised road. Their ends don't match, so each stands alone.
+
+    The deck is 10 m above the bottom. So the ground under it may differ by 4 m, more than the 2 m
+    of the profile.
+
+    Two vehicles stand on each deck. The deck has dents, some more than a metre deep, so the
+    vehicles stand where it is mostly flat. The old mod dropped two vehicles onto it from a few
+    metres up.
+
+    Yaw has two numbers, and each vehicle gets one of them. So it faces one way or the other along
+    the road.
   -->
   <Pool Id="Highways" Profile="Building">
     <Entry Prefab="(NPC-SY) Highway #01" GroundOffset="-2.85" MaxHeightVariation="4">
-      <!-- Free: 5 by 10 m, 5 m high. -->
+      <!-- Free deck: 5 by 10 m, 5 m high. -->
       <Slot Ref="DeckVehicles">
         <Pinned Yaw="0 180"><Offset x="-2.5" y="10" z="2" /></Pinned>
       </Slot>
-      <!-- Free: 5 by 10 m, 5 m high. -->
+      <!-- Free deck: 5 by 10 m, 5 m high. -->
       <Slot Ref="DeckVehicles">
         <Pinned Yaw="0 180"><Offset x="2.5" y="10" z="11.25" /></Pinned>
       </Slot>
     </Entry>
     <Entry Prefab="(NPC-SY) Highway #02" GroundOffset="-1.31" MaxHeightVariation="4">
-      <!-- Free: 5 by 10 m, 5 m high. -->
+      <!-- Free deck: 5 by 10 m, 5 m high. -->
       <Slot Ref="DeckVehicles">
         <Pinned Yaw="0 180"><Offset x="0" y="10" z="-8.75" /></Pinned>
       </Slot>
-      <!-- Free: 5 by 10 m, 5 m high. -->
+      <!-- Free deck: 5 by 10 m, 5 m high. -->
       <Slot Ref="DeckVehicles">
         <Pinned Yaw="0 180"><Offset x="-2.5" y="10" z="6.25" /></Pinned>
       </Slot>
@@ -33,18 +39,27 @@
   </Pool>
 
   <!--
-    Pieces of a pipeline that runs across their forward. The left end of Pipe #01 lies on the
-    ground, so it can only be the first piece of a line to its right. They all stand 1.22 m deep, so
-    that a line of them has no steps on level ground. The old mod had Pipe #01 at 0.42 m and Pipe
-    #02 at 0.72 m. The pipe runs on posts, 5 m over the bottom, so the ground under it may differ by
-    more than the 2 m of the profile. So more of a line finds ground in uneven country.
+    Pieces of a pipeline. The pipe runs from left to right through each piece, not from back to
+    front.
+
+    The left end of Pipe #01 lies on the ground. So it can only be the first piece of a line, and
+    the line runs to its right.
+
+    All pieces stand 1.22 m deep, so a line has no steps on level ground. In the old mod Pipe #01
+    stood 0.42 m deep and Pipe #02 0.72 m.
+
+    The pipe stands on posts, 5 m above the bottom. So the ground under it may differ by 4 m, more
+    than the 2 m of the profile. This way more pieces of a line find a place in uneven country.
   -->
   <Pool Id="Pipes" Profile="Building">
     <!--
-      Each goes on to its right with two to five more. Offset is where the middle of the next one
-      stands: half of this pipe and half of the next, which is 25 m long. The engine never
-      draws nothing for the first piece of a line, so that one is always a pipe. One in five of the
-      others is a gap, as long as the pipe before it.
+      Each piece starts a line of two to five more, to its right.
+
+      Offset is where the middle of the next pipe stands: half the length of this pipe plus half of
+      the next one, which is 25 m long.
+
+      The next pipe always comes. Of the others one in five is a gap, as the pool PipeRun can also
+      give nothing. A gap is as long as the pipe before it.
     -->
     <Entry Prefab="(NPC-SY) Pipe #01" GroundOffset="-1.22" MaxHeightVariation="4">
       <Slot Ref="PipeRun" Count="2-5">
@@ -64,27 +79,34 @@
   </Pool>
 
   <!--
-    The pipes that go on from those above. They are the same prefabs under an Id of their own and
-    without a slot, as a line that led back to itself would never end. Two parts of these and half a
-    part of nothing: 20 % are gaps, for a stretch that is gone.
+    The pipes that continue the line. They are the same prefabs as above, but without a slot. With
+    the slot, each pipe would start another line and it would never end. The same prefab can be used
+    again because each entry has its own Id.
+
+    The two pipes weigh 1 each and nothing weighs 0.5. So 20 % are gaps, where a stretch of the
+    pipeline is gone.
   -->
   <Pool Id="PipeRun" Profile="Building" NothingWeight="0.5">
     <Entry Id="PipeRun02" Prefab="(NPC-SY) Pipe #02" GroundOffset="-1.22" MaxHeightVariation="4" />
     <Entry Id="PipeRun03" Prefab="(NPC-SY) Pipe #03" GroundOffset="-1.22" MaxHeightVariation="4" />
   </Pool>
 
-  <!-- Bits of pipe that lie apart from the pipeline. -->
+  <!-- Pieces of pipe that are not part of the pipeline. -->
   <Pool Id="PipesB" Profile="Building">
     <Entry Prefab="(NPC-SY) Pipe B #01" GroundOffset="-1.39" />
     <Entry Prefab="(NPC-SY) Pipe B #02" GroundOffset="-1.69" />
   </Pool>
 
   <!--
-    High Tension #01 has nothing but its legs below 17.5 m, so the ground under it may differ by more
-    than the 2 m of the profile. High Tension #02, one pylon in five, has broken off. Its top lies
-    beside the stump, held by nothing and 2.5 m over the bottom. So it stands 3.5 m deep, which brings
-    the top onto the ground, and 1 m into it where the ground is level. In the old mod it stood 0.09 m
-    over the ground.
+    Pylons.
+
+    High Tension #01 has only its legs below 17.5 m. So the ground under it may differ by 4 m, more
+    than the 2 m of the profile.
+
+    High Tension #02 is one pylon in five. It has broken off. Its top is beside the stump, 2.5 m
+    above the bottom, and nothing holds it there. It would fall if the piece stood less deep. So the
+    piece stands 3.5 m deep. On level ground the top is then 1 m in the ground, and on uneven ground
+    it still reaches the ground. In the old mod the piece hung 0.09 m above the ground.
   -->
   <Pool Id="Pylons" Profile="Building">
     <Entry Prefab="(NPC-SY) High Tension #01" GroundOffset="-0.86" MaxHeightVariation="4" />
