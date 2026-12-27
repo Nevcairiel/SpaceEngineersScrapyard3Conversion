@@ -6,7 +6,7 @@
   The slots say what stands around it. The pieces themselves are in the folder Structures.
 
   The slots are filled in the order they are written. A piece that finds no free and even ground is
-  left out, and the rest of the place still comes.
+  left out, and the rest of the place still spawns.
 
   The distances can't be compared with the old mod. It measured from middle to middle, and the
   engine measures from edge to edge. So the numbers are new. But what stood beside the anchor, near
@@ -17,7 +17,7 @@
   <!--
     A pipeline with some gaps. The theme only picks the first pipe. That pipe has a slot that
     continues the line, in Structures/Roads.xml. The old mod had no line. It scattered up to two
-    pipes, each with a chance of 38 %, so often none of the two came.
+    pipes, each with a chance of 38 %, so often none of the two spawned.
 
     40 to 120 m from the first pipe lies a piece of another pipe. It faces any way, as in the old
     mod. It isn't meant to follow the line.
@@ -50,7 +50,7 @@
       two, from edge to edge.
 
       An aircraft needs air to fly. So without an atmosphere this slot stays empty, and the rest of
-      the place still comes.
+      the place still spawns.
     -->
     <Slot Ref="Aircraft">
       <Conditions><Atmosphere>Required</Atmosphere></Conditions>

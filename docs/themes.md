@@ -4,7 +4,7 @@ How the 17 places of the mod came out of the old Scrapyard, how the track joins,
 [pieces](pieces.md) have a document of their own.
 
 - [What the old mod had, and what became of it](#what-the-old-mod-had-and-what-became-of-it)
-- [Why some things come more or less often](#why-some-things-come-more-or-less-often)
+- [Why some things spawn more or less often](#why-some-things-spawn-more-or-less-often)
 - [What belongs together in a line of track](#what-belongs-together-in-a-line-of-track)
 - [How the track joins](#how-the-track-joins)
 - [How rough the ground under the track may be](#how-rough-the-ground-under-the-track-may-be)
@@ -26,24 +26,24 @@ The comment above each theme says what the old mod did there and what is differe
 | Aircraft and harvesters dropped from some metres up | Every piece is set down on the ground |
 
 - **Two spawners were named and didn't exist,** `VehiclePlaneSecondary` at hangars and `WarehouseSecondary` at works, so
-  nothing ever came there. The aircraft before the hangar and the warehouse at the works stand for them.
-- **The list for more track on ballast** had only Rail Ballast 1D, 2D and 3D, and any of them could come to any set.
+  nothing ever spawned there. The aircraft before the hangar and the warehouse at the works stand for them.
+- **The list for more track on ballast** had only Rail Ballast 1D, 2D and 3D, and any of them could spawn at any set.
   Each set goes on with its own plain piece here, and set 4 with its own 4C.
 - **Excavators** ran the behaviour of the service station, which gave them a car and a dumpster at offsets made for a
   petrol station. That looks like a copying mistake and wasn't converted.
 - **New here:** lines for track, pipes, pylons and fences, datapads in lockers, markers, and that farms, wind towers and
-  aircraft come only where there is an atmosphere.
+  aircraft spawn only where there is an atmosphere.
 - **Left out:** the three spawn groups for space (cargo ships, random encounters, drones), as the engine has no clusters
   in space.
 
-## Why some things come more or less often
+## Why some things spawn more or less often
 
 The old lists repeat a name to make it more common, above all the empty dummy. Modular Encounters Systems only asks
 whether the name of a group is in the list, so a repeat changed nothing. Hendrik decided that the conversion takes the
 chance that **the list means**: a repeated name counts as often as it is written. So somebody who knows the old mod sees
 fewer sheds, cranes and second cars. The figures were worked out from the files, not counted in the game.
 
-| Old list | Chance it means, as here | What came in the old mod |
+| Old list | Chance it means, as here | What spawned in the old mod |
 | --- | --- | --- |
 | Rare vehicle | 7 % | 32 % |
 | Second vehicle | 43 % | 82 % |
@@ -60,7 +60,7 @@ This binds: the tests hold every pool and theme to these odds (`test_odds`, `tes
 
 **The weights** are the old frequencies, scaled so that the most common value in a pool is 1. Groups of several prefabs
 (the trains) share theirs evenly. A pool in a pool shares its scale with the one that holds it, and its entry has no
-`Weight`. The engine then weighs it by what is in it, so each piece comes as often as if it stood in the outer pool.
+`Weight`. The engine then weighs it by what is in it, so each piece spawns as often as if it stood in the outer pool.
 `Trains` holds pools only. Each has a `Weight`, as they are equally common whatever is in them, apart from the benches.
 
 Loot counts such as `0-8` are taken as written, both ends included. The old mod left out the upper one, so a little more

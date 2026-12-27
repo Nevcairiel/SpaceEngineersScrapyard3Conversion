@@ -7,18 +7,18 @@
 
   Don't load this mod together with the engine's example mod. Both use the same prefab ids.
 
-  How often things come:
+  How often things spawn:
 
-  - A theme has a Weight of 1 unless it says otherwise. It competes with all themes that may come on
-    the same planet.
+  - A theme has a Weight of 1 unless it says otherwise. It competes with all themes that may spawn
+    on the same planet.
   - The weights in the pools come from the old mod. There each piece had a frequency, and lists said
-    which pieces could come. A list could name a piece several times. The weight is the frequency
+    which pieces could spawn. A list could name a piece several times. The weight is the frequency
     times the number of mentions.
   - Most pieces of a pool are equally common. They have no Weight, which means 1. A piece with 0.5
-    comes half as often.
+    spawns half as often.
   - Some comments give a weight in an old list, such as 34 of 164. It is worked out in the same way.
-  - The old spawner ignored how often a list named a piece. So some pieces came more often than the
-    list meant, and others less often. This mod follows the lists.
+  - The old spawner ignored how often a list named a piece. So some pieces spawned more often than
+    the list meant, and others less often. This mod follows the lists.
 -->
 <ScrapyardManifest SchemaVersion="1" Id="Scrapyard" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:noNamespaceSchemaLocation="Scrapyard.xsd">
@@ -124,7 +124,7 @@
   </StructureProfile>
 
   <!--
-    Slots that several themes or pieces share. The profile says how many pieces come, how likely,
+    Slots that several themes or pieces share. The profile says how many pieces spawn, how likely,
     and where. The slot that uses the profile says which pieces. If a slot sets a value itself, that
     value is used instead of the profile's.
   -->

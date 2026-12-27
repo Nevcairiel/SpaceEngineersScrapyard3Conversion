@@ -3,8 +3,8 @@
   Places with large buildings.
 
   The slots are filled in the order they are written, and each piece takes up ground that later ones
-  can't use. So the largest pieces come first here. A piece that finds no room is left out, and the
-  rest of the place still comes.
+  can't use. So the slots of the largest pieces are first here. A piece that finds no room is left
+  out, and the rest of the place still spawns.
 
   The comment at the top of Lines.xml explains what a theme is.
 -->
@@ -17,7 +17,7 @@
     The old mod also scattered two pylons. Here a power line passes the place.
 
     The warehouse is new. The old mod named a list for it, but that list didn't exist, so no
-    warehouse ever came. The chance of 50 % was chosen for this mod.
+    warehouse ever spawned. The chance of 50 % was chosen for this mod.
   -->
   <Theme Id="Industrial">
     <Anchor Ref="Industrial" />
@@ -45,7 +45,7 @@
 
   <!--
     Offices with a dumpster, and sometimes a wreck. A tower crane and an excavator from a building
-    site can come too, each with its own chance.
+    site can spawn too, each with its own chance.
 
     The old mod had up to five offices with a chance of 50 % each. So one place in 32 had no office
     at all. Here the first office is the anchor, so there is always one.

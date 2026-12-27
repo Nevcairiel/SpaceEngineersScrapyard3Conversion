@@ -2,7 +2,7 @@
 <!--
   Farms and watchtowers.
 
-  The first three themes come only where there is an atmosphere, as crops and wind towers need one.
+  The first three themes spawn only where there is an atmosphere, as crops and wind towers need one.
   The old mod didn't check that.
 
   The comment at the top of Lines.xml explains what a theme is.
@@ -45,8 +45,8 @@
   </Theme>
 
   <!--
-    A wind turbine or a windmill with a fence, and sometimes a shed. The fence can come after the
-    shed here, as it still finds enough room.
+    A wind turbine or a windmill with a fence, and sometimes a shed. The fence is placed
+    after the shed here, as it still finds enough room.
   -->
   <Theme Id="WindTower">
     <Anchor Ref="WindTowers" />
@@ -58,7 +58,7 @@
   <!--
     A watchtower with an outhouse a few steps away, and sometimes a shed. In three of eight cases
     there is a cabin, a church or another house instead of the watchtower, as the old mod had these
-    in the same list. As in the old mod, this place comes on any planet.
+    in the same list. As in the old mod, this place spawns on any planet.
   -->
   <Theme Id="Watchtower">
     <Anchor Ref="Watchtowers" />

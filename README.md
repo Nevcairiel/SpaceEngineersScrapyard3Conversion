@@ -58,7 +58,7 @@ is written, and the third where to look.
 | A pool in a pool, or a piece in several | `<Entry Ref>` | `MoreOffices` in `Structures/Buildings.xml` |
 | A choice that can give nothing | `<Pool NothingWeight>` | `FarmThings` in `Structures/Farm.xml` |
 | A place | `<Theme Id>`, `<Anchor Ref>` | Any file in `Themes` |
-| A place that comes more often | `<Theme Weight>` | `CivilianVehicles` in `Themes/Wrecks.xml` |
+| A place that spawns more often | `<Theme Weight>` | `CivilianVehicles` in `Themes/Wrecks.xml` |
 | What stands around it | `<Slot Ref Count Chance Profile Spacing>`, `<Scatter Distance>` | `Industrial` in `Themes/Works.xml` |
 | Something at a fixed spot of a piece | `<Pinned>`, `<Offset x y z>` | `Highways` in `Structures/Roads.xml` |
 | Facing one way or the other | `<Pinned Yaw>` with several numbers, as in `Yaw="0 180"` | `Hangars` in `Structures/Buildings.xml` |
@@ -88,14 +88,14 @@ These have no honest use in this mod:
 | `<Defaults GroundOffset MaxSlope MaxHeightVariation>`, `<StructureProfile GroundOffset>`, `<Structure MaxSlope>`, `<Entry MaxSlope>` | The same limits in other places | The profiles have the limits, and every piece its own depth |
 | `<Structure ForceStatic>`, `<Entry ForceStatic>` | Turns a dynamic piece into a static one | All that should be static was built so |
 | `<Slot Required>`, `<SlotProfile Required>`, `<Anchor Required>` | What the slot belongs to doesn't stand without this piece: the whole place, or only the piece whose slot it is | A place here is still one without any of its pieces |
-| `<SlotProfile Spacing>`, `<Anchor Spacing Profile Chance>` | What a slot has, on a profile and on an anchor | Only single slots need their own `Spacing`, and an anchor always comes |
+| `<SlotProfile Spacing>`, `<Anchor Spacing Profile Chance>` | What a slot has, on a profile and on an anchor | Only single slots need their own `Spacing`, and an anchor always spawns |
 | `<Scatter Yaw FaceParent>` | Turns a scattered piece to the anchor | A wreck lies as it fell |
 | `<SlotProfile Poses>`, `<Anchor Poses>` | Takes no poses, on a profile and on an anchor | Only what is parked inside has to stand upright |
 | `<Pose Pitch Yaw>` | Stands a piece on its nose or tail, or turns it on the map | None of the wrecks fell that way, and a scattered one faces anywhere already |
 | `<Rule Fraction>` | Fills a share of the blocks, not a number | The old mod had numbers |
 | `<Datapads Count>`, `<Datapad Weight>` | Several datapads, and some more likely | One is enough, and none is rarer |
 | `<Signal Enabled>` | Keeps a theme without a marker | Every place may have one |
-| `<Planets Allowed Blocked>` | Only on some planets, or not on some | The old mod came on all of them |
+| `<Planets Allowed Blocked>` | Only on some planets, or not on some | The old mod spawned on all of them |
 | `<RemoveBlocks Subtype>`, `<ClearInventories Name Subtype>` | More ways to pick blocks | Name and type were enough |
 
 ## Changing the content
@@ -113,7 +113,7 @@ The test for it is a fresh reader. Give an agent without any other context a cop
 `Content` without the prefabs, and the pages for authors in the engine's
 [wiki](https://github.com/Nevcairiel/SpaceEngineersScrapyard3/blob/master/wiki/Home.md), with
 [Content elements](https://github.com/Nevcairiel/SpaceEngineersScrapyard3/blob/master/wiki/Content-elements.md).
-It writes for each theme what comes, how often, where and why. What it gets wrong or can't
+It writes for each theme what spawns, how often, where and why. What it gets wrong or can't
 tell is a fault of the comments. Correct them and take another reader, until one gets all
 themes right. Repeat it after larger changes.
 
@@ -129,7 +129,7 @@ After that the test above names the features that this readme lacks.
 ## The scripts
 
 **The XML under `Content/` is the source** and is edited by hand. The tests read it
-from there and hold it against the old mod: that every prefab is there, comes as
+from there and hold it against the old mod: that every prefab is there, spawns as
 often as it was meant to, stands as deep and faces the right way. Run them after
 every change:
 
