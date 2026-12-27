@@ -39,9 +39,9 @@ The comment above each theme says what the old mod did there and what is differe
 ## Why some things spawn more or less often
 
 The old lists repeat a name to make it more common, above all the empty dummy. Modular Encounters Systems only asks
-whether the name of a group is in the list, so a repeat changed nothing. Hendrik decided that the conversion takes the
-chance that **the list means**: a repeated name counts as often as it is written. So somebody who knows the old mod sees
-fewer sheds, cranes and second cars. The figures were worked out from the files, not counted in the game.
+whether the name of a group is in the list, so a repeat changed nothing. The maintainer decided that the conversion
+takes the chance that **the list means**: a repeated name counts as often as it is written. So somebody who knows the
+old mod sees fewer sheds, cranes and second cars. The figures were worked out from the files, not counted in the game.
 
 | Old list | Chance it means, as here | What spawned in the old mod |
 | --- | --- | --- |
@@ -142,9 +142,9 @@ fails at 1 m gets its full box, with holes in the rails.
 
 ## How rough the ground under the track may be
 
-A 20 m piece steps by 0.7 m on a slope of only 2°. Hendrik decided that track may have steps and gaps, and that the
-engine isn't changed for it. `MaxHeightVariation` of the track structures decides two things: how high a step between
-two pieces that touch can get, and how often a piece finds ground.
+A 20 m piece steps by 0.7 m on a slope of only 2°. The maintainer decided that track may have steps and gaps, and that
+the engine isn't changed for it. `MaxHeightVariation` of the track structures decides two things: how high a step
+between two pieces that touch can get, and how often a piece finds ground.
 
 **How the limits were chosen.** The aim was a step of 0.5 m at most. Each kind began there and was raised by half a
 metre at a time until half of the rolled pieces stood, to 4 m at most. On ballast it also never went over the step at
@@ -217,7 +217,7 @@ pylons up to 80 m away. Pylons before the buildings of `Industrial` took the roo
 - **The other bit of pipe at a pipeline faces any way,** as in the old mod. At one place it stood square to the line.
   The theme says so.
 - **`Hangar` and `Warehouse` find no site in 19 % of their jobs.** More than 2 m of height difference would bring the
-  ground through their floors, so Hendrik left it. A theme that is too rare in play gets more weight.
+  ground through their floors, so the maintainer left it. A theme that is too rare in play gets more weight.
 - **Track, pipes and fences go in steps on a slope.** Each piece of a line takes its height from its own ground, and
   static ones stand upright. In 1000 planned jobs of each theme, which show more than the few places the check spawns,
   half of the steps between pipes are over 0.57 m and one in ten over 2.24 m. For track that is 0.27 and 1.61 m, for

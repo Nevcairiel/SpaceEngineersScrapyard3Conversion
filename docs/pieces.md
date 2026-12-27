@@ -16,8 +16,8 @@ them together as places.
 
 ## Figures
 
-Every piece was spawned and measured by the [content check](../README.md#checking-the-mod) on a dev server, and Hendrik
-flew past all of them.
+Every piece was spawned and measured by the [content check](../README.md#checking-the-mod) on a dev server, and the
+maintainer flew past all of them.
 
 - **Kinds.** 131 of the prefabs have a static grid and 75 are dynamic.
 - **Loading.** No error. Three warnings say that the dynamic shelves of Warehouse #01, #02 and #02b start in the ground.
@@ -95,10 +95,10 @@ Rail Ballast 3B stood 90° and Rail Bridge 3B 180° off. `compare_measures.py` p
 ## Poses
 
 **Six Flatliners lie on their side by chance.** They have three poses, from the profile `MayTip`: half of them stand on
-their wheels, a quarter lie on the right side and a quarter on the left. Hendrik chose the odds. They find a place as
-often as without, at 59 of the 200. The side they lie on is flat but only 2 m wide, and their weight is over 2 m up and
-nearer to one edge. So some roll on over that edge, onto their wheels: 4 of the 36 that a whole check spawns lying down,
-on slopes of 5.4° to 10.4°. Others lie still on 11°. Nothing breaks, and they come to rest.
+their wheels, a quarter lie on the right side and a quarter on the left. The maintainer chose the odds. They find a
+place as often as without, at 59 of the 200. The side they lie on is flat but only 2 m wide, and their weight is over 2
+m up and nearer to one edge. So some roll on over that edge, onto their wheels: 4 of the 36 that a whole check spawns
+lying down, on slopes of 5.4° to 10.4°. Others lie still on 11°. Nothing breaks, and they come to rest.
 
 **Flatliner #02 always lies on its side,** as its author meant it to.
 
@@ -162,8 +162,8 @@ an edit of the prefab. The figures are the largest of all checks.
 
 ## When a prefab is repaired
 
-The prefabs are the old mod's files, byte for byte, as Hendrik wanted none of them changed for the conversion. Whoever
-changes one has to look at these:
+The prefabs are the old mod's files, byte for byte, as the maintainer wanted none of them changed for the conversion.
+Whoever changes one has to look at these:
 
 - **`test_prefabs_are_copies`** compares every file with the old mod and fails for a changed one. Name the exception
   there with its reason, and keep the test.
@@ -178,8 +178,8 @@ changes one has to look at these:
 
 ## Devices that still work
 
-Some pieces carry traps and turrets that work once they are spawned. Hendrik decided to leave them as their author built
-them. The wrecks belong to SCRAP, which is hostile to every player.
+Some pieces carry traps and turrets that work once they are spawned. The maintainer decided to leave them as their
+author built them. The wrecks belong to SCRAP, which is hostile to every player.
 
 The 60 pieces with such devices were spawned on the dev server, and these have power and work. What they do is read from
 the prefabs. No player was near, so none was seen to go off.
