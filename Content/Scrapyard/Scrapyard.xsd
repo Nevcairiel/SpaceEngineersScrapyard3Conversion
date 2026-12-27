@@ -15,7 +15,7 @@
       <xs:documentation>The first element of every file that the manifest lists.</xs:documentation>
       <xs:documentation>If left out: The file isn't used.</xs:documentation>
       <xs:documentation>If it has a mistake: The file isn't used.</xs:documentation>
-      <xs:documentation>Example of its first line: &amp;lt;ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="Scrapyard.xsd"&amp;gt;</xs:documentation>
+      <xs:documentation>Example of its first line: &amp;lt;ScrapyardContent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://scrapyard3.1f0.de/v1/Scrapyard.xsd"&amp;gt;</xs:documentation>
     </xs:annotation>
   </xs:element>
   <xs:simpleType name="ScrapyardManifest_FileTypeText">
